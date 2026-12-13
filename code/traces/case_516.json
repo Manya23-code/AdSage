@@ -1,0 +1,50 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 5.36,
+  "prompt_char_len": 6125,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4328,
+    "completion_tokens": 468,
+    "total_tokens": 4796,
+    "estimated_cost_usd": 0.00062,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4328,
+        "completion_tokens": 468,
+        "total_tokens": 4796,
+        "estimated_cost_usd": 0.00062
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_516",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":20,\"denominator\":480}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":15,\"denominator\":510}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Primary metric is net fulfilled units of featured Apple products.\"},{\"source_id\":\"outcome-report_4829\",\"detail\":\"ad_11 historical outcomes.\"},{\"source_id\":\"secondary-report_2318\",\"detail\":\"ad_11 secondary metric performance.\"}]",
+    "rationale": "Ad 11 is selected for the $125 allocation because it demonstrates a superior secondary metric (2.94% late fulfillment rate vs 4.17% for ad 09) while maintaining equivalent historical outcomes. Ad 11 is the only eligible creative that features the required AirPods Max 2, ensuring compliance with placement approval requirements."
+  }
+}

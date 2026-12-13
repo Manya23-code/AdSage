@@ -1,0 +1,59 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "objective": "cost_per_outcome",
+  "latency_sec": 15.005,
+  "prompt_char_len": 4311,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 1 validation error for CaseOutput\nallocations_json.0.scope\n  Input should be a valid dictionary or instance of ScopeRef [type=model_type, input_value='scope_384', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/model_type"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 7289,
+    "completion_tokens": 1001,
+    "total_tokens": 8290,
+    "estimated_cost_usd": 0.001129,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 7289,
+        "completion_tokens": 1001,
+        "total_tokens": 8290,
+        "estimated_cost_usd": 0.0011293
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_135",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_384\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_384\"},\"spend_usd\":388.88,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":32,\"denominator\":344}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_384\"},\"spend_usd\":388.88,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"fanout.md\",\"detail\":\"Brief detailing primary metric and qualifying outcome rules.\"},{\"source_id\":\"delivery_899\",\"detail\":\"Delivery record for ad_61 in scope_384.\"},{\"source_id\":\"scope_384\",\"detail\":\"Eligible scope for US Eastern.\"}]",
+    "rationale": "The client's scheduled announcements and final confirmed results disagree because scheduled counts measure initial calendar setup while final outcomes require confirmed publication across both assigned channels. Ad_61 in scope_384 achieves the lowest cost per qualifying outcome ($5.72) while meeting the 12% failure rate guardrail (9.3%). Therefore, the full $135 budget is allocated to ad_61."
+  }
+}

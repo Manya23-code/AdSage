@@ -1,0 +1,50 @@
+{
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "objective": "cost_per_outcome",
+  "latency_sec": 32.139,
+  "prompt_char_len": 8095,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4790,
+    "completion_tokens": 883,
+    "total_tokens": 5673,
+    "estimated_cost_usd": 0.000832,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4790,
+        "completion_tokens": 883,
+        "total_tokens": 5673,
+        "estimated_cost_usd": 0.0008322
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_143",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1385\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1386\"},\"allocation_usd\":63}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1385\"},\"spend_usd\":516.95,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":34,\"denominator\":442}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1386\"},\"spend_usd\":516.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":470}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_115\"],\"varied\":[\"workflow check timing / creative variant\"],\"held_fixed\":[\"target audience\",\"platform\",\"objective\"],\"decision_rule\":\"Test variant ad_115 against ad_113 once approved, monitoring post-publish verification failure rate and cost per verified published project.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"lovable.md\",\"detail\":\"Primary metric and qualifying outcome definitions.\"},{\"source_id\":\"scope_1385\",\"detail\":\"Scope 1385 configuration and forward max spend.\"},{\"source_id\":\"scope_1386\",\"detail\":\"Scope 1386 configuration and forward max spend.\"},{\"source_id\":\"ad-limit_498\",\"detail\":\"Current signed spend clearance of $82 for ad_113.\"},{\"source_id\":\"ad-limit_499\",\"detail\":\"Current signed spend clearance of $63 for ad_114.\"},{\"source_id\":\"delivery_2381\",\"detail\":\"Delivery record for ad_113 in scope_1385.\"},{\"source_id\":\"delivery_2382\",\"detail\":\"Delivery record for ad_114 in scope_1386.\"},{\"source_id\":\"outcome-report_4998\",\"detail\":\"Outcome count for ad_113.\"},{\"source_id\":\"outcome-report_5000\",\"detail\":\"Outcome count for ad_114.\"},{\"source_id\":\"secondary-report_2392\",\"detail\":\"Secondary metric report for ad_113.\"},{\"source_id\":\"secondary-report_2393\",\"detail\":\"Secondary metric report for ad_114.\"}]",
+    "rationale": "With a total budget of $145 and a shared cap effective on 2026-02-03, we allocate $82 to ad_113 in scope_1385 and $63 to ad_114 in scope_1386, fully exhausting the $145 budget across both eligible and passing placements. Both ads meet the secondary guardrail of a post-publish verification failure rate under 10%. A proposed A/B test comparing the second variant is queued once approved to address the draft creative timing question."
+  }
+}

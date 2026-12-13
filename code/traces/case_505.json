@@ -1,0 +1,59 @@
+{
+  "case_id": "case_505",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.722,
+  "prompt_char_len": 8722,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 6 validation errors for CaseOutput\ndecision_metrics_json.0.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.0.secondary.unit\n  Field required [type=missing, input_value={'name': 'eligible_soundg... 33, 'denominator': 435}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.secondary.unit\n  Field required [type=missing, input_value={'name': 'eligible_soundg... 17, 'denominator': 255}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.2.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.2.secondary.unit\n  Field required [type=missing, input_value={'name': 'eligible_soundg... 44, 'denominator': 604}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10784,
+    "completion_tokens": 1252,
+    "total_tokens": 12036,
+    "estimated_cost_usd": 0.001579,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10784,
+        "completion_tokens": 1252,
+        "total_tokens": 12036,
+        "estimated_cost_usd": 0.0015792
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_505",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_975\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_976\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_975\"},\"spend_usd\":587.07,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":435}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_975\"},\"spend_usd\":587.07,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":17,\"denominator\":255}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_976\"},\"spend_usd\":623.7,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":604}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3786\",\"detail\":\"Performance deck credits ad_118 for 162 outcomes in scope_975.\"},{\"source_id\":\"jbl.md\",\"detail\":\"Primary metric is cost per retained Soundgear Clips order.\"}]",
+    "rationale": "Ad 117 is the most efficient performer in scope 975 (cost per outcome 3.62 vs 5.44), so it receives the full 75 USD allocation. Ad 118 is the only eligible ad in scope 976 and receives its full 35 USD capacity, leaving 40 USD unallocated."
+  }
+}

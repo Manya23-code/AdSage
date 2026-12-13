@@ -1,0 +1,59 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "objective": "cost_per_outcome",
+  "latency_sec": 16.467,
+  "prompt_char_len": 8627,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. cadbury.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_538; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10517,
+    "completion_tokens": 1445,
+    "total_tokens": 11962,
+    "estimated_cost_usd": 0.00163,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10517,
+        "completion_tokens": 1445,
+        "total_tokens": 11962,
+        "estimated_cost_usd": 0.0016297
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_538",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":456}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":712}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":549}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":8,\"denominator\":232}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_999\",\"detail\":\"Scope 999 is the only eligible scope with available forward budget.\"},{\"source_id\":\"outcome-report_3857\",\"detail\":\"ad_23 in scope_999 has the lowest cost per confirmed gift claim (3.18 USD) among all eligible pairs.\"}]",
+    "rationale": "The entire budget of 135 USD is allocated to ad_23 in scope_999, as it is the most efficient eligible ad with a confirmed cost per outcome of 3.18 USD and passes the secondary guardrail. Scope 999 (Greater London, web) is the only scope with remaining forward capacity."
+  }
+}

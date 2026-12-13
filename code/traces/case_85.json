@@ -1,0 +1,70 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 13.241,
+  "prompt_char_len": 6778,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_174"
+      },
+      "result_preview": "{\"ad_id\": \"ad_174\", \"media_facts\": [{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"PUMA still image advertisement promoting early-access drops on the PUMA App, featuring two models in vintage-styled apparel and footwear within a retro-themed room.\", \"on_screen_text\": [], \"visual_framing\": \"A studio shot with a vintage interior setting. Two human subjects are featured: a woman standing in the background wearing a patterned top and red plaid skirt, and a man seated in the foreground"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. puma.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_85; never 'pair_metrics' or 'brief_*')",
+        "evidence_refs_json cites invalid source_id 'github.md' (must be exact ID from ledger, e.g. puma.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_85; never 'pair_metrics' or 'brief_*')",
+        "Question asks for a creative edit/copy change/opening test, so creative_recommendations_json cannot be empty"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 14061,
+    "completion_tokens": 1566,
+    "total_tokens": 15627,
+    "estimated_cost_usd": 0.002033,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 14061,
+        "completion_tokens": 1566,
+        "total_tokens": 15627,
+        "estimated_cost_usd": 0.0020325
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_85",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":665}},{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"Caption opening line\",\"proposed_change\":\"Add opening line: \\\"Check the PUMA app for products you can order during the drop.\\\"\",\"reference\":\"ad_174\",\"reason\":\"Arm B achieved a lower cost per outcome ($3.24 vs $5.68), but cannot be deployed yet due to a pending secondary guardrail settling on 2026-10-22.\",\"source_id\":\"ab-test_85\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Caption opening line added to ad_174 (\\\"Check the PUMA app for products you can order during the drop.\\\") versus ad_97 control.\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm A (ad_97) achieved 84 outcomes at $5.68 per outcome with a confirmed 9.47% 7-day uninstall rate (passing the <=10% guardrail). Arm B (ad_174) achieved 147 outcomes at $3.24 per outcome, but its secondary 7-day uninstall rate report is pending until 2026-10-22.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_213\",\"detail\":\"Scope for Colorado Instagram feed iOS targeting mobile shoppers checking early access.\"},{\"source_id\":\"ab-test_85\",\"detail\":\"A/B test report comparing ad_97 (control) and ad_174 (treatment) in Colorado.\"},{\"source_id\":\"puma.md\",\"detail\":\"Brand brief specifying primary metric as cost per fulfilled first app order.\"},{\"source_id\":\"case_85\",\"detail\":\"Case request and decision cutoff parameters as of 2026-10-17.\"}]",
+    "rationale": "The team cannot apply the proposed creative edit in Colorado before the next flight because the treatment ad's secondary 7-day uninstall rate report is pending until October 22, 2026, past the decision cutoff. Budget is allocated to the passing control ad (ad_97) in Colorado to comply with safety guardrails."
+  }
+}

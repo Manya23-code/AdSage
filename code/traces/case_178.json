@@ -1,0 +1,61 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 17.675,
+  "prompt_char_len": 6411,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\ndecision_metrics_json.2.primary\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_46'...scope_id': 'scope_744'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.2.secondary\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_46'...scope_id': 'scope_744'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": [
+        "Stripped stray keys from decision_metrics_json[2]: ['forward_max_spend_usd']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9226,
+    "completion_tokens": 1678,
+    "total_tokens": 10904,
+    "estimated_cost_usd": 0.001594,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9226,
+        "completion_tokens": 1678,
+        "total_tokens": 10904,
+        "estimated_cost_usd": 0.0015938
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_178",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":252}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":192}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":568}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":429}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_744\",\"detail\":\"Scope 744 in Northeast US (iOS) has forward max spend of 120 USD and eligible=1.\"},{\"source_id\":\"scope_745\",\"detail\":\"Scope 745 has forward max spend of 0 USD.\"},{\"source_id\":\"ad_46\",\"detail\":\"Ad 46 on scope_744 achieves a confirmed cost per outcome of $4.71 with failed guide delivery rate of 4.76%.\"},{\"source_id\":\"nvidia.md\",\"detail\":\"NVIDIA briefing specifying qualifying outcome as the first confirmed delivery of the assigned guide after an eligible attributed click.\"}]",
+    "rationale": "The next $120 budget is allocated entirely to ad_46 on scope_744 because it is the most efficient eligible passing ad with a cost per outcome of $4.71 and a failed guide delivery rate of 4.76% (passing the <=8% limit). Scope_745 has a forward max spend of $0, making scope_744 the only viable target for this budget."
+  }
+}

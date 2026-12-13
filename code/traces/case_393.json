@@ -1,0 +1,50 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "objective": "cost_per_outcome",
+  "latency_sec": 5.056,
+  "prompt_char_len": 7977,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4934,
+    "completion_tokens": 724,
+    "total_tokens": 5658,
+    "estimated_cost_usd": 0.000783,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4934,
+        "completion_tokens": 724,
+        "total_tokens": 5658,
+        "estimated_cost_usd": 0.000783
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_393",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_144\",\"scope\":{\"scope_id\":\"scope_129\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_144\",\"scope\":{\"scope_id\":\"scope_129\"},\"spend_usd\":464.45,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":505}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_129\"},\"spend_usd\":464.45,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":45,\"denominator\":420}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_144\",\"element\":\"copy and CTA\",\"proposed_change\":\"Prepend 'Check your dresser model before requesting the free anchoring kit.' and update CTA to 'See Details'.\",\"reference\":\"ab-test_393\",\"reason\":\"The treatment ad (ad_144) significantly improved cost per outcome from $7.74 to $3.57 while maintaining secondary guardrails. This edit clarifies the request process and should be repeated across other dresser-owner audiences.\",\"source_id\":\"ab-test_393\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_393\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"copy opening line\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm B (ad_144) achieved a lower cost per outcome ($3.57 vs $7.74) and passed the secondary limit (10.89% <= 12%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_393\",\"detail\":\"Treatment ad_144 outperformed control ad_01 in cost per outcome.\"},{\"source_id\":\"scope_129\",\"detail\":\"Scope 129 is the only eligible scope for the $120 budget.\"}]",
+    "rationale": "Ad_144 is the most efficient ad, reducing cost per outcome to $3.57 compared to $7.74 for the control. We allocate the full $120 budget to ad_144 in scope_129 as it meets all secondary guardrails."
+  }
+}

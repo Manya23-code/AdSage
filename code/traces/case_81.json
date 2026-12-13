@@ -1,0 +1,50 @@
+{
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "objective": "net_value",
+  "latency_sec": 2.781,
+  "prompt_char_len": 4991,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3857,
+    "completion_tokens": 549,
+    "total_tokens": 4406,
+    "estimated_cost_usd": 0.000605,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 3857,
+        "completion_tokens": 549,
+        "total_tokens": 4406,
+        "estimated_cost_usd": 0.0006053
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_81",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_355\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_355\"},\"spend_usd\":96.14,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"net_value\",\"value\":785.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":72}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_355\"},\"spend_usd\":96.14,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"value\":407.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":103}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Brief specifying primary metric net contribution and qualifying outcomes for Coastal Collection.\"},{\"source_id\":\"scope_355\",\"detail\":\"New York Instagram feed scope with 155 USD forward budget.\"},{\"source_id\":\"delivery_853\",\"detail\":\"Historical delivery for ad_123 generating 21 outcomes and passing return rate guardrail.\"},{\"source_id\":\"delivery_854\",\"detail\":\"Historical delivery for ad_124 generating 12 outcomes and passing return rate guardrail.\"}]",
+    "rationale": "Ad 123 achieves the highest net contribution per dollar and superior total net value (785.86 USD vs 407.86 USD) while comfortably meeting the return rate guardrail. Since ad_123 has delivered 21 confirmed outcomes (exceeding the 10-outcome threshold for unproven options), the full $155 budget is allocated to ad_123 on scope_355."
+  }
+}

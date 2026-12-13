@@ -1,0 +1,61 @@
+{
+  "case_id": "case_170",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "objective": "cost_per_outcome",
+  "latency_sec": 16.071,
+  "prompt_char_len": 7874,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2057"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2057\", \"scope_id\": \"scope_1148\", \"delivery_date\": \"2026-10-14\", \"impressions\": 63960, \"clicks\": 2140, \"interactions\": 2680, \"video_starts\": null, \"spend_usd\": 675.5, \"ad_id\": \"ad_110\", \"source_kind\": \"extra_delivery\"}], \"extra_scopes\": [{\"scope_id\": \"scope_1148\", \"case_id\": null, \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Merchants setting up a first test checkout\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": null, \"max_spend_usd\": null}], \"outcomes"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9747,
+    "completion_tokens": 643,
+    "total_tokens": 10390,
+    "estimated_cost_usd": 0.001232,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9747,
+        "completion_tokens": 643,
+        "total_tokens": 10390,
+        "estimated_cost_usd": 0.0012319
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_170",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1149\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1149\"},\"spend_usd\":427.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":175}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1149\"},\"spend_usd\":427.85,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":230}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"opening hook\",\"proposed_change\":\"Incorporate a clear visual setup step demonstrating the merchant's first test checkout workflow.\",\"reference\":\"ad_110\",\"reason\":\"Inspired by Square's active storefront setup demonstration in ad_110, showing merchants setting up payments quickly to inspire initial test conversions.\",\"source_id\":\"ad_110\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"stripe.md\",\"detail\":\"Primary metric is cost per completed test checkout on the assigned Payment Link.\"},{\"source_id\":\"scope_1149\",\"detail\":\"US Eastern scope with 140 USD forward max spend.\"},{\"source_id\":\"delivery_2057\",\"detail\":\"Reference extract showing Square merchant payment setup and verified first merchant payments.\"},{\"source_id\":\"ad_110\",\"detail\":\"Peer Square ad showing storefront setup and ready-to-sell payment handling.\"}]",
+    "rationale": "Square's merchant payment setup workflows and engagement metrics from delivery_2057 demonstrate strong conversion performance, though Stripe ad_107 remains our top-performing eligible asset in scope_1149 with a $4.75 cost per outcome. We allocate the full $140 budget to ad_107 while referencing Square's storefront setup clarity for creative inspiration."
+  }
+}

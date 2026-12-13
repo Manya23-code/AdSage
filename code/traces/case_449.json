@@ -1,0 +1,50 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.388,
+  "prompt_char_len": 8953,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5210,
+    "completion_tokens": 603,
+    "total_tokens": 5813,
+    "estimated_cost_usd": 0.000762,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5210,
+        "completion_tokens": 603,
+        "total_tokens": 5813,
+        "estimated_cost_usd": 0.0007622
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_449",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":545}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_449\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption\"],\"held_fixed\":[\"offer\",\"CTA\",\"media\",\"body copy\",\"market\",\"channel\",\"dates\"],\"finding\":\"The treatment (ad_173) achieved a lower cost per outcome (2.84 USD in the second batch) compared to the control (ad_92, 9.83 USD), both passing the return rate guardrail.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_449\",\"detail\":\"Comparison of ad_92 and ad_173 showing ad_173's superior efficiency.\"},{\"source_id\":\"scope_206\",\"detail\":\"Scope eligible for 125 USD forward spend.\"}]",
+    "rationale": "Ad_173 is the most efficient ad in scope_206 with a cost per outcome of 5.32 USD, significantly outperforming ad_92 (9.83 USD). The test confirms that adding size availability messaging reduces acquisition costs while maintaining return rates below the 10% threshold."
+  }
+}

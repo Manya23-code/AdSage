@@ -1,0 +1,50 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.497,
+  "prompt_char_len": 6813,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3758,
+    "completion_tokens": 1562,
+    "total_tokens": 5320,
+    "estimated_cost_usd": 0.001501,
+    "models_used": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "calls": 1,
+        "prompt_tokens": 3758,
+        "completion_tokens": 1562,
+        "total_tokens": 5320,
+        "estimated_cost_usd": 0.0015009
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_189",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":true,\"numerator\":50,\"denominator\":60}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1934\",\"detail\":\"84 outcomes for ad_139\"},{\"source_id\":\"secondary-report_2516\",\"detail\":\"83.33% practice‑org share, meets 82% limit for ad_139\"},{\"source_id\":\"outcome-report_1933\",\"detail\":\"108 outcomes for ad_140\"},{\"source_id\":\"secondary-report_2517\",\"detail\":\"Secondary metric pending for ad_140\"}]",
+    "rationale": "Ad 139 in the Northeast scope has the lowest confirmed cost per outcome (6.66 USD) and meets the audited practice‑org share (83.33 % ≥ 82 %). The competing ad 140’s secondary guardrail is pending, so it is ineligible. Allocate the full $130 forward budget to ad 139, leaving $0 unallocated."
+  }
+}

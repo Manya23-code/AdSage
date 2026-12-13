@@ -1,0 +1,50 @@
+{
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.718,
+  "prompt_char_len": 12170,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6112,
+    "completion_tokens": 671,
+    "total_tokens": 6783,
+    "estimated_cost_usd": 0.00088,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6112,
+        "completion_tokens": 671,
+        "total_tokens": 6783,
+        "estimated_cost_usd": 0.0008796
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_246",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1190\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1190\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":414}},{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1190\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":402}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_246\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"offer\",\"destination\"],\"finding\":\"Arm 01 (ad_207) achieved a lower cost per outcome ($11.27) compared to Arm 02 (ad_206, $15.26), both passing the secondary failure rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_246\",\"detail\":\"Analyzed experiment comparing ad_207 and ad_206.\"},{\"source_id\":\"delivery_2114\",\"detail\":\"Playback window 00:00–00:01 shows the presenter at a laptop, meeting the signed handoff requirement.\"},{\"source_id\":\"ad-limit_856\",\"detail\":\"Signed trafficking handoff for ad_207.\"}]",
+    "rationale": "Ad_207 is the most efficient performer with a cost per outcome of $11.27, significantly outperforming ad_206 ($15.26) while maintaining a passing secondary failure rate of 8.7%. Ad_207 is cleared for the Northeast LinkedIn feed as it aligns with the signed handoff requirement to feature the presenter at an open laptop (00:00–00:01 in delivery_2114)."
+  }
+}

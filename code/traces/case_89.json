@@ -1,0 +1,68 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "objective": "cost_per_outcome",
+  "latency_sec": 14.324,
+  "prompt_char_len": 9981,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "JSONDecodeError: Expecting ':' delimiter: line 1 column 1850 (char 1849)"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Question asks for a creative edit/copy change/opening test, so creative_recommendations_json cannot be empty"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 16363,
+    "completion_tokens": 2464,
+    "total_tokens": 18827,
+    "estimated_cost_usd": 0.002622,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 16363,
+        "completion_tokens": 2464,
+        "total_tokens": 18827,
+        "estimated_cost_usd": 0.0026219
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_89",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":618}},{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_153\",\"element\":\"caption opening line\",\"proposed_change\":\"Add opening line: 'Check your iPhone model before choosing a Stack Leatherette color.'\",\"reference\":\"ad_153\",\"reason\":\"Tested in delivery_565 as an opening copy variation to improve cost per retained eligible case order.\",\"source_id\":\"ab-test_89\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_89\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm 1 (ad_33) achieved $8.17 cost per outcome with an 8.74% return rate (meets secondary limit: true). Arm 2 (ad_153) achieved $4.97 cost per outcome with secondary return rate pending settlement until 2026-05-19 (meets secondary limit: pending).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_89\",\"detail\":\"Decision deadline is 2026-05-18 and as_of is 2026-05-16.\"},{\"source_id\":\"ab-test_89\",\"detail\":\"Arm 2 (ad_153) secondary status is pending and settles on 2026-05-19.\"},{\"source_id\":\"dailyobjects.md\",\"detail\":\"Primary metric is cost per retained eligible case order with secondary return rate limit <= 10%.\"},{\"source_id\":\"scope_154\",\"detail\":\"Mumbai scope eligible with forward max spend 150.0 USD.\"}]",
+    "rationale": "The team cannot apply the proposed creative edit (ad_153) in Mumbai before the decision deadline of 2026-05-18 because its secondary return rate guardrail is pending and scheduled to settle on 2026-05-19. Per policy, pending guardrails cannot support allocation or rollout today. Therefore, the full $150 budget is allocated to the passing baseline ad (ad_33) in scope_154."
+  }
+}

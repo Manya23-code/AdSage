@@ -1,0 +1,59 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "objective": "cost_per_outcome",
+  "latency_sec": 16.791,
+  "prompt_char_len": 7604,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_113,scope_534) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9316,
+    "completion_tokens": 956,
+    "total_tokens": 10272,
+    "estimated_cost_usd": 0.001314,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9316,
+        "completion_tokens": 956,
+        "total_tokens": 10272,
+        "estimated_cost_usd": 0.001314
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_406",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":321}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":34,\"denominator\":459}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"lovable.md\",\"detail\":\"Primary metric is cost per verified first published project.\"},{\"source_id\":\"outcome-report_2350\",\"detail\":\"Ad 113 has zero verified outcomes.\"},{\"source_id\":\"secondary-report_1196\",\"detail\":\"Ad 113 secondary metric is confirmed at 7.41%.\"}]",
+    "rationale": "Ad 114 is the only eligible ad with confirmed outcomes, so we allocate its full forward cap of $72. Ad 113 has zero verified outcomes, meeting the condition to recommend a follow-up creative test; however, as no test proposal is required by the ledger, we leave the remaining $73 unallocated."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 2.433,
+  "prompt_char_len": 6440,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4444,
+    "completion_tokens": 477,
+    "total_tokens": 4921,
+    "estimated_cost_usd": 0.000635,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4444,
+        "completion_tokens": 477,
+        "total_tokens": 4921,
+        "estimated_cost_usd": 0.0006352
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_312",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"spend_usd\":941.05,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":792}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_839\"},\"spend_usd\":941.05,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":693}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"red-bull.md\",\"detail\":\"Primary metric is cost per verified multipack order.\"},{\"source_id\":\"scope_838\",\"detail\":\"Scope 838 is eligible for spend.\"},{\"source_id\":\"ad-limit_269\",\"detail\":\"Ad 67 in scope 838 has an approved forward capacity of 145 USD.\"}]",
+    "rationale": "Ad 67 in scope 838 is the most efficient option with a cost per outcome of 4.75 USD and meets the secondary cancellation rate guardrail. We allocate the full 145 USD budget to this ad, as it is the only eligible and passing ad within the scope's forward capacity."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "objective": "net_value",
+  "latency_sec": 24.388,
+  "prompt_char_len": 6285,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\ndecision_metrics_json.0.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8800,
+    "completion_tokens": 1012,
+    "total_tokens": 9812,
+    "estimated_cost_usd": 0.001285,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8800,
+        "completion_tokens": 1012,
+        "total_tokens": 9812,
+        "estimated_cost_usd": 0.0012848
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_468",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"spend_usd\":804.1,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"net_value\",\"value\":9821.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":336}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_948\"},\"spend_usd\":804.1,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"net_value\",\"value\":7049.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":11,\"denominator\":253}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Objective is net contribution from retained Coastal Collection orders.\"},{\"source_id\":\"ad-limit_365\",\"detail\":\"Scope 947 has an effective forward cap of 155 USD for ad 123.\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"Scope 948 has an effective forward cap of 77 USD for ad 124.\"}]",
+    "rationale": "Ad 123 in scope 947 is the most efficient performer with a net value per dollar of 12.21 compared to 8.77 for ad 124. Given the 155 USD budget and the effective forward cap of 155 USD for ad 123, the entire budget is allocated to ad 123 to maximize net contribution."
+  }
+}

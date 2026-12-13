@@ -1,0 +1,50 @@
+{
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.215,
+  "prompt_char_len": 6654,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4568,
+    "completion_tokens": 637,
+    "total_tokens": 5205,
+    "estimated_cost_usd": 0.000712,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4568,
+        "completion_tokens": 637,
+        "total_tokens": 5205,
+        "estimated_cost_usd": 0.0007116
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_430",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":602}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":550}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"spend_usd\":1143.38,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":39,\"denominator\":663}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3605\",\"detail\":\"Performance deck credits ad_68 with 224 outcomes.\"},{\"source_id\":\"scope_913\",\"detail\":\"Scope 913 forward capacity is 72 USD.\"},{\"source_id\":\"scope_914\",\"detail\":\"Scope 914 forward capacity is 35 USD.\"}]",
+    "rationale": "Ad 67 is the most efficient variant in scope 913 (4.80 USD/outcome) and is funded to its 72 USD limit. Ad 68 is the only eligible variant in scope 914 and is funded to its 35 USD limit, leaving 38 USD unallocated."
+  }
+}

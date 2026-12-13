@@ -1,0 +1,67 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 16.688,
+  "prompt_char_len": 5231,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_54"
+      },
+      "result_preview": "{\"ad_id\": \"ad_54\", \"media_facts\": [{\"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a still advertising creative for Ramp Token Spend Management, highlighting how finance teams can trace and own AI costs across teams and projects.\", \"on_screen_text\": [\"ramp\", \"AI costs. Clearer ownership.\", \"See spend by team, project or key where available.\", \"$884K spent this week\", \"Claude Opus 4.6\", \"$598,400\", \"Opus 4.6\", \"Highest spend\", \"984M\", \"Total tokens consumed\"], \"visual_frami"
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_55"
+      },
+      "result_preview": "{\"ad_id\": \"ad_55\", \"media_facts\": [{\"media_path\": \"media/ramp/ai-spend-visibility-29895819873336825.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This digital ad for Ramp highlights its Token Spend Management feature, showcasing an interface that tracks AI spend and token usage across different providers and models.\", \"on_screen_text\": [\"ramp\", \"AI spend changed. Know why.\", \"Trace changes by provider and model.\", \"Cursor $1,090\", \"Insights\", \"AI token spend\", \"Overview\", \"Briefing\", \"API keys\", \"People\", \"2.46B Output tokens\", \"Total spen"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 12918,
+    "completion_tokens": 698,
+    "total_tokens": 13616,
+    "estimated_cost_usd": 0.001571,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 12918,
+        "completion_tokens": 698,
+        "total_tokens": 13616,
+        "estimated_cost_usd": 0.001571
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_119",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":318.78,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":39,\"denominator\":216}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":268.44,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":27,\"denominator\":153}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"Copy and visual framing\",\"proposed_change\":\"Adopt the outcome-focused headline framing and provider-level breakdown used in ad_55 ('AI spend changed. Know why. Trace changes by provider and model').\",\"reference\":\"ad_55\",\"reason\":\"ad_54 generated zero attended demos during the launch cohort despite substantial spend, whereas ad_55 achieved a successful cost per outcome of $10.63 with a passing no-show rate.\",\"source_id\":\"ad_55\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ramp.md\",\"detail\":\"Primary metric is Cost per attended qualified demo for Token Spend Management.\"},{\"source_id\":\"scope_377\",\"detail\":\"Scope 377 is the only eligible scope for US Facebook finance teams.\"},{\"source_id\":\"ad-limit_82\",\"detail\":\"Ad limit for ad_55 sets forward max spend to $65.0.\"},{\"source_id\":\"delivery_887\",\"detail\":\"Ad_54 had zero qualifying outcomes in its delivery cohort.\"}]",
+    "rationale": "We commit $65 to ad_55 on scope_377 based on its approved forward cap and efficient cost per outcome of $10.63, while leaving the remaining $65 unallocated. Because ad_54 recorded a settled count of zero outcomes, account instructions recommend a follow-up creative revision and test to align its messaging with top-performing ad_55."
+  }
+}

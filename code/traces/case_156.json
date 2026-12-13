@@ -1,0 +1,76 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 32.333,
+  "prompt_char_len": 6448,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_09"
+      },
+      "result_preview": "{\"ad_id\": \"ad_09\", \"media_facts\": [{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This advertisement showcases the Apple Watch Series 12, highlighting its advanced heart rate sensing capabilities against a clean white background.\", \"on_screen_text\": [\"New\", \"The most accurate heart rate sensing in a wearable.\", \"62 bpm\", \"WATCH SERIES 12\", \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, u"
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_11"
+      },
+      "result_preview": "{\"ad_id\": \"ad_11\", \"media_facts\": [{\"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a product advertisement showcasing Apple AirPods Max 2 headphones in various color options arranged in a nested, concentric composition against a clean white background.\", \"on_screen_text\": [\"AirPods Max 2\"], \"visual_framing\": \"Centered, minimalist product shot featuring multiple pairs of AirPods Max 2 headphones nested symmetrically inside one another to display different color vari"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_11,scope_726) primary.value=188 != expected 88"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 4,
+    "prompt_tokens": 18681,
+    "completion_tokens": 1581,
+    "total_tokens": 20262,
+    "estimated_cost_usd": 0.002501,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 4,
+        "prompt_tokens": 18681,
+        "completion_tokens": 1581,
+        "total_tokens": 20262,
+        "estimated_cost_usd": 0.0025005
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_156",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_725\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_726\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_725\"},\"spend_usd\":1090.65,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":187,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":22,\"denominator\":913}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_725\"},\"spend_usd\":1090.65,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":121,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":52,\"denominator\":1404}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_726\"},\"spend_usd\":1158.85,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":88,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":22,\"denominator\":638}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Target brief detailing net fulfilled units of featured Apple products.\"},{\"source_id\":\"scope_725\",\"detail\":\"Twin Cities market scope with 62 USD forward cap.\"},{\"source_id\":\"scope_726\",\"detail\":\"Chicago market scope with 35 USD forward cap.\"},{\"source_id\":\"delivery_1417\",\"detail\":\"Delivery record for ad_09 in scope_725 crediting 187 outcomes.\"},{\"source_id\":\"delivery_1418\",\"detail\":\"Delivery record for ad_11 in scope_725 crediting 121 outcomes.\"},{\"source_id\":\"delivery_1419\",\"detail\":\"Delivery record for ad_11 in scope_726 crediting 88 outcomes.\"}]",
+    "rationale": "Fund ad_09 in Twin Cities (scope_725) with $62 and ad_11 in Chicago (scope_726) with $35 based on performance outcomes and market caps. In Twin Cities, ad_09 outperformed ad_11 (187 vs 121 outcomes), while ad_11 is the funded option in Chicago. $28 remains unallocated out of the $125 budget."
+  }
+}

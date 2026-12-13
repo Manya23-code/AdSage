@@ -1,0 +1,59 @@
+{
+  "case_id": "case_460",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "objective": "net_value",
+  "latency_sec": 20.783,
+  "prompt_char_len": 7024,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 4 validation errors for CaseOutput\ndecision_metrics_json.0.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.2.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.3.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9948,
+    "completion_tokens": 1420,
+    "total_tokens": 11368,
+    "estimated_cost_usd": 0.001563,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9948,
+        "completion_tokens": 1420,
+        "total_tokens": 11368,
+        "estimated_cost_usd": 0.0015628
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_460",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_935\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_936\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":338,\"primary\":{\"name\":\"net_value\",\"value\":12942.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":480}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_935\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":286,\"primary\":{\"name\":\"net_value\",\"value\":10758.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":63,\"denominator\":1092}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_935\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"net_value\",\"value\":6390.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":816}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_936\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":169,\"primary\":{\"name\":\"net_value\",\"value\":5844.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":834}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_935\",\"detail\":\"Scope 935 is the only eligible scope with available forward budget.\"},{\"source_id\":\"bose.md\",\"detail\":\"Objective is net contribution from retained Coastal Collection orders.\"}]",
+    "rationale": "Scope 935 is the only eligible scope with remaining forward budget. Within this scope, ad_123 is the most efficient performer for net contribution, with a ranking_helper_net_value_per_dollar of 8.58 compared to 5.1 for ad_124, and it meets the return rate guardrail."
+  }
+}

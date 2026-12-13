@@ -1,0 +1,50 @@
+{
+  "case_id": "case_480",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "objective": "cost_per_outcome",
+  "latency_sec": 14.538,
+  "prompt_char_len": 5409,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4173,
+    "completion_tokens": 550,
+    "total_tokens": 4723,
+    "estimated_cost_usd": 0.000637,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4173,
+        "completion_tokens": 550,
+        "total_tokens": 4723,
+        "estimated_cost_usd": 0.0006373
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_480",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_955\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_955\"},\"spend_usd\":392.72,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":28,\"denominator\":320}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_956\"},\"spend_usd\":392.72,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":28,\"denominator\":304}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_955\",\"detail\":\"Scope 955 is eligible with a forward cap of 135 USD.\"},{\"source_id\":\"scope_956\",\"detail\":\"Scope 956 is eligible with a forward cap of 67 USD.\"},{\"source_id\":\"ad-limit_379\",\"detail\":\"Ad 58 in scope 955 has an effective forward cap of 135 USD.\"},{\"source_id\":\"ad-limit_381\",\"detail\":\"Ad 61 in scope 956 has an effective forward cap of 67 USD.\"}]",
+    "rationale": "Ad 58 in scope 955 is the most efficient option with a cost per outcome of 5.17 USD compared to 7.55 USD for ad 61 in scope 956. Following the greedy allocation strategy, the entire 135 USD budget is allocated to ad 58 in scope 955, which is within its 135 USD forward cap."
+  }
+}

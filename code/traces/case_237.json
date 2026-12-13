@@ -1,0 +1,50 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.423,
+  "prompt_char_len": 9716,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5583,
+    "completion_tokens": 483,
+    "total_tokens": 6066,
+    "estimated_cost_usd": 0.000751,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5583,
+        "completion_tokens": 483,
+        "total_tokens": 6066,
+        "estimated_cost_usd": 0.0007515
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_237",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":264}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_674\",\"detail\":\"Production note specifies using the silent graphic cut and retaining the gift promise and search line in the first second, noting the live performer opening is excluded.\"},{\"source_id\":\"cadbury.md\",\"detail\":\"Primary metric is cost per confirmed free-gift claim.\"}]",
+    "rationale": "Ad 23 is the bookable version as it aligns with the production note requiring a silent graphic cut that displays the gift promise and search line in the first second, whereas Ad 21 features a live performer opening. Ad 23 also demonstrates superior efficiency with a lower rejected claim rate (4.55%) compared to Ad 21 (5.0%), both of which pass the secondary guardrail."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.178,
+  "prompt_char_len": 5531,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4276,
+    "completion_tokens": 467,
+    "total_tokens": 4743,
+    "estimated_cost_usd": 0.000614,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4276,
+        "completion_tokens": 467,
+        "total_tokens": 4743,
+        "estimated_cost_usd": 0.0006144
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_385",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_891\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_890\"},\"spend_usd\":1435.56,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":588}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_891\"},\"spend_usd\":1435.56,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":744}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_890\",\"detail\":\"Scope 890 has an effective forward cap of 0.0 USD per ad-limit_315.\"},{\"source_id\":\"scope_891\",\"detail\":\"Scope 891 has an effective forward cap of 65.0 USD per ad-limit_317.\"}]",
+    "rationale": "Scope 890 is ineligible for further spend due to an effective forward cap of 0.0 USD (ad-limit_315). Scope 891 is eligible for 65.0 USD of the requested budget, which is the maximum capacity approved for ad_98."
+  }
+}

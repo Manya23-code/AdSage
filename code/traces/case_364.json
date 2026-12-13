@@ -1,0 +1,61 @@
+{
+  "case_id": "case_364",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "objective": "net_value",
+  "latency_sec": 103.935,
+  "prompt_char_len": 6081,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2207"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2207\", \"scope_id\": \"scope_1257\", \"delivery_date\": \"2026-05-20\", \"impressions\": 101402, \"clicks\": 2842, \"interactions\": 4634, \"video_starts\": null, \"spend_usd\": 1084.44, \"ad_id\": \"ad_123\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {}, \"funnel_by_delivery\": {\"delivery_2207\": {\"landing_engaged_session\": {\"report_id\": \"outcome-report_4637\", \"delivery_id\": \"delivery_2207\", \"event\": \"landing_engaged_session\", \"stage\": \"funnel\", \"count\": 728, \"reported_on\": \"2026-05-21\", \"settles_on\": null, \"measurement_definition\": \"Engaged s"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9569,
+    "completion_tokens": 861,
+    "total_tokens": 10430,
+    "estimated_cost_usd": 0.001952,
+    "models_used": [
+      "gemini:gemini-3.8-flash"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "calls": 2,
+        "prompt_tokens": 9569,
+        "completion_tokens": 861,
+        "total_tokens": 10430,
+        "estimated_cost_usd": 0.00195195
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_364",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1258\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1258\"},\"spend_usd\":1148.28,\"qualifying_outcomes\":266,\"primary\":{\"name\":\"net_value\",\"value\":10023.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":25,\"denominator\":550}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1258\"},\"spend_usd\":1148.28,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"net_value\",\"value\":7671.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":630}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Client brief specifying primary metric as net contribution from retained Coastal Collection orders after returns.\"},{\"source_id\":\"delivery_2207\",\"detail\":\"Historical delivery in ineligible scope_1257 tracking landing sessions rather than retained product orders.\"},{\"source_id\":\"outcome-report_4637\",\"detail\":\"Delivery 2207 landing engaged sessions count (728) from a partial reporting window.\"},{\"source_id\":\"scope_1258\",\"detail\":\"Eligible iOS Facebook feed scope in New York with a forward max spend of $155.\"},{\"source_id\":\"delivery_2204\",\"detail\":\"Delivery for ad_123 in scope_1258 generating $1,148.28 spend and 266 confirmed outcomes.\"},{\"source_id\":\"secondary-report_2236\",\"detail\":\"Return rate report for ad_123 confirming 4.55% returns (25/550), meeting the 8% limit.\"},{\"source_id\":\"delivery_2205\",\"detail\":\"Delivery for ad_124 in scope_1258 generating $1,148.28 spend and 210 confirmed outcomes.\"},{\"source_id\":\"secondary-report_2237\",\"detail\":\"Return rate report for ad_124 confirming 6.35% returns (40/630), meeting the 8% limit.\"}]",
+    "rationale": "Delivery 2207 cannot serve as a usable benchmark because it tracked upper-funnel landing sessions rather than paid, fulfilled Coastal Collection orders after returns, and ran in ineligible scope_1257. Within eligible scope_1258, ad_123 outperforms ad_124 with a superior net value efficiency of $8.73 per dollar spent ($10,023.72 net value across 266 retained orders on $1,148.28 spend) versus $6.68 per dollar. Both ads pass the return rate guardrail (4.55% and 6.35% vs <= 8%), so the entire $155 budget is allocated to ad_123."
+  }
+}

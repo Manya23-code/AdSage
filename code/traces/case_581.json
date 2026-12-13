@@ -1,0 +1,50 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.009,
+  "prompt_char_len": 6409,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4394,
+    "completion_tokens": 491,
+    "total_tokens": 4885,
+    "estimated_cost_usd": 0.000636,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4394,
+        "completion_tokens": 491,
+        "total_tokens": 4885,
+        "estimated_cost_usd": 0.0006358
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_581",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1344\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1344\"},\"spend_usd\":609.76,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":480}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1344\"},\"spend_usd\":609.76,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":400}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1344\",\"detail\":\"Scope 1344 is the only eligible scope for the campaign.\"},{\"source_id\":\"red-bull.md\",\"detail\":\"Primary metric is cost per verified multipack order.\"},{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 uses the required festive get-together multipack video.\"}]",
+    "rationale": "Ad 67 is selected for the full $145 budget as it shares the lowest cost per outcome (4.48) with Ad 68 but maintains a lower stock-related cancellation rate (5.0% vs 6.0%). Retailer availability should be checked before the festive montage to ensure the featured multipack is in stock, aligning with the campaign's focus on fulfilled orders."
+  }
+}

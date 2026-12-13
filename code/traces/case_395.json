@@ -1,0 +1,50 @@
+{
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.649,
+  "prompt_char_len": 7159,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4747,
+    "completion_tokens": 469,
+    "total_tokens": 5216,
+    "estimated_cost_usd": 0.000662,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4747,
+        "completion_tokens": 469,
+        "total_tokens": 5216,
+        "estimated_cost_usd": 0.0006623
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_395",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":104,\"denominator\":1300}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":143,\"denominator\":1300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"flipkart.md\",\"detail\":\"Primary metric is cost per completed first app order.\"},{\"source_id\":\"secondary-report_1191\",\"detail\":\"Ad 86 meets the 10% failure rate guardrail.\"},{\"source_id\":\"secondary-report_1190\",\"detail\":\"Ad 85 fails the 10% failure rate guardrail.\"}]",
+    "rationale": "Ad 86 is the only eligible creative in scope 530 that meets the 10% first-order delivery failure rate guardrail. Ad 85, while more efficient, fails the secondary metric requirement and is therefore ineligible for funding."
+  }
+}

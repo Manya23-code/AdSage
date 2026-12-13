@@ -1,0 +1,61 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.654,
+  "prompt_char_len": 7886,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Proposed comparison missing required pricing key 'estimated_cost_usd'",
+        "Proposed comparison missing required pricing key 'available_for_test_usd'",
+        "Proposed comparison missing required pricing key 'fits_budget'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9794,
+    "completion_tokens": 1453,
+    "total_tokens": 11247,
+    "estimated_cost_usd": 0.001561,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9794,
+        "completion_tokens": 1453,
+        "total_tokens": 11247,
+        "estimated_cost_usd": 0.0015606
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_352",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 71,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":53}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":51}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":8,\"denominator\":61}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Test: Simplified eligibility check for <4 lines\",\"Control: Standard 4-line requirement\"],\"varied\":[\"Eligibility criteria\"],\"held_fixed\":[\"Platform\",\"Region\",\"Creative\"],\"decision_rule\":\"Compare cost per qualifying household and transfer failure rate; switch if test maintains failure rate <= 10% while increasing conversion volume.\",\"estimated_cost_usd\":64,\"available_for_test_usd\":71,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Primary metric and qualifying outcome definition.\"},{\"source_id\":\"scope_299\",\"detail\":\"Dallas–Fort Worth scope forward cap.\"},{\"source_id\":\"scope_300\",\"detail\":\"Houston scope forward cap.\"},{\"source_id\":\"ad-limit_28\",\"detail\":\"Signed placement clearance for ad_28 in scope_299.\"}]",
+    "rationale": "Allocations fund the most efficient passing ads in Dallas–Fort Worth (ad_28) and Houston (ad_29) up to their effective forward caps. The remaining $71 budget supports a proposed test in Dallas–Fort Worth to evaluate lower eligibility thresholds, which is feasible given the $32/arm requirement."
+  }
+}

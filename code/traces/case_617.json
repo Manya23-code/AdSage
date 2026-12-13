@@ -1,0 +1,59 @@
+{
+  "case_id": "case_617",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.317,
+  "prompt_char_len": 6189,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. nike.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_617; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8820,
+    "completion_tokens": 1032,
+    "total_tokens": 9852,
+    "estimated_cost_usd": 0.001295,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8820,
+        "completion_tokens": 1032,
+        "total_tokens": 9852,
+        "estimated_cost_usd": 0.0012948
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_617",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"spend_usd\":642.24,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":46,\"denominator\":621}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1067\"},\"spend_usd\":642.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.64,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":628}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1066\",\"detail\":\"Scope 1066 is eligible with a forward max spend of 125 USD.\"},{\"source_id\":\"ad-limit_470\",\"detail\":\"Ad 92 in scope 1066 has an effective forward cap of 125 USD.\"},{\"source_id\":\"nike.md\",\"detail\":\"Ad 92 is more efficient than Ad 93 based on cost per outcome.\"}]",
+    "rationale": "Ad 92 in scope 1066 is the most efficient eligible ad with a cost per outcome of 3.96 USD and meets the secondary return rate guardrail. The full budget of 125 USD is allocated to ad 92, which is within its effective forward cap of 125 USD."
+  }
+}

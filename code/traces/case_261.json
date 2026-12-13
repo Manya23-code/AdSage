@@ -1,0 +1,50 @@
+{
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "objective": "cost_per_outcome",
+  "latency_sec": 13.095,
+  "prompt_char_len": 6533,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4564,
+    "completion_tokens": 672,
+    "total_tokens": 5236,
+    "estimated_cost_usd": 0.000725,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4564,
+        "completion_tokens": 672,
+        "total_tokens": 5236,
+        "estimated_cost_usd": 0.0007252
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_261",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_804\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_805\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_804\"},\"spend_usd\":328.35,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":45,\"denominator\":480}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_804\"},\"spend_usd\":328.35,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":70,\"denominator\":740}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_805\"},\"spend_usd\":348.9,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":565}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3267\",\"detail\":\"Performance deck credits ad_05 with 105 outcomes in scope_804.\"},{\"source_id\":\"scope_804\",\"detail\":\"Scope 804 forward max spend is 60 USD.\"},{\"source_id\":\"scope_805\",\"detail\":\"Scope 805 forward max spend is 35 USD.\"}]",
+    "rationale": "Ad_05 is the most efficient creative across all eligible scopes, with a cost per outcome of 3.13 USD in scope_804 and 5.81 USD in scope_805, both meeting the 12% rejection rate guardrail. We allocate the full forward capacity of 60 USD to scope_804 and 35 USD to scope_805, leaving 25 USD unallocated."
+  }
+}

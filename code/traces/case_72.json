@@ -1,0 +1,107 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "objective": "cost_per_outcome",
+  "latency_sec": 58.149,
+  "prompt_char_len": 7058,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_1984"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_1984\", \"scope_id\": \"scope_1096\", \"delivery_date\": \"2026-11-10\", \"impressions\": 312970, \"clicks\": 7098, \"interactions\": 7868, \"video_starts\": null, \"spend_usd\": 1387.82, \"ad_id\": \"ad_91\", \"source_kind\": \"extra_delivery\"}], \"extra_scopes\": [{\"scope_id\": \"scope_1096\", \"case_id\": null, \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": null, \"max_spend_us"
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_91"
+      },
+      "result_preview": "{\"ad_id\": \"ad_91\", \"media_facts\": [{\"media_path\": \"media/meesho/first-order-offer-953573607005202.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"An e-commerce promotional image showcasing a traditional Indian girl's lehenga set in red and white with gold borders, accompanied by associated ad copy offering up to 35% off on the first order with free delivery, cash on delivery, and easy returns.\", \"on_screen_text\": [\"s-10022669\"], \"visual_framing\": \"Top-down product flat lay shot on a plain white background, featuring a three-piece ethnic wear"
+    },
+    {
+      "turn": 3,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome",
+        "qualifying_outcomes": 154,
+        "spend_usd": 1387.82
+      },
+      "result_preview": "{\"spend_usd\": 1387.82, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 6 validation errors for CaseOutput\nallocations_json.0.scope\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_85'..., 'allocation_usd': 120}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nallocations_json.0. scope\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'scope_id': 'scope_1097'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden\ncreative_recommendations_json.0.proposed_change\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_85'...\", 'source_id': 'ad_91'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd...leted first app order.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd...leted first app order.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd...leted first app order.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\nallocations_json.0.scope\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_85'..., 'allocation_usd': 120}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nallocations_json.0.scope_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scope_1097', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 6,
+    "prompt_tokens": 30043,
+    "completion_tokens": 3717,
+    "total_tokens": 33760,
+    "estimated_cost_usd": 0.005054,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-120b"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 5,
+        "prompt_tokens": 25749,
+        "completion_tokens": 1975,
+        "total_tokens": 27724,
+        "estimated_cost_usd": 0.0033649
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "calls": 1,
+        "prompt_tokens": 4294,
+        "completion_tokens": 1742,
+        "total_tokens": 6036,
+        "estimated_cost_usd": 0.0016893
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_72",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":224}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":406}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"proposed_change\":\"Add an explicit first‑order discount (e.g., \\\"Up to 35% off your first order\\\") and trust‑badge copy about free delivery and cash‑on‑delivery, mirroring the incentive framing in peer Meesho ad ad_91.\",\"reference\":\"ad_91\",\"reason\":\"Peer ad ad_91 uses a clear discount claim and delivery guarantees that drive engagement; applying the same framing to Flipkart’s winning ad should improve the first‑order conversion target.\",\"source_id\":\"ad_91\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_85 baseline\",\"ad_85 with discount copy\"],\"varied\":[\"creative copy and incentive framing\"],\"held_fixed\":[\"audience\",\"placement\",\"budget\"],\"decision_rule\":\"Test the discount‑framed variant against the baseline in Hyderabad (scope_1097) measuring cost per first paid delivered eligible app order; allocate the full $120 budget to the baseline ad while the test uses the remaining unallocated budget (if any).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Question asks to set an engagement target using Meesho as reference and identify client spend that makes sense for first paid delivered eligible app orders.\"},{\"source_id\":\"flipkart.md\",\"detail\":\"Brief defines primary metric cost per completed first app order.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible Hyderabad scope with forward_max_spend_usd $120.\"},{\"source_id\":\"ad_85\",\"detail\":\"Cost per outcome $5.23, secondary failure rate 6.25%, passes guardrail.\"},{\"source_id\":\"ad_86\",\"detail\":\"Cost per outcome $6.46, secondary failure rate 6.9%, passes guardrail.\"},{\"source_id\":\"ad_91\",\"detail\":\"Peer Meesho ad uses explicit discount and free‑delivery messaging that drives engagement.\"}]",
+    "rationale": "Ad 85 has the lowest cost per outcome (5.23 USD) and meets the ≤10% failure‑rate guardrail, so the $120 forward budget is allocated to it. A creative tweak inspired by Meesho ad ad_91 (explicit discount and trust badges) is proposed for the next test to boost engagement."
+  }
+}

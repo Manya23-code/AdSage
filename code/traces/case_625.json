@@ -1,0 +1,50 @@
+{
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.439,
+  "prompt_char_len": 7527,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4822,
+    "completion_tokens": 521,
+    "total_tokens": 5343,
+    "estimated_cost_usd": 0.000691,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4822,
+        "completion_tokens": 521,
+        "total_tokens": 5343,
+        "estimated_cost_usd": 0.0006906
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_625",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"allocation_usd\":128},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1375\"},\"allocation_usd\":27}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":35,\"denominator\":250}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":29,\"denominator\":203}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1375\",\"detail\":\"Greater London scope is eligible for booking.\"},{\"source_id\":\"ad-limit_692\",\"detail\":\"Ad 76 is capped at 128 USD due to specific trim artwork requirements.\"},{\"source_id\":\"ad-limit_695\",\"detail\":\"Ad 75 is capped at 155 USD but requires trim-specific artwork.\"}]",
+    "rationale": "Both ads have identical historical cost-per-outcome (6.27 USD) and pass the dealer no-show rate guardrail. Ad 76 is prioritized for the 128 USD block as it meets the trim-specific artwork requirement for the dealer-calendar placement, with the remaining 27 USD allocated to ad 75."
+  }
+}

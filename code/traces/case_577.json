@@ -1,0 +1,50 @@
+{
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "objective": "net_value",
+  "latency_sec": 12.548,
+  "prompt_char_len": 5872,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4303,
+    "completion_tokens": 484,
+    "total_tokens": 4787,
+    "estimated_cost_usd": 0.000624,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4303,
+        "completion_tokens": 484,
+        "total_tokens": 4787,
+        "estimated_cost_usd": 0.0006239
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_577",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"net_value\",\"value\":3176.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":72,\"denominator\":1200}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"net_value\",\"value\":4736.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":9,\"unit\":\"confirmed\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":81,\"denominator\":900}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_630\",\"detail\":\"Scope 630 is the only eligible scope for the $125 budget.\"},{\"source_id\":\"secondary-report_1345\",\"detail\":\"Ad 51 meets the 8% late gift delivery rate guardrail (6.0%).\"},{\"source_id\":\"secondary-report_1344\",\"detail\":\"Ad 50 fails the 8% late gift delivery rate guardrail (9.0%).\"}]",
+    "rationale": "Ad 50 is excluded because it fails the secondary guardrail (9.0% > 8%). Ad 51 is the only eligible and passing creative for scope 630, so the full $125 budget is allocated to it."
+  }
+}

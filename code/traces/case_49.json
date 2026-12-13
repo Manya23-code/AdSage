@@ -1,0 +1,61 @@
+{
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 37.807,
+  "prompt_char_len": 5446,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncase_id\n  Field required [type=missing, input_value={'allocations_json': [{'a... customer acquisition.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nallocations_json.0.scope\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_72'..., 'allocation_usd': 150}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nallocations_json.0.scope_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scope_666', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden"
+      ],
+      "warnings": [
+        "Stripped stray top-level keys: [' case_id']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8341,
+    "completion_tokens": 1137,
+    "total_tokens": 9478,
+    "estimated_cost_usd": 0.001289,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8341,
+        "completion_tokens": 1137,
+        "total_tokens": 9478,
+        "estimated_cost_usd": 0.0012889
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_49",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_666\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_666\"},\"spend_usd\":382.88,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":316}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_668\"},\"spend_usd\":382.88,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":6.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":296}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"amul.md\",\"detail\":\"Amul brief outlining primary metric and qualifying outcomes\"},{\"source_id\":\"scope_666\",\"detail\":\"Eligible scope in Parbhani with Facebook iOS feed\"},{\"source_id\":\"scope_668\",\"detail\":\"Eligible scope in Nashik with Facebook Android feed\"},{\"source_id\":\"delivery_1335\",\"detail\":\"Delivery record for ad_72 in scope_666\"},{\"source_id\":\"delivery_1337\",\"detail\":\"Delivery record for ad_71 in scope_668\"}]",
+    "rationale": "The next $150 budget is allocated entirely to ad_72 in scope_666 (Parbhani, iOS) because it achieves the lowest cost per verified in-store purchase ($5.98) while comfortably meeting the secondary invalid campaign code rate guardrail of 7.59% (<=10%). Scope_668 (Nashik, Android) has a higher cost per outcome of $8.70. The regional breakdown by parlour location and mobile operating system effectively isolates high-intent customer acquisition."
+  }
+}

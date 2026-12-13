@@ -1,0 +1,50 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.877,
+  "prompt_char_len": 9833,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5632,
+    "completion_tokens": 549,
+    "total_tokens": 6181,
+    "estimated_cost_usd": 0.000783,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5632,
+        "completion_tokens": 549,
+        "total_tokens": 6181,
+        "estimated_cost_usd": 0.0007828
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_614",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":116},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":19}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":480}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":352}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1373\",\"detail\":\"Greater London scope is eligible for the Secret Santa placement.\"},{\"source_id\":\"ad-limit_680\",\"detail\":\"Ad 21 is capped at 116 USD per the talent window sign-off.\"},{\"source_id\":\"ad-limit_683\",\"detail\":\"Ad 23 is eligible for the remaining budget in scope 1373.\"}]",
+    "rationale": "Both ads perform identically at 5.35 USD per outcome and meet the secondary guardrail. Following the greedy allocation baseline and the 116 USD cap on ad_21, we allocate 116 USD to ad_21 and the remaining 19 USD to ad_23. For a shorter version, I would retain the postal booth reveal and the presenter's purple gift message board as required by the sign-off."
+  }
+}

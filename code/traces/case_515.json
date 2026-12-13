@@ -1,0 +1,50 @@
+{
+  "case_id": "case_515",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.318,
+  "prompt_char_len": 6213,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4484,
+    "completion_tokens": 504,
+    "total_tokens": 4988,
+    "estimated_cost_usd": 0.00065,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4484,
+        "completion_tokens": 504,
+        "total_tokens": 4988,
+        "estimated_cost_usd": 0.00065
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_515",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"spend_usd\":531.88,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":300}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"spend_usd\":531.88,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":132}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"amul.md\",\"detail\":\"Primary metric is cost per verified in-store purchase.\"},{\"source_id\":\"ad-limit_598\",\"detail\":\"Current signed spend clearance for ad_72 is $85.\"},{\"source_id\":\"ad-limit_599\",\"detail\":\"Current signed spend clearance for ad_71 is $65.\"}]",
+    "rationale": "The total budget of $150 is fully allocated based on the effective forward caps for ad_72 ($85) and ad_71 ($65), leaving $0 for next week. Both ads meet the secondary guardrail for invalid campaign code rates, and no further budget can be carried forward."
+  }
+}

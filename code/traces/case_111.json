@@ -1,0 +1,50 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 30.81,
+  "prompt_char_len": 6121,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4147,
+    "completion_tokens": 578,
+    "total_tokens": 4725,
+    "estimated_cost_usd": 0.000646,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4147,
+        "completion_tokens": 578,
+        "total_tokens": 4725,
+        "estimated_cost_usd": 0.0006459
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_111",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":420}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":39,\"denominator\":300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"github.md\",\"detail\":\"Brief specifying primary metric and qualifying outcomes.\"},{\"source_id\":\"scope_370\",\"detail\":\"Eligible scope with $130 forward max spend.\"},{\"source_id\":\"scope_371\",\"detail\":\"Ineligible scope.\"},{\"source_id\":\"delivery_878\",\"detail\":\"Delivery record for ad_140 in scope_370.\"},{\"source_id\":\"delivery_877\",\"detail\":\"Delivery record for ad_139 in scope_370.\"},{\"source_id\":\"ad_140\",\"detail\":\"Winning ad meeting guardrails.\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad failing the workflow verification failure rate guardrail of 12%.\"}]",
+    "rationale": "Ad 140 earns the next $130 in scope 370 because it successfully meets the 12% workflow verification failure rate guardrail (at 10%) with a confirmed cost per outcome of $5.50. Ad 139 is disqualified due to exceeding the failure rate limit at 13%."
+  }
+}

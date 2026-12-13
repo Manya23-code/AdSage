@@ -1,0 +1,70 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.868,
+  "prompt_char_len": 7690,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2014"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2014\", \"scope_id\": \"scope_1117\", \"delivery_date\": \"2026-07-07\", \"impressions\": 32484, \"clicks\": 1104, \"interactions\": 1428, \"video_starts\": null, \"spend_usd\": 338.36, \"ad_id\": \"ad_122\", \"source_kind\": \"extra_delivery\"}], \"extra_scopes\": [{\"scope_id\": \"scope_1117\", \"case_id\": null, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": null, \"max_spend_usd\": null}], \""
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd...return rate under 10%.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd...return rate under 10%.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd...return rate under 10%.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 14957,
+    "completion_tokens": 1706,
+    "total_tokens": 16663,
+    "estimated_cost_usd": 0.002178,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 14957,
+        "completion_tokens": 1706,
+        "total_tokens": 16663,
+        "estimated_cost_usd": 0.0021781
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_106",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":29,\"denominator\":348}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":18,\"denominator\":252}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"opening hook\",\"proposed_change\":\"Incorporate a direct product close-up or creator call-out highlighting call clarity and jewelry-like styling as demonstrated by peer ad ad_122.\",\"reference\":\"ad_122\",\"reason\":\"Peer ad ad_122 (Anker soundcore AeroClip 2) effectively leverages reviewer validation ('Mrwhosetheboss Tested') and close-up product clarity to drive high engagement.\",\"source_id\":\"ad_122\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"JBL Soundgear Clips baseline hook\",\"Anker soundcore-inspired reviewer validation hook\"],\"varied\":[\"opening hook and framing\"],\"held_fixed\":[\"platform\",\"audience\",\"cta\"],\"decision_rule\":\"Roll out the creative variation if cost per retained order improves while maintaining a return rate under 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_106\",\"detail\":\"Case 106 review request referencing delivery_2014 and Anker soundcore benchmark.\"},{\"source_id\":\"scope_1118\",\"detail\":\"Active eligible scope in California with forward max spend $150.\"},{\"source_id\":\"ad_117\",\"detail\":\"Winning JBL Soundgear Clips ad in scope_1118 with $5.15 cost per outcome and 8.33% return rate.\"},{\"source_id\":\"ad_122\",\"detail\":\"Anker soundcore peer ad featuring clear calls and reviewer testing.\"},{\"source_id\":\"jbl.md\",\"detail\":\"JBL brief specifying cost per retained Soundgear Clips order as primary metric.\"}]",
+    "rationale": "Ad 117 is the most efficient passing ad in scope_1118 with a cost per outcome of $5.15 and meets the 10% return rate guardrail, receiving the full $150 budget. Anker soundcore's peer ad ad_122 provides an effective engagement and review-backed benchmark to inform upcoming creative tests. Retained Soundgear Clips orders remain profitable and justified under scope_1118."
+  }
+}

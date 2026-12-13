@@ -1,0 +1,50 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.781,
+  "prompt_char_len": 5650,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4247,
+    "completion_tokens": 502,
+    "total_tokens": 4749,
+    "estimated_cost_usd": 0.000625,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4247,
+        "completion_tokens": 502,
+        "total_tokens": 4749,
+        "estimated_cost_usd": 0.0006255
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_354",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":28,\"denominator\":152}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":32,\"denominator\":204}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2199\",\"detail\":\"Reference extract for campaign performance review.\"},{\"source_id\":\"scope_1252\",\"detail\":\"Eligible scope for budget allocation.\"},{\"source_id\":\"secondary-report_2230\",\"detail\":\"Secondary metric performance for ad_54.\"},{\"source_id\":\"secondary-report_2231\",\"detail\":\"Secondary metric performance for ad_55.\"}]",
+    "rationale": "Ad_54 is the most efficient performer in scope_1252 with a cost per outcome of $4.93, which is lower than ad_55's $6.16. Both ads meet the secondary guardrail of a <20% no-show rate, so the full $130 budget is allocated to ad_54."
+  }
+}

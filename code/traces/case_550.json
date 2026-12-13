@@ -1,0 +1,50 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 5.044,
+  "prompt_char_len": 8016,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4925,
+    "completion_tokens": 738,
+    "total_tokens": 5663,
+    "estimated_cost_usd": 0.000788,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4925,
+        "completion_tokens": 738,
+        "total_tokens": 5663,
+        "estimated_cost_usd": 0.0007877
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_550",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.36,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":42,\"denominator\":784}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":35,\"denominator\":637}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_145\",\"element\":\"copy\",\"proposed_change\":\"Retain the 'Check holiday pickup availability' opening line for all future flights.\",\"reference\":\"ab-test_550\",\"reason\":\"The treatment ad (ad_145) significantly outperformed the control (ad_09) in net fulfilled units (154 vs 91) while maintaining a safe late fulfillment rate.\",\"source_id\":\"ab-test_550\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_550\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_145) achieved 154 outcomes (5.36% late rate) vs Arm A (ad_09) with 91 outcomes (5.49% late rate). Both passed the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_550\",\"detail\":\"A/B test comparing ad_09 and ad_145 in Twin Cities showed ad_145 generated 154 net fulfilled units.\"},{\"source_id\":\"scope_131\",\"detail\":\"Scope 131 is eligible for the full $125 budget.\"}]",
+    "rationale": "Ad_145 outperformed ad_09 in the Twin Cities A/B test, generating 154 net fulfilled units compared to 91, while both ads remained within the 6% late fulfillment rate guardrail. Given the superior performance, the creative edit in ad_145 is recommended for continued use, and the full $125 budget is allocated to ad_145."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.193,
+  "prompt_char_len": 10314,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5706,
+    "completion_tokens": 456,
+    "total_tokens": 6162,
+    "estimated_cost_usd": 0.000753,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5706,
+        "completion_tokens": 456,
+        "total_tokens": 6162,
+        "estimated_cost_usd": 0.000753
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_570",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":322}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":306}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_632\",\"detail\":\"Inventory confirmed a caption-only placement for ad_12.\"},{\"source_id\":\"ad-limit_635\",\"detail\":\"Inventory confirmed a caption-only placement for ad_13.\"}]",
+    "rationale": "Both ad_12 and ad_13 have identical historical cost-per-outcome performance, but ad_12 is preferred due to a lower seven-day uninstall rate (6.52% vs 7.84%). As the placement is caption-only, ad_12 meets the requirement without needing a new asset."
+  }
+}

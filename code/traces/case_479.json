@@ -1,0 +1,50 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.546,
+  "prompt_char_len": 10241,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5637,
+    "completion_tokens": 761,
+    "total_tokens": 6398,
+    "estimated_cost_usd": 0.000868,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5637,
+        "completion_tokens": 761,
+        "total_tokens": 6398,
+        "estimated_cost_usd": 0.0008681
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_479",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":618}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_181\",\"element\":\"copy\",\"proposed_change\":\"Retain the opening line 'See how the clip sits around your ear before choosing a pair.'\",\"reference\":\"ab-test_479\",\"reason\":\"The A/B test confirmed that adding this specific opening line to the ad copy significantly improved performance, reducing the cost per retained order from $10.28 to $5.87 while maintaining a return rate below the 10% threshold.\",\"source_id\":\"ab-test_479\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_479\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_181) achieved a lower cost per retained order ($5.87) compared to Arm A (ad_117, $10.28), both passing the secondary return rate guardrail.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_479\",\"detail\":\"A/B test comparing ad_117 and ad_181 in California showed ad_181 is more efficient.\"},{\"source_id\":\"jbl.md\",\"detail\":\"Primary metric is cost per retained Soundgear Clips order.\"}]",
+    "rationale": "The A/B test (ab-test_479) confirms that the creative edit in ad_181 is highly effective, reducing the cost per retained order to $5.87 while keeping the return rate at 8.74% (below the 10% limit). We have allocated the full $150 budget to ad_181 in California to maximize retained orders."
+  }
+}

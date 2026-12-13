@@ -1,0 +1,59 @@
+{
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "objective": "cost_per_outcome",
+  "latency_sec": 22.926,
+  "prompt_char_len": 7559,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_21,scope_552) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9264,
+    "completion_tokens": 962,
+    "total_tokens": 10226,
+    "estimated_cost_usd": 0.001311,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9264,
+        "completion_tokens": 962,
+        "total_tokens": 10226,
+        "estimated_cost_usd": 0.0013112
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_432",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":406.6,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":495}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":342.35,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":670}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_552\",\"detail\":\"Greater London scope is eligible for allocation.\"},{\"source_id\":\"ad-limit_112\",\"detail\":\"Forward cap for ad_23 in scope_552 is 67.0 USD.\"},{\"source_id\":\"outcome-report_2411\",\"detail\":\"ad_21 has zero confirmed outcomes in scope_552.\"}]",
+    "rationale": "Ad_23 is the only eligible ad with confirmed outcomes in scope_552 and is funded to its forward cap of 67 USD. Ad_21 remains pending with zero confirmed outcomes, and per the account note, no follow-up creative test is recommended as the cohort has not settled."
+  }
+}

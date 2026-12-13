@@ -1,0 +1,61 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 17.039,
+  "prompt_char_len": 7780,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Question asks for a creative edit/copy change/opening test, so creative_recommendations_json cannot be empty"
+      ],
+      "warnings": [
+        "Stripped stray top-level keys: ['evidence_refs_json ']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9461,
+    "completion_tokens": 1514,
+    "total_tokens": 10975,
+    "estimated_cost_usd": 0.001552,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9461,
+        "completion_tokens": 1514,
+        "total_tokens": 10975,
+        "estimated_cost_usd": 0.0015517
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_128",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":35,\"denominator\":637}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_145\",\"element\":\"ad copy opening hook\",\"proposed_change\":\"Add 'Check holiday pickup availability for this Apple Watch before you order.' to the caption.\",\"reference\":\"ab-test_128\",\"reason\":\"Arm B achieved higher primary outcomes (154 vs 91), but its secondary fulfillment rate is pending until 2026-12-23 and cannot be applied before the decision deadline.\",\"source_id\":\"ab-test_128\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_128\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Check holiday pickup availability opening hook added to ad_145\"],\"held_fixed\":[\"Audience, platform, delivery dates, media asset, offer, CTA, and spend\"],\"finding\":\"Arm A (ad_09) achieved 91 outcomes with a confirmed secondary rate of 5.49% (passing the <= 6% limit). Arm B (ad_145) achieved 154 outcomes, but its secondary rate report settles on 2026-12-23 (pending as of 2026-12-19 cutoff).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Target campaign brief outlining primary and secondary metrics for Apple gifts.\"},{\"source_id\":\"ab-test_128\",\"detail\":\"A/B test report showing arm results and pending secondary status for ad_145 as of 2026-12-19.\"},{\"source_id\":\"scope_133\",\"detail\":\"Twin Cities eligible scope with $125 forward budget.\"}]",
+    "rationale": "The team cannot apply the proposed creative edit (ad_145) in Twin Cities before the next flight because its secondary late gift fulfillment rate report is pending and settles on 2026-12-23, which is past the 2026-12-19 cutoff and decision deadline. Therefore, budget is allocated to the safe passing control ad (ad_09) in scope_133."
+  }
+}

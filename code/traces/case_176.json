@@ -1,0 +1,89 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "objective": "cost_per_outcome",
+  "latency_sec": 51.809,
+  "prompt_char_len": 7558,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2064"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2064\", \"scope_id\": \"scope_1153\", \"delivery_date\": \"2026-03-17\", \"impressions\": 141135, \"clicks\": 3045, \"interactions\": 6210, \"video_starts\": null, \"spend_usd\": 1531.2, \"ad_id\": \"ad_44\", \"source_kind\": \"extra_delivery\"}], \"extra_scopes\": [{\"scope_id\": \"scope_1153\", \"case_id\": null, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": null, \"max_spend_usd\": null}],"
+    },
+    {
+      "turn": 2,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "qualifying_outcomes": 120,
+        "spend_usd": 1531.2,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"spend_usd\": 1531.2, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2367 (char 2366)"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'c... messaging engagement.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'c... messaging engagement.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'c... messaging engagement.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 5,
+    "prompt_tokens": 24356,
+    "completion_tokens": 2358,
+    "total_tokens": 26714,
+    "estimated_cost_usd": 0.003379,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 5,
+        "prompt_tokens": 24356,
+        "completion_tokens": 2358,
+        "total_tokens": 26714,
+        "estimated_cost_usd": 0.0033788
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_176",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":507}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":693}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"opening hook\",\"proposed_change\":\"Incorporate a glowing messaging/notification visual cue inspired by Google Pixel's HiLight feature.\",\"reference\":\"Google Pixel's ad_44 highlights a glowing messaging feature notification on a watch screen.\",\"reason\":\"Peer creative ad_44 demonstrates how a glowing notification element can enhance visual interest for messaging features.\",\"source_id\":\"ad_44\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Google Pixel Benchmark\",\"Samsung Fold8 Standard\"],\"varied\":[\"Messaging engagement target and notification visuals\"],\"held_fixed\":[\"Channel and platform spend parameters\"],\"decision_rule\":\"Set an engagement target for the next creative test using Google Pixel's reference extract delivery_2064 as a benchmark for interactive messaging engagement.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2064\",\"detail\":\"Google Pixel delivery reference extract.\"},{\"source_id\":\"scope_1154\",\"detail\":\"Eligible California scope for Galaxy Z Fold8 switcher orders.\"},{\"source_id\":\"ad_41\",\"detail\":\"Winning ad ad_41 with cost per retained Fold8 switcher order of $6.18.\"},{\"source_id\":\"samsung.md\",\"detail\":\"Brief specifying primary metric as cost per retained Fold8 switcher order.\"},{\"source_id\":\"ad_44\",\"detail\":\"Google Pixel peer creative featuring HiLight messaging preview.\"}]",
+    "rationale": "We can use Google Pixel's delivery_2064 extract to establish an engagement target for future creative tests. For retained Fold8 switcher orders, ad_41 in scope_1154 remains the most efficient choice at $6.18 per outcome with a passing 7.69% return rate, capturing the full $160 budget. Additionally, we can adapt Google Pixel's glowing messaging notification visual cue from peer creative ad_44 to enhance ad_41's opening hook."
+  }
+}

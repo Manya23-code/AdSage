@@ -1,0 +1,50 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.808,
+  "prompt_char_len": 5391,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3974,
+    "completion_tokens": 502,
+    "total_tokens": 4476,
+    "estimated_cost_usd": 0.000598,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 3974,
+        "completion_tokens": 502,
+        "total_tokens": 4476,
+        "estimated_cost_usd": 0.0005982
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_38",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_329\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_329\"},\"spend_usd\":1007.36,\"qualifying_outcomes\":384,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":82,\"denominator\":1025}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_329\"},\"spend_usd\":1007.36,\"qualifying_outcomes\":304,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":800}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"red-bull.md\",\"detail\":\"Brief specifying primary metric and qualifying outcome.\"},{\"source_id\":\"scope_329\",\"detail\":\"Eligible scope for Greater London YouTube in-feed iOS traffic.\"},{\"source_id\":\"delivery_814\",\"detail\":\"Delivery record for ad_67 in scope_329.\"},{\"source_id\":\"delivery_815\",\"detail\":\"Delivery record for ad_68 in scope_329.\"}]",
+    "rationale": "Ad 67 achieves the lowest cost per outcome ($2.62 per fulfilled featured multipack order) in scope_329 while satisfying the stock-related cancellation rate limit of 8.0%. Therefore, the entire $145 budget is allocated to ad_67."
+  }
+}

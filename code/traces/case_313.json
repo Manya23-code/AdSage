@@ -1,0 +1,50 @@
+{
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.4,
+  "prompt_char_len": 9532,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5342,
+    "completion_tokens": 657,
+    "total_tokens": 5999,
+    "estimated_cost_usd": 0.000797,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5342,
+        "completion_tokens": 657,
+        "total_tokens": 5999,
+        "estimated_cost_usd": 0.000797
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_313",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1403\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1404\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1403\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":322,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":630}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1404\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":75,\"denominator\":950}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_1403\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":434,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":14.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":192,\"denominator\":1284}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"amazon.md\",\"detail\":\"Primary metric is cost per fulfilled first grocery order.\"},{\"source_id\":\"scope_1403\",\"detail\":\"Scope 1403 eligible for $160 budget.\"},{\"source_id\":\"ad-limit_530\",\"detail\":\"Ad 81 forward cap is $95.\"},{\"source_id\":\"ad-limit_531\",\"detail\":\"Ad 82 forward cap is $90.\"}]",
+    "rationale": "We allocate $95 to ad_81 in scope_1403 (the most efficient passing ad) and $65 to ad_82 in scope_1404 to fully utilize the $160 budget. Ad_84 is excluded due to failing the substitution rate guardrail (14.95% > 10%)."
+  }
+}

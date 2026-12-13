@@ -1,0 +1,59 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.663,
+  "prompt_char_len": 8000,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. starbucks.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_467; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9707,
+    "completion_tokens": 1039,
+    "total_tokens": 10746,
+    "estimated_cost_usd": 0.001386,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9707,
+        "completion_tokens": 1039,
+        "total_tokens": 10746,
+        "estimated_cost_usd": 0.0013863
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_467",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":729}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_946\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":22,\"denominator\":341}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_945\",\"detail\":\"Scope 945 is eligible with a forward max spend of 130 USD.\"},{\"source_id\":\"ad-limit_361\",\"detail\":\"Ad 13 in scope 945 has an effective forward cap of 130 USD.\"},{\"source_id\":\"outcome-report_3703\",\"detail\":\"Ad 13 achieved 209 outcomes at 6.32 USD/outcome.\"},{\"source_id\":\"outcome-report_3705\",\"detail\":\"Ad 12 achieved 143 outcomes at 9.23 USD/outcome.\"}]",
+    "rationale": "Ad 13 in scope 945 is the most efficient option with a cost per outcome of 6.32 USD and meets the secondary guardrail. Given the 130 USD budget and the effective forward cap for ad 13, the entire budget is allocated to scope 945."
+  }
+}

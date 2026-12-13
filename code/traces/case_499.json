@@ -1,0 +1,59 @@
+{
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "objective": "cost_per_outcome",
+  "latency_sec": 17.296,
+  "prompt_char_len": 8369,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. samsung.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_499; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9801,
+    "completion_tokens": 1025,
+    "total_tokens": 10826,
+    "estimated_cost_usd": 0.00139,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9801,
+        "completion_tokens": 1025,
+        "total_tokens": 10826,
+        "estimated_cost_usd": 0.0013901
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_499",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":65,\"denominator\":819}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_971\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":533}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_970\",\"detail\":\"Scope 970 is eligible with a forward max spend of 160 USD.\"},{\"source_id\":\"ad-limit_393\",\"detail\":\"Ad 41 in scope 970 has an approved forward capacity of 160 USD.\"},{\"source_id\":\"outcome-report_3765\",\"detail\":\"Ad 41 historical cost per outcome is 4.44 USD.\"},{\"source_id\":\"outcome-report_3767\",\"detail\":\"Ad 42 historical cost per outcome is 6.22 USD.\"}]",
+    "rationale": "Ad 41 in scope 970 is the most efficient option with a cost per outcome of 4.44 USD and meets the secondary return rate guardrail. We allocate the full 160 USD budget to Ad 41, which aligns with its approved forward capacity."
+  }
+}

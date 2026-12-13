@@ -1,0 +1,50 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.009,
+  "prompt_char_len": 5386,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4109,
+    "completion_tokens": 501,
+    "total_tokens": 4610,
+    "estimated_cost_usd": 0.000611,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4109,
+        "completion_tokens": 501,
+        "total_tokens": 4610,
+        "estimated_cost_usd": 0.0006113
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_389",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":true,\"numerator\":60,\"denominator\":80}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":72,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":false,\"numerator\":72,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_527\",\"detail\":\"Scope 527 is the only eligible scope for the Northeast region.\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"Ad 54 meets the 75% secondary guardrail requirement.\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"Ad 55 fails the 75% secondary guardrail requirement.\"}]",
+    "rationale": "Ad 54 is the only eligible ad in the Northeast scope (scope_527) that meets the required 75% audited booking rate guardrail. Although ad 55 has a lower historical cost per outcome, it fails the secondary metric requirement (72% < 75%), making ad 54 the only viable candidate for the $130 budget."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.11,
+  "prompt_char_len": 7768,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4844,
+    "completion_tokens": 477,
+    "total_tokens": 5321,
+    "estimated_cost_usd": 0.000675,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4844,
+        "completion_tokens": 477,
+        "total_tokens": 5321,
+        "estimated_cost_usd": 0.0006752
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_573",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1340\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1340\"},\"spend_usd\":869.64,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":492}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1340\"},\"spend_usd\":869.64,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":564}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"lovable.md\",\"detail\":\"Primary metric is cost per verified first published project.\"},{\"source_id\":\"delivery_2321\",\"detail\":\"Reference delivery for campaign performance review.\"},{\"source_id\":\"secondary-report_2335\",\"detail\":\"Secondary metric verification for ad_113.\"}]",
+    "rationale": "Ad_113 is the most efficient performer in scope_1340 with a cost per outcome of $4.26, compared to $5.57 for ad_114. Both ads meet the secondary guardrail of <10% failure rate, so the full budget is allocated to ad_113."
+  }
+}

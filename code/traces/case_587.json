@@ -1,0 +1,59 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 25.956,
+  "prompt_char_len": 5234,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. fanout.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_587; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8163,
+    "completion_tokens": 969,
+    "total_tokens": 9132,
+    "estimated_cost_usd": 0.001204,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8163,
+        "completion_tokens": 969,
+        "total_tokens": 9132,
+        "estimated_cost_usd": 0.0012039
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_587",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1351\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1351\"},\"spend_usd\":338.94,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":288}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1351\"},\"spend_usd\":338.94,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":306}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1351\",\"detail\":\"Scope 1351 is the only eligible scope for the current campaign.\"},{\"source_id\":\"ad_58\",\"detail\":\"Ad 58 has a lower cost per outcome (3.77) compared to Ad 61 (5.14) while meeting the secondary failure rate guardrail.\"}]",
+    "rationale": "Ad 58 is the most efficient choice for scope_1351, delivering a cost per outcome of 3.77 USD compared to 5.14 USD for Ad 61. Both ads meet the secondary failure rate guardrail of 12%, so the entire 135 USD budget is allocated to Ad 58."
+  }
+}

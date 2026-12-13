@@ -1,0 +1,50 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.693,
+  "prompt_char_len": 9931,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5408,
+    "completion_tokens": 588,
+    "total_tokens": 5996,
+    "estimated_cost_usd": 0.000776,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5408,
+        "completion_tokens": 588,
+        "total_tokens": 5996,
+        "estimated_cost_usd": 0.000776
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_409",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":476}},{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":357}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_409\",\"arms\":[\"ad_213\",\"ad_212\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"ad_213 achieved a lower cost per outcome (14.07 USD) compared to ad_212 (19.15 USD), with both passing the secondary rejection rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_409\",\"detail\":\"Comparison of ad_213 and ad_212 performance in scope_1281.\"},{\"source_id\":\"ad-limit_897\",\"detail\":\"Trafficking handoff confirming ad_213 as the approved package for the New York slot.\"}]",
+    "rationale": "Ad_213 is the most efficient variant with a cost per outcome of 14.07 USD and meets all secondary guardrails. Per the signed trafficking handoff (ad-limit_897), ad_213 is the approved asset for this placement, and the full 120 USD budget is allocated to it."
+  }
+}

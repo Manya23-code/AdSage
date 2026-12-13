@@ -1,0 +1,59 @@
+{
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "objective": "net_value",
+  "latency_sec": 22.254,
+  "prompt_char_len": 5437,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. bose.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_243; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8205,
+    "completion_tokens": 978,
+    "total_tokens": 9183,
+    "estimated_cost_usd": 0.001212,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8205,
+        "completion_tokens": 978,
+        "total_tokens": 9183,
+        "estimated_cost_usd": 0.0012117
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_243",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":7094.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":46,\"denominator\":575}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"value\":4574.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":450}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_447\",\"detail\":\"Scope 447 is the only eligible scope for the Coastal Collection campaign.\"},{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 has a higher net value per dollar (7.32) compared to Ad 124 (4.72) and meets the 8% return rate guardrail.\"}]",
+    "rationale": "Ad 123 is the most efficient creative for maximizing net contribution, delivering a net value per dollar of 7.32 compared to 4.72 for Ad 124. Both ads meet the 8% return rate guardrail, so the full $155 budget is allocated to Ad 123 in scope 447."
+  }
+}

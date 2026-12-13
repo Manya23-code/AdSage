@@ -1,0 +1,110 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "objective": "net_value",
+  "latency_sec": 57.435,
+  "prompt_char_len": 6564,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "reservation_price": 125,
+        "hist_spend": 1480.87,
+        "incentive_cost_usd": 2,
+        "signed_contribution_per_order": 28,
+        "hist_outcomes": 221
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 221, \"hist_spend\": 1480.87, \"projected_outcomes\": 18, \"signed_contribution_per_order\": 28, \"incentive_cost_usd\": 2, \"net_contribution_per_order\": 26, \"projected_net_value\": 343, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "reservation_price": 125,
+        "signed_contribution_per_order": 18,
+        "hist_outcomes": 289,
+        "hist_spend": 1480.87,
+        "incentive_cost_usd": 2
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 289, \"hist_spend\": 1480.87, \"projected_outcomes\": 24, \"signed_contribution_per_order\": 18, \"incentive_cost_usd\": 2, \"net_contribution_per_order\": 16, \"projected_net_value\": 259, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 2,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "incentive_cost_usd": 2,
+        "objective": "net_value",
+        "spend_usd": 125,
+        "outcome_status": "projected",
+        "qualifying_outcomes": 18,
+        "outcome_value_usd": 343
+      },
+      "result_preview": "{\"spend_usd\": 125, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"net_value\", \"value\": 6013, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}, \"net_value_per_dollar\": 48.1}"
+    },
+    {
+      "turn": 2,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "qualifying_outcomes": 24,
+        "outcome_value_usd": 259,
+        "outcome_status": "projected",
+        "spend_usd": 125,
+        "objective": "net_value",
+        "incentive_cost_usd": 2
+      },
+      "result_preview": "{\"spend_usd\": 125, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"net_value\", \"value\": 6043, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}, \"net_value_per_dollar\": 48.34}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\nallocations_json.0.allocation_usd\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_92'... ' allocation_usd': 125}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nallocations_json.0. allocation_usd\n  Extra inputs are not permitted [type=extra_forbidden, input_value=125, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 4,
+    "prompt_tokens": 18435,
+    "completion_tokens": 1592,
+    "total_tokens": 20027,
+    "estimated_cost_usd": 0.00248,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 4,
+        "prompt_tokens": 18435,
+        "completion_tokens": 1592,
+        "total_tokens": 20027,
+        "estimated_cost_usd": 0.0024803
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_145",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":125,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"net_value\",\"value\":343,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":102,\"denominator\":1428}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":125,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"net_value\",\"value\":259,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":119,\"denominator\":1700}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_389\",\"detail\":\"California Google Display scope eligible for $125 forward budget\"},{\"source_id\":\"ad-limit_749\",\"detail\":\"ad_92 terms: $28 contribution per order before $2 incentive, yielding $343 net value for 18 projected outcomes\"},{\"source_id\":\"ad-limit_751\",\"detail\":\"ad_93 terms: $18 contribution per order before $2 incentive, yielding $259 net value for 24 projected outcomes\"},{\"source_id\":\"secondary-report_975\",\"detail\":\"ad_92 return rate 7.14% passes <= 10% guardrail\"},{\"source_id\":\"secondary-report_976\",\"detail\":\"ad_93 return rate 7.0% passes <= 10% guardrail\"}]",
+    "rationale": "Both ad_92 and ad_93 meet the 10% return rate guardrail, achieving 7.14% and 7.0% respectively. Accounting for the $2.00 per-order incentive, ad_92 yields $26.00 net per order ($343 total net value for 18 outcomes) while ad_93 yields $16.00 net per order ($259 total net value for 24 outcomes). Because ad_92 delivers higher net value, the full $125 media block is allocated to ad_92."
+  }
+}

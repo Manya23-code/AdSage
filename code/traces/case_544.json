@@ -1,0 +1,50 @@
+{
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.483,
+  "prompt_char_len": 8513,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5097,
+    "completion_tokens": 502,
+    "total_tokens": 5599,
+    "estimated_cost_usd": 0.00071,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5097,
+        "completion_tokens": 502,
+        "total_tokens": 5599,
+        "estimated_cost_usd": 0.0007105
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_544",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1006\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1006\"},\"spend_usd\":689.5,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":486}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1007\"},\"spend_usd\":689.5,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":294}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"jbl.md\",\"detail\":\"Primary metric is cost per retained Soundgear Clips order.\"},{\"source_id\":\"ad-limit_419\",\"detail\":\"Approved local capacity for ad_117 in scope_1006 is 150 USD.\"},{\"source_id\":\"ad-limit_421\",\"detail\":\"Approved local capacity for ad_118 in scope_1007 is 75 USD.\"}]",
+    "rationale": "Ad 117 (scope 1006) is the most efficient performer with a cost per outcome of 4.69 USD, well within the secondary guardrail limit. We allocate the full 150 USD budget to ad 117, as it maximizes retained orders within the approved local capacity."
+  }
+}

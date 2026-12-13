@@ -1,0 +1,50 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.446,
+  "prompt_char_len": 11761,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5703,
+    "completion_tokens": 695,
+    "total_tokens": 6398,
+    "estimated_cost_usd": 0.000848,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5703,
+        "completion_tokens": 695,
+        "total_tokens": 6398,
+        "estimated_cost_usd": 0.0008483
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_107",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":936}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":552}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 01 (ad_41) achieved a cost per outcome of 7.28 USD with an 8.7% return rate, passing the secondary limit. Arm 02 (ad_156) across deliveries achieved superior efficiency (combined cost per outcome of 3.47 USD) with an 8.55% return rate, also passing the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_160\",\"detail\":\"California scope eligible for forward budget allocation.\"},{\"source_id\":\"scope_161\",\"detail\":\"Texas scope ineligible with zero forward spend.\"},{\"source_id\":\"ab-test_107\",\"detail\":\"Experiment results comparing ad_41 and ad_156 in scope_160.\"},{\"source_id\":\"samsung.md\",\"detail\":\"Samsung brief defining primary metric and qualifying outcomes.\"}]",
+    "rationale": "Ad 156 in scope_160 achieved the best efficiency with a cost per retained Fold8 switcher order of 3.47 USD while meeting the return rate guardrail of 8.55% (<= 10%). Consequently, the entire 160 USD California budget is allocated to ad_156."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_582",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.733,
+  "prompt_char_len": 5831,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4387,
+    "completion_tokens": 486,
+    "total_tokens": 4873,
+    "estimated_cost_usd": 0.000633,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4387,
+        "completion_tokens": 486,
+        "total_tokens": 4873,
+        "estimated_cost_usd": 0.0006331
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_582",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"spend_usd\":337.76,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":160}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1348\"},\"spend_usd\":337.76,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":260}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2331\",\"detail\":\"Reference delivery for campaign performance benchmarking.\"},{\"source_id\":\"scope_1347\",\"detail\":\"Eligible scope in Parbhani with the most efficient cost per outcome.\"},{\"source_id\":\"scope_1348\",\"detail\":\"Eligible scope in Nashik with higher cost per outcome.\"}]",
+    "rationale": "Delivery 2331 provides a valid benchmark for campaign performance. Based on historical efficiency, ad_72 in scope_1347 (Parbhani) is the most cost-effective option at $5.63 per outcome, compared to $7.68 for ad_71 in scope_1348 (Nashik), both of which meet the secondary guardrail."
+  }
+}

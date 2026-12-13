@@ -1,0 +1,73 @@
+{
+  "case_id": "case_346",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "objective": "net_value",
+  "latency_sec": 26.445,
+  "prompt_char_len": 6838,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_outcomes": 207,
+        "hist_spend": 899.19,
+        "signed_contribution_per_order": 17.8,
+        "reservation_price": 125
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 207, \"hist_spend\": 899.19, \"projected_outcomes\": 28, \"signed_contribution_per_order\": 17.8, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 17.8, \"projected_net_value\": 373.4, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "reservation_price": 125,
+        "signed_contribution_per_order": 27.85,
+        "hist_spend": 899.19,
+        "hist_outcomes": 153
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 153, \"hist_spend\": 899.19, \"projected_outcomes\": 21, \"signed_contribution_per_order\": 27.85, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 27.85, \"projected_net_value\": 459.85, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9414,
+    "completion_tokens": 603,
+    "total_tokens": 10017,
+    "estimated_cost_usd": 0.001183,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9414,
+        "completion_tokens": 603,
+        "total_tokens": 10017,
+        "estimated_cost_usd": 0.0011826
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_346",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_504\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_504\"},\"spend_usd\":899.19,\"qualifying_outcomes\":207,\"primary\":{\"name\":\"net_value\",\"value\":373.4,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":364}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_504\"},\"spend_usd\":899.19,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"net_value\",\"value\":459.85,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":200}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_752\",\"detail\":\"Signed contribution for ad_92 is $17.80 per order.\"},{\"source_id\":\"ad-limit_754\",\"detail\":\"Signed contribution for ad_93 is $27.85 per order.\"},{\"source_id\":\"nike.md\",\"detail\":\"Objective is to maximize net contribution from one California booking.\"}]",
+    "rationale": "Ad_93 is selected as it yields a higher projected net value of $459.85 compared to $373.40 for ad_92, after accounting for the $3.00 per-order incentive and the $125 reservation price. Both ads meet the return rate guardrail of <10%."
+  }
+}

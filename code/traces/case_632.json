@@ -1,0 +1,50 @@
+{
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.825,
+  "prompt_char_len": 8221,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5037,
+    "completion_tokens": 721,
+    "total_tokens": 5758,
+    "estimated_cost_usd": 0.000792,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5037,
+        "completion_tokens": 721,
+        "total_tokens": 5758,
+        "estimated_cost_usd": 0.0007921
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_632",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":420}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":63,\"denominator\":378}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_168\",\"element\":\"copy\",\"proposed_change\":\"Retain the opening line: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'\",\"reference\":\"ad_168\",\"reason\":\"The addition of this direct call-to-action opening line significantly improved performance, reducing cost per attended test drive from 9.61 to 4.44.\",\"source_id\":\"ab-test_632\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_632\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"CTA_label\",\"total_arm_spend\"],\"finding\":\"Arm B (ad_168) outperformed Arm A (ad_75) with a cost per outcome of 4.44 vs 9.61, both meeting the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_632\",\"detail\":\"Comparison of ad_168 and ad_75 in scope_194 showing improved efficiency with the new copy.\"},{\"source_id\":\"renault.md\",\"detail\":\"Primary metric is cost per attended eligible test drive.\"}]",
+    "rationale": "Ad 168 is the most efficient performer in scope 194, achieving a cost per outcome of 4.44 compared to 9.61 for ad 75, while maintaining a dealer no-show rate of 17.14% (within the 18% limit). We allocate the full 155 USD budget to ad 168 to maximize attended test drives."
+  }
+}

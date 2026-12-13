@@ -1,0 +1,50 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 65.008,
+  "prompt_char_len": 7115,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3759,
+    "completion_tokens": 516,
+    "total_tokens": 4275,
+    "estimated_cost_usd": 0.000437,
+    "models_used": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 1,
+        "prompt_tokens": 3759,
+        "completion_tokens": 516,
+        "total_tokens": 4275,
+        "estimated_cost_usd": 0.00043673
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_76",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":135,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":88.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":true,\"numerator\":97,\"denominator\":110}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":135,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":false,\"numerator\":90,\"denominator\":108}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"cadbury.md\",\"detail\":\"brief source\"},{\"source_id\":\"scope_353\",\"detail\":\"eligible scope\"},{\"source_id\":\"ad_23\",\"detail\":\"ad metrics\"},{\"source_id\":\"ad_21\",\"detail\":\"ad metrics\"}]",
+    "rationale": "Only ad_23 meets the 88% secondary guardrail, so the entire £135 budget is allocated to it. Ad_21 fails the guardrail and is not funded."
+  }
+}

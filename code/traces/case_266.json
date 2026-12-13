@@ -1,0 +1,50 @@
+{
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 13.205,
+  "prompt_char_len": 6070,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4410,
+    "completion_tokens": 628,
+    "total_tokens": 5038,
+    "estimated_cost_usd": 0.000692,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4410,
+        "completion_tokens": 628,
+        "total_tokens": 5038,
+        "estimated_cost_usd": 0.0006922
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_266",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":46,\"denominator\":256}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":21,\"denominator\":135}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"spend_usd\":388,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":24.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":51,\"denominator\":288}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3288\",\"detail\":\"Performance deck credits ad_55 for 52 outcomes.\"},{\"source_id\":\"ramp.md\",\"detail\":\"Primary objective is cost per attended qualified demo.\"}]",
+    "rationale": "Ad 54 is the most efficient in the Northeast (scope_810) with a cost per outcome of $7.02, while ad 55 is the only eligible option in the West Coast (scope_811). Although the performance deck credits ad 55, ad 54 remains the superior choice for cost efficiency in scope_810 and is funded accordingly up to its forward cap."
+  }
+}

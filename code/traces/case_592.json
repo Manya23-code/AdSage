@@ -1,0 +1,50 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.761,
+  "prompt_char_len": 7064,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4686,
+    "completion_tokens": 774,
+    "total_tokens": 5460,
+    "estimated_cost_usd": 0.000778,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4686,
+        "completion_tokens": 774,
+        "total_tokens": 5460,
+        "estimated_cost_usd": 0.0007782
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_592",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": 57,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":8,\"denominator\":50}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"spend_usd\":104,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":7,\"denominator\":46}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":12,\"denominator\":58}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_168 (Learn More)\",\"ad_169 (See Details)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Copy\",\"Creative\"],\"decision_rule\":\"Compare cost per attended test drive; select CTA with lower cost per outcome while maintaining dealer_no_show_rate <= 18%.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":57,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"renault.md\",\"detail\":\"Primary metric is cost per attended eligible test drive.\"},{\"source_id\":\"scope_315\",\"detail\":\"Greater London scope eligible for rollout.\"},{\"source_id\":\"scope_316\",\"detail\":\"West Midlands scope eligible for rollout.\"},{\"source_id\":\"ad-limit_52\",\"detail\":\"Effective forward cap for ad_75 in scope_315 is 69 USD.\"}]",
+    "rationale": "Allocated 69 USD to ad_75 in Greater London and 78 USD to ad_76 in West Midlands based on efficiency and effective forward caps. The remaining 57 USD supports a proposed A/B test in Greater London comparing 'Learn More' vs 'See Details' CTAs, with each arm receiving 28.50 USD, meeting the 28 USD minimum per arm requirement."
+  }
+}

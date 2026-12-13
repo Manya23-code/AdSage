@@ -1,0 +1,59 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "objective": "net_value",
+  "latency_sec": 25.291,
+  "prompt_char_len": 6195,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. bose.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_610; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8600,
+    "completion_tokens": 1006,
+    "total_tokens": 9606,
+    "estimated_cost_usd": 0.001262,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8600,
+        "completion_tokens": 1006,
+        "total_tokens": 9606,
+        "estimated_cost_usd": 0.0012624
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_610",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1369\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1369\"},\"spend_usd\":518.72,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4185.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1369\"},\"spend_usd\":518.72,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4185.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":248}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Primary metric is net contribution from eligible orders after returns and ad spend.\"},{\"source_id\":\"scope_1369\",\"detail\":\"Scope 1369 is the only eligible scope for the $155 budget.\"},{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 is selected per greedy baseline and meets placement requirements for open-ear earbuds.\"}]",
+    "rationale": "Ad_123 is funded for the full $155 budget in scope_1369 as it meets all secondary guardrails and matches the greedy allocation baseline. Both ads perform equally in net value efficiency, but ad_123 is prioritized for its specific focus on the Coastal Collection open-ear earbuds required for placement approval."
+  }
+}

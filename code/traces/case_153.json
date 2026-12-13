@@ -1,0 +1,79 @@
+{
+  "case_id": "case_153",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 26.088,
+  "prompt_char_len": 6038,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_test_feasibility",
+      "arguments": {
+        "arm_cost": 24,
+        "needed_per_arm": 1,
+        "deadline_date": "2026-01-17",
+        "daily_cap_per_arm": 10,
+        "num_arms": 2,
+        "review_days": 2,
+        "available_per_arm": 21.5,
+        "available_budget": 43,
+        "start_date": "2026-01-13",
+        "setup_fee": 12
+      },
+      "result_preview": "{\"estimated_cost_usd\": 60, \"available_for_test_usd\": 43, \"fits_budget\": false, \"has_capacity\": true, \"delivery_days\": 1, \"review_days\": 2, \"result_date\": \"2026-01-16\", \"fits_deadline\": true}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Proposed comparison missing required pricing key 'estimated_cost_usd'",
+        "Proposed comparison missing required pricing key 'available_for_test_usd'",
+        "Proposed comparison missing required pricing key 'fits_budget'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13140,
+    "completion_tokens": 2310,
+    "total_tokens": 15450,
+    "estimated_cost_usd": 0.002238,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 13140,
+        "completion_tokens": 2310,
+        "total_tokens": 15450,
+        "estimated_cost_usd": 0.002238
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_153",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"allocation_usd\":73}]",
+    "unallocated_budget_usd": 43,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":52}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"spend_usd\":102,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":50}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":23.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false,\"numerator\":14,\"denominator\":60}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (ad_54: standard AI-spend ownership copy)\",\"Variant (ad_160: concrete cost-ownership example)\"],\"varied\":[\"copy_preview\"],\"held_fixed\":[\"channel\",\"audience\",\"budget_per_arm\"],\"decision_rule\":\"Switch rollout placement to the concrete cost-ownership variant if it achieves a lower cost per attended qualified demo while maintaining a qualified demo no-show rate <= 20% by 2026-01-16.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":43,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"ramp.md\",\"detail\":\"Primary metric and qualifying outcomes for Ramp campaign.\"},{\"source_id\":\"scope_309\",\"detail\":\"Northeast placement settings and forward max spend.\"},{\"source_id\":\"scope_310\",\"detail\":\"West Coast placement settings and forward max spend.\"},{\"source_id\":\"ad-limit_43\",\"detail\":\"Signed placement clearance cap of 80 USD for ad_54 in scope_309.\"},{\"source_id\":\"delivery_783\",\"detail\":\"Historical delivery metrics for ad_54 in scope_309.\"},{\"source_id\":\"delivery_784\",\"detail\":\"Historical delivery metrics for ad_55 in scope_310.\"},{\"source_id\":\"delivery_785\",\"detail\":\"Historical delivery metrics for ad_55 in scope_309.\"}]",
+    "rationale": "Funded the approved rollout placements in Northeast (ad_54 up to $80 cap) and West Coast (ad_55 up to $73 cap) using mature evidence. The remaining $43 balance is insufficient to fully fund the proposed A/B test requiring $60 ($24 per arm plus $12 setup fee), so fits_budget is false. Switch rollout placement to the concrete cost-ownership variant if it improves cost per outcome while keeping the no-show rate at or below 20%."
+  }
+}

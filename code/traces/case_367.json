@@ -1,0 +1,50 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "objective": "cost_per_outcome",
+  "latency_sec": 28.735,
+  "prompt_char_len": 8037,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4918,
+    "completion_tokens": 787,
+    "total_tokens": 5705,
+    "estimated_cost_usd": 0.00121,
+    "models_used": [
+      "gemini:gemini-3.8-flash"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "calls": 1,
+        "prompt_tokens": 4918,
+        "completion_tokens": 787,
+        "total_tokens": 5705,
+        "estimated_cost_usd": 0.0012099
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_367",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_879\"},\"spend_usd\":742.91,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":567}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"spend_usd\":742.91,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":217}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"starbucks.md\",\"detail\":\"Brief defining cost per first fulfilled in-app order from attributed install within settled attribution windows.\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Effective limit reducing Seattle ad_13 forward spend cap to $0 due to store pickup slot limits.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Approved local backup capacity capping Boston ad_12 forward spend at $65.\"},{\"source_id\":\"delivery_1664\",\"detail\":\"Historical delivery for Seattle ad_13 showing $742.91 spend and 133 qualifying outcomes.\"},{\"source_id\":\"delivery_1665\",\"detail\":\"Historical delivery for Boston ad_12 showing $742.91 spend and 91 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1733\",\"detail\":\"Seattle ad_13 7-day uninstall rate of 7.41% (42/567) meeting the <=10% threshold.\"},{\"source_id\":\"secondary-report_1734\",\"detail\":\"Boston ad_12 7-day uninstall rate of 6.45% (14/217) meeting the <=10% threshold.\"}]",
+    "rationale": "Although Seattle (scope_879, ad_13) demonstrated higher historical efficiency at $5.59 per first fulfilled order with a 7.41% 7-day uninstall rate, operations approval ad-limit_301 set its forward spend capacity to $0.00 prior to the next slot release on June 6. Boston (scope_880, ad_12) qualifies with a $8.16 cost per outcome and 6.45% uninstall rate, but is capped at $65.00 local backup capacity under ad-limit_303. Consequently, $65.00 is allocated to ad_12 in scope_880, leaving $65.00 of the $130.00 budget unallocated."
+  }
+}

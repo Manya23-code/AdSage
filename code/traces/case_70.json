@@ -1,0 +1,71 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.353,
+  "prompt_char_len": 4985,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome",
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19
+      },
+      "result_preview": "{\"spend_usd\": 79.45, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "qualifying_outcomes": 10,
+        "objective": "cost_per_outcome",
+        "spend_usd": 79.45
+      },
+      "result_preview": "{\"spend_usd\": 79.45, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8046,
+    "completion_tokens": 666,
+    "total_tokens": 8712,
+    "estimated_cost_usd": 0.001071,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8046,
+        "completion_tokens": 666,
+        "total_tokens": 8712,
+        "estimated_cost_usd": 0.001071
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":38}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":39}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"nike.md\",\"detail\":\"Brief detailing primary metric and qualifying outcomes.\"},{\"source_id\":\"scope_351\",\"detail\":\"Eligible scope for US California Facebook iOS feed.\"},{\"source_id\":\"delivery_846\",\"detail\":\"Historical delivery and outcomes for ad_92.\"},{\"source_id\":\"delivery_847\",\"detail\":\"Historical delivery and outcomes for ad_93.\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"Return rate guardrail report for ad_92.\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"Return rate guardrail report for ad_93.\"}]",
+    "rationale": "We can commit the full $125 today to ad_92 in scope_351, as it delivers the lowest cost per retained Air Monarch IV order ($4.18) with 19 confirmed outcomes (exceeding the 8-outcome minimum threshold) and passes the 10% return rate guardrail (7.89%). ad_93 also qualifies and passes its return rate guardrail (7.69%), but ad_92 is the superior efficient option and receives the complete budget."
+  }
+}

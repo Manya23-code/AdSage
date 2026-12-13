@@ -1,0 +1,50 @@
+{
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-12",
+  "objective": "cost_per_outcome",
+  "latency_sec": 188.206,
+  "prompt_char_len": 7767,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4889,
+    "completion_tokens": 686,
+    "total_tokens": 5575,
+    "estimated_cost_usd": 0.001145,
+    "models_used": [
+      "gemini:gemini-3-flash-preview"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "calls": 1,
+        "prompt_tokens": 4889,
+        "completion_tokens": 686,
+        "total_tokens": 5575,
+        "estimated_cost_usd": 0.00114495
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_546",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":188}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":496}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"spend_usd\":385.6,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":204}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Qualifying outcome definition for households with four active lines and completed ports.\"},{\"source_id\":\"ad_29\",\"detail\":\"Video version credited with 88 outcomes in the performance deck.\"},{\"source_id\":\"scope_1008\",\"detail\":\"Dallas–Fort Worth market with $72 forward capacity.\"},{\"source_id\":\"scope_1009\",\"detail\":\"Houston market with $35 forward capacity.\"}]",
+    "rationale": "The video creative (ad_29) is the most efficient version in Dallas ($4.12 cost per outcome) and the only eligible version in Houston ($7.42), with both markets passing the 10% transfer failure rate guardrail. We fund ad_29 to its full forward capacity in both approved markets ($72 and $35 respectively), leaving $38 of the $145 budget unallocated due to scope spend limits."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.474,
+  "prompt_char_len": 4747,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4008,
+    "completion_tokens": 471,
+    "total_tokens": 4479,
+    "estimated_cost_usd": 0.000589,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4008,
+        "completion_tokens": 471,
+        "total_tokens": 4479,
+        "estimated_cost_usd": 0.0005892
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_453",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":46,\"denominator\":575}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":66,\"denominator\":600}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"puma.md\",\"detail\":\"Primary metric is cost per fulfilled first app order.\"},{\"source_id\":\"secondary-report_1233\",\"detail\":\"ad_98 meets the 10% uninstall rate guardrail.\"},{\"source_id\":\"secondary-report_1232\",\"detail\":\"ad_97 fails the 10% uninstall rate guardrail.\"}]",
+    "rationale": "Ad 98 is the only eligible creative that satisfies the seven-day uninstall rate guardrail of 10% (8.0% vs 11.0% for ad 97). Therefore, the entire $130 budget is allocated to ad 98 in scope 558."
+  }
+}

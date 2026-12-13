@@ -1,0 +1,50 @@
+{
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.309,
+  "prompt_char_len": 5367,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4250,
+    "completion_tokens": 542,
+    "total_tokens": 4792,
+    "estimated_cost_usd": 0.000642,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4250,
+        "completion_tokens": 542,
+        "total_tokens": 4792,
+        "estimated_cost_usd": 0.0006418
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_425",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1287\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1287\"},\"spend_usd\":951.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":564}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1287\"},\"spend_usd\":951.36,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":612}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2248\",\"detail\":\"Reference extract for campaign performance review.\"},{\"source_id\":\"outcome-report_4718\",\"detail\":\"Historical outcomes for ad_97 in scope_1287.\"},{\"source_id\":\"outcome-report_4720\",\"detail\":\"Historical outcomes for ad_98 in scope_1287.\"},{\"source_id\":\"secondary-report_2272\",\"detail\":\"Secondary metric performance for ad_97.\"},{\"source_id\":\"secondary-report_2273\",\"detail\":\"Secondary metric performance for ad_98.\"}]",
+    "rationale": "Ad_97 is the most efficient performer in scope_1287 with a cost per fulfilled first app order of $5.66, compared to $7.93 for ad_98. Both ads meet the secondary guardrail of a <10% seven-day uninstall rate, so the full $130 budget is allocated to ad_97."
+  }
+}

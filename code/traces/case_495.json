@@ -1,0 +1,50 @@
+{
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.113,
+  "prompt_char_len": 6054,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4376,
+    "completion_tokens": 554,
+    "total_tokens": 4930,
+    "estimated_cost_usd": 0.000659,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4376,
+        "completion_tokens": 554,
+        "total_tokens": 4930,
+        "estimated_cost_usd": 0.0006592
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_495",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":240}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":288}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1433\",\"detail\":\"Forward max spend for scope 1433 is 105.0.\"},{\"source_id\":\"scope_1434\",\"detail\":\"Forward max spend for scope 1434 is 85.0.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"Effective forward cap for ad_131 is 70.0.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"Effective forward cap for ad_132 is 50.0.\"}]",
+    "rationale": "The total budget of $120 is fully allocated to the two eligible ads based on their effective forward caps of $70 for ad_131 and $50 for ad_132. Both ads meet the secondary guardrail for first sandbox publish failure rate, ensuring efficient support for verified first sandbox campaigns."
+  }
+}

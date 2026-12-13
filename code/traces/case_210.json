@@ -1,0 +1,59 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "objective": "cost_per_outcome",
+  "latency_sec": 25.394,
+  "prompt_char_len": 7243,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_135,scope_427) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9071,
+    "completion_tokens": 1033,
+    "total_tokens": 10104,
+    "estimated_cost_usd": 0.00132,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9071,
+        "completion_tokens": 1033,
+        "total_tokens": 10104,
+        "estimated_cost_usd": 0.0013203
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_210",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":698.05,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":45,\"denominator\":430}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":587.85,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":65,\"denominator\":640}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_427\",\"detail\":\"Scope 427 is the only eligible scope for the Northeast US region.\"},{\"source_id\":\"ad-limit_90\",\"detail\":\"Ad 136 has an effective forward spend cap of 62 USD.\"},{\"source_id\":\"outcome-report_1975\",\"detail\":\"Ad 135 has zero confirmed outcomes as of the current reporting period.\"}]",
+    "rationale": "Ad 136 is the only eligible and passing ad in the active scope, so we allocate the full 62 USD forward cap to it. Ad 135 remains pending as it has not yet generated confirmed outcomes, and since it has not settled with zero outcomes (it has 640 starter_review_opened events), no follow-up test is required per the brief."
+  }
+}

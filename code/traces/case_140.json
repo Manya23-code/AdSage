@@ -1,0 +1,50 @@
+{
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.194,
+  "prompt_char_len": 7563,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4631,
+    "completion_tokens": 533,
+    "total_tokens": 5164,
+    "estimated_cost_usd": 0.000676,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4631,
+        "completion_tokens": 533,
+        "total_tokens": 5164,
+        "estimated_cost_usd": 0.0006763
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_140",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":18,\"denominator\":246}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":18,\"denominator\":282}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1133\",\"detail\":\"Eligible scope with forward max spend of $145.0.\"},{\"source_id\":\"delivery_2032\",\"detail\":\"Performance data for ad_113 in scope_1133.\"},{\"source_id\":\"delivery_2033\",\"detail\":\"Performance data for ad_114 in scope_1133.\"}]",
+    "rationale": "Ad_113 in scope_1133 delivers the lowest cost per verified first published project at $4.52 while meeting the secondary failure rate guardrail of 7.32% (<=10%). The entire $145 budget is allocated to ad_113 in scope_1133 following the standard efficiency greedy allocation baseline. Delivery_2035 serves as a reference extract from a past campaign report."
+  }
+}

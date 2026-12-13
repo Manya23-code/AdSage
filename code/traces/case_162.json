@@ -1,0 +1,50 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.849,
+  "prompt_char_len": 7315,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4609,
+    "completion_tokens": 530,
+    "total_tokens": 5139,
+    "estimated_cost_usd": 0.000673,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4609,
+        "completion_tokens": 530,
+        "total_tokens": 5139,
+        "estimated_cost_usd": 0.0006729
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_162",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":42,\"denominator\":300}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":39,\"denominator\":273}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1146\",\"detail\":\"Greater London Google Display scope with eligible=1 and forward max spend of 155.0 USD.\"},{\"source_id\":\"ad_75\",\"detail\":\"Renault ad_75 with Learn More CTA and matching copy for the E-Tech electric trim consideration placement.\"},{\"source_id\":\"ad-limit_686\",\"detail\":\"Specifies that the consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route.\"}]",
+    "rationale": "Ad_75 is selected for scope_1146 with a budget allocation of $155, matching the greedy allocation baseline and meeting the primary cost per outcome of $6.33 and secondary guardrail. Both ad_75 and ad_76 share identical efficiency, but ad_75 aligns with the 'Learn More' CTA and caption requirements specified for the consideration page in the ad limits."
+  }
+}

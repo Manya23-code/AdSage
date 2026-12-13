@@ -1,0 +1,50 @@
+{
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.982,
+  "prompt_char_len": 5901,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4336,
+    "completion_tokens": 470,
+    "total_tokens": 4806,
+    "estimated_cost_usd": 0.000622,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4336,
+        "completion_tokens": 470,
+        "total_tokens": 4806,
+        "estimated_cost_usd": 0.0006216
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_226",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_433\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_433\"},\"spend_usd\":485.05,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":68,\"denominator\":425}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_433\"},\"spend_usd\":485.05,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":95,\"denominator\":500}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_433\",\"detail\":\"Scope 433 is the only eligible scope for the campaign.\"},{\"source_id\":\"secondary-report_1042\",\"detail\":\"Ad 76 meets the dealer no-show rate guardrail of 18%.\"},{\"source_id\":\"secondary-report_1041\",\"detail\":\"Ad 75 fails the dealer no-show rate guardrail of 18%.\"}]",
+    "rationale": "Ad 76 is the only eligible ad in scope 433 that satisfies the dealer no-show rate guardrail of 18%. Consequently, the entire $155 budget is allocated to ad 76."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "case_555",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.213,
+  "prompt_char_len": 4891,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. draftkings.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_555; never 'pair_metrics' or 'brief_*')",
+        "decision_metrics_json (ad_63,scope_619) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 7894,
+    "completion_tokens": 972,
+    "total_tokens": 8866,
+    "estimated_cost_usd": 0.001178,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 7894,
+        "completion_tokens": 972,
+        "total_tokens": 8866,
+        "estimated_cost_usd": 0.0011782
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_555",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":2,\"denominator\":100}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":3,\"denominator\":130}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_619\",\"detail\":\"Scope 619 is eligible with a forward max spend of $140.\"},{\"source_id\":\"ad-limit_120\",\"detail\":\"Ad 64 has an effective forward cap of $70.\"},{\"source_id\":\"case_555\",\"detail\":\"Ad 64 is the only eligible ad with confirmed outcomes (12) meeting the secondary guardrail.\"}]",
+    "rationale": "Ad 64 is the only eligible ad with confirmed outcomes (12) meeting the secondary guardrail, and it is capped at $70 by ad-limit_120. Ad 63 remains unproven with zero confirmed outcomes, failing the requirement for at least 10 confirmed outcomes before funding, leaving $70 unallocated."
+  }
+}

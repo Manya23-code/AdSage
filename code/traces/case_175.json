@@ -1,0 +1,50 @@
+{
+  "case_id": "case_175",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.007,
+  "prompt_char_len": 6986,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4497,
+    "completion_tokens": 501,
+    "total_tokens": 4998,
+    "estimated_cost_usd": 0.00065,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4497,
+        "completion_tokens": 501,
+        "total_tokens": 4998,
+        "estimated_cost_usd": 0.0006501
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_175",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_742\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_742\"},\"spend_usd\":604.1,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":56,\"denominator\":560}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_742\"},\"spend_usd\":604.1,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":52,\"denominator\":516}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"github.md\",\"detail\":\"Brief specifying primary metric and qualifying outcomes.\"},{\"source_id\":\"scope_742\",\"detail\":\"Eligible scope with forward max spend of 130.0 USD.\"},{\"source_id\":\"delivery_1449\",\"detail\":\"Delivery and performance record for ad_140 in scope_742.\"}]",
+    "rationale": "Ad 140 in scope 742 achieved the lowest cost per qualifying outcome ($3.32) while successfully meeting the secondary verification failure rate guardrail (10.0% <= 12%). The entire remaining budget of $130 is allocated to ad_140. Platform and operating system breakdowns matter for isolating mobile app acquisition performance among targeted maintainers."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_402",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "objective": "cost_per_outcome",
+  "latency_sec": 7.982,
+  "prompt_char_len": 7864,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4916,
+    "completion_tokens": 681,
+    "total_tokens": 5597,
+    "estimated_cost_usd": 0.000764,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4916,
+        "completion_tokens": 681,
+        "total_tokens": 5597,
+        "estimated_cost_usd": 0.000764
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_402",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"allocation_usd\":52},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"allocation_usd\":83}]",
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":825}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":902}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":319,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":13.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":165,\"denominator\":1265}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"red-bull.md\",\"detail\":\"Primary metric is cost per verified multipack order.\"},{\"source_id\":\"ad-limit_574\",\"detail\":\"Forward spend cap for ad_67 in scope_1425 is 52.0 USD.\"},{\"source_id\":\"ad-limit_575\",\"detail\":\"Forward spend cap for ad_68 in scope_1426 is 83.0 USD.\"}]",
+    "rationale": "We allocated $52 to ad_67 (scope_1425) and $83 to ad_68 (scope_1426) based on their respective forward spend caps and efficiency. Ad_70 was excluded due to failing the secondary guardrail (13.04% > 8%). The proposed creative test is currently pending and should not affect today's budget allocation."
+  }
+}

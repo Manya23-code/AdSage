@@ -1,0 +1,67 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.75,
+  "prompt_char_len": 7569,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_101"
+      },
+      "result_preview": "{\"ad_id\": \"ad_101\", \"media_facts\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash\", \"summary\": \"A promotional menu card for CHAGEE displaying two variations of their Tiramisu Matcha Latte drinks inside a polaroid-style frame with handwritten ingredient callouts.\", \"on_screen_text\": [\"CHAGEE\", \"① tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"tiramisu base\", \"Matcha tea base\", \"silky cap\", \"② tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"visual_framing\": \"Centered "
+    },
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_102"
+      },
+      "result_preview": "{\"ad_id\": \"ad_102\", \"media_facts\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"An advertisement for CHAGEE's Tiramisu Da Hong Pao Milk Tea with Cap, highlighting its layered and indulgent features through a stylized polaroid composition.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE (on cup)\", \"tiramisu base\", \"Da Hong Pao tea\", \"tea'ramisu Da Hong Pao Milk Tea with Cap\"], \"visual_framing\": \"Top-down textured background f"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10321,
+    "completion_tokens": 716,
+    "total_tokens": 11037,
+    "estimated_cost_usd": 0.001318,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10321,
+        "completion_tokens": 716,
+        "total_tokens": 11037,
+        "estimated_cost_usd": 0.0013185
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_101",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.17,\"unit\":\"percent \",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":406}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":357}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"Beverage selection and visual framing\",\"proposed_change\":\"Update ad_102 to feature a single served cocoa-topped Da Hong Pao cup with an ingredient inset, removing any matcha hero or multiple served drinks.\",\"reference\":\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\"reason\":\"Ad-limit_650 and ad-limit_653 specify that participating shops can safely show the Da Hong Pao with Cap only, utilizing a single served cocoa-topped cup while keeping an ingredient inset.\",\"source_id\":\"ad-limit_650\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1113\",\"detail\":\"Los Angeles scope eligible for budget allocation with 135 USD forward max spend.\"},{\"source_id\":\"ad-limit_650\",\"detail\":\"Pickup inventory note restricting ads to the Da Hong Pao with Cap single-cup presentation.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 showcases the Tiramisu Da Hong Pao Milk Tea with Cap.\"}]",
+    "rationale": "Based on the final store pickup availability note (ad-limit_650), participating shops can only safely fulfill the Da Hong Pao with Cap. Therefore, ad_102 is selected for the placement, and its visual element featuring the single served cocoa-topped Da Hong Pao cup with an ingredient inset should be carried over in any refresh."
+  }
+}

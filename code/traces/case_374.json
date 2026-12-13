@@ -1,0 +1,62 @@
+{
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.304,
+  "prompt_char_len": 7619,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_34,scope_305) primary.status='unavailable' != expected 'confirmed'",
+        "Proposed comparison missing required pricing key 'estimated_cost_usd'",
+        "Proposed comparison missing required pricing key 'available_for_test_usd'",
+        "Proposed comparison missing required pricing key 'fits_budget'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9777,
+    "completion_tokens": 1546,
+    "total_tokens": 11323,
+    "estimated_cost_usd": 0.001596,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9777,
+        "completion_tokens": 1546,
+        "total_tokens": 11323,
+        "estimated_cost_usd": 0.0015961
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_374",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_305\"},\"allocation_usd\":88},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_306\"},\"allocation_usd\":82}]",
+    "unallocated_budget_usd": 37,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_305\"},\"spend_usd\":100,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":47}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_306\"},\"spend_usd\":100,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":44}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_305\"},\"spend_usd\":100,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":12.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":7,\"denominator\":55}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_153 (Compatibility-first)\",\"ad_33 (Standard)\"],\"varied\":[\"copy\"],\"held_fixed\":[\"media\",\"channel\",\"region\"],\"decision_rule\":\"If compatibility-first copy (ad_153) achieves a lower cost per retained order while maintaining a return rate <= 10%, it will replace the current standard creative.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":37,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_305\",\"detail\":\"Mumbai scope eligible for rollout.\"},{\"source_id\":\"scope_306\",\"detail\":\"Delhi NCR scope eligible for rollout.\"},{\"source_id\":\"ad-limit_37\",\"detail\":\"Effective forward cap for ad_33 in scope_305 is $88.\"},{\"source_id\":\"dailyobjects.md\",\"detail\":\"Objective is cost per retained eligible case order.\"}]",
+    "rationale": "Allocations follow the greedy efficiency baseline, funding ad_33 in Mumbai ($88) and ad_34 in Delhi NCR ($82) based on confirmed performance and guardrail compliance. The remaining $37 budget is insufficient for the $56 proposed A/B test in Mumbai, which requires $20 per arm plus a $16 setup fee."
+  }
+}

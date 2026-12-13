@@ -1,0 +1,50 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "objective": "cost_per_outcome",
+  "latency_sec": 31.049,
+  "prompt_char_len": 8543,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4858,
+    "completion_tokens": 736,
+    "total_tokens": 5594,
+    "estimated_cost_usd": 0.00078,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4858,
+        "completion_tokens": 736,
+        "total_tokens": 5594,
+        "estimated_cost_usd": 0.0007802
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_58",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":315}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":570}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_58\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 01 (ad_131) achieved confirmed outcomes with a cost of $11.20 per outcome and met the secondary limit (8.89% <= 10%). Arm 02 (ad_184) has a pending primary outcome status because the publisher check for both treatment batches remains open at the booking cutoff, though both treatment batches met the secondary failure rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_241\",\"detail\":\"Eligible scope in Texas with $120 forward max spend.\"},{\"source_id\":\"ad_131\",\"detail\":\"Incumbent ad passing publication verification with confirmed outcomes.\"},{\"source_id\":\"ad_184\",\"detail\":\"Newer LinkedIn sandbox ad with pending primary outcome status.\"},{\"source_id\":\"ab-test_58\",\"detail\":\"A/B test record for comparison between ad_131 and ad_184.\"},{\"source_id\":\"linkedin.md\",\"detail\":\"Brief specifying primary metric and qualifying outcomes.\"}]",
+    "rationale": "Texas should finance the incumbent ad_131 for the new enrollment because the newer sandbox ad_184 has a pending primary outcome status due to open publisher checks at the cutoff. Arm 01 (ad_131) successfully passed publication verification with confirmed efficiency ($11.20 per outcome) and met the secondary failure rate limit. The entire $120 budget is allocated to ad_131 in scope_241."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_528",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 7.849,
+  "prompt_char_len": 7017,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4721,
+    "completion_tokens": 705,
+    "total_tokens": 5426,
+    "estimated_cost_usd": 0.000754,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4721,
+        "completion_tokens": 705,
+        "total_tokens": 5426,
+        "estimated_cost_usd": 0.0007541
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_528",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_211\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_211\"},\"spend_usd\":486.92,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":791}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_211\"},\"spend_usd\":486.92,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":665}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_174\",\"element\":\"copy\",\"proposed_change\":\"Maintain the current opening line: “Check the PUMA app for products you can order during the drop.”\",\"reference\":\"ab-test_528\",\"reason\":\"The treatment ad (ad_174) significantly outperformed the control (ad_97) in Colorado, achieving a lower cost per fulfilled first app order ($3.31 vs $5.80) while maintaining a safe uninstall rate.\",\"source_id\":\"ab-test_528\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_528\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_174) achieved a lower cost per outcome ($3.31) compared to Arm A (ad_97, $5.80), both passing the secondary uninstall rate guardrail.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"puma.md\",\"detail\":\"Primary metric is cost per fulfilled first app order.\"},{\"source_id\":\"ab-test_528\",\"detail\":\"Treatment ad_174 outperformed control ad_97 in Colorado.\"}]",
+    "rationale": "Ad 174 is the most efficient performer in Colorado, with a cost per outcome of $3.31 compared to $5.80 for ad 97. Both ads passed the 10% uninstall rate guardrail, so the full $130 budget is allocated to ad 174."
+  }
+}

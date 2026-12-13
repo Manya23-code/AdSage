@@ -1,0 +1,50 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.025,
+  "prompt_char_len": 9247,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5101,
+    "completion_tokens": 832,
+    "total_tokens": 5933,
+    "estimated_cost_usd": 0.000843,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5101,
+        "completion_tokens": 832,
+        "total_tokens": 5933,
+        "estimated_cost_usd": 0.0008429
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_93",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":504}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":536}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_93\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation / ad variant (ad_214 vs ad_215)\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm 01 (ad_214) achieved a cost per outcome of $9.51 with an invalid estimate rate of 4.76% (passing secondary limit). Arm 02 (ad_215) achieved a superior cost per outcome of $7.04 with an invalid estimate rate of 5.97% (passing secondary limit).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_215 rollout vs optimized variant\"],\"varied\":[\"Call-to-action framing or secondary hero angle on ad_215\"],\"held_fixed\":[\"Same audience, placement, offer, and destination.\"],\"decision_rule\":\"Test whether refining the CTA copy or secondary badge on ad_215 improves the trade-in conversion rate without increasing invalid estimate rates.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1108\",\"detail\":\"California placement scope eligible with 155 USD forward max spend.\"},{\"source_id\":\"apple.md\",\"detail\":\"Primary metric is cost per completed eligible trade-in estimate.\"},{\"source_id\":\"ab-test_93\",\"detail\":\"A/B test comparing ad_214 and ad_215 in scope_1108.\"},{\"source_id\":\"ad_215\",\"detail\":\"Winning ad featuring the iPhone 18 Pro render with a cost per outcome of $7.04.\"},{\"source_id\":\"secondary-report_2063\",\"detail\":\"Secondary metric invalid_estimate_rate is 5.97%, meeting the <= 8% limit.\"}]",
+    "rationale": "Ad_215 outperformed ad_214 in California (scope_1108) with a lower cost per outcome ($7.04 vs $9.51) while successfully meeting the invalid estimate rate guardrail (5.97% <= 8%). The full remaining budget of $155 is allocated to ad_215 following the greedy baseline."
+  }
+}

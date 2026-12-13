@@ -1,0 +1,59 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 26.278,
+  "prompt_char_len": 6199,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_102,scope_440) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8727,
+    "completion_tokens": 940,
+    "total_tokens": 9667,
+    "estimated_cost_usd": 0.001249,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8727,
+        "completion_tokens": 940,
+        "total_tokens": 9667,
+        "estimated_cost_usd": 0.0012487
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_232",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":480.52,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":202}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":404.64,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":11,\"denominator\":198}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"chagee.md\",\"detail\":\"Primary metric is cost per fulfilled featured-drink order.\"},{\"source_id\":\"outcome-report_2018\",\"detail\":\"Ad 102 has zero fulfilled outcomes.\"},{\"source_id\":\"ad-limit_93\",\"detail\":\"Ad 101 forward cap is 67 USD.\"}]",
+    "rationale": "Ad 101 is the only eligible ad with confirmed outcomes and a passing secondary guardrail, so we allocate the full 67 USD cap to it. Ad 102 has zero fulfilled outcomes, but remains in pending status for outcomes, so no creative test is proposed at this time."
+  }
+}

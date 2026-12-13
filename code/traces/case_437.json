@@ -1,0 +1,50 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.816,
+  "prompt_char_len": 9436,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5451,
+    "completion_tokens": 707,
+    "total_tokens": 6158,
+    "estimated_cost_usd": 0.000828,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5451,
+        "completion_tokens": 707,
+        "total_tokens": 6158,
+        "estimated_cost_usd": 0.0008279
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_437",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":728}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_183\",\"element\":\"copy\",\"proposed_change\":\"Retain the opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"reference\":\"ab-test_437\",\"reason\":\"The treatment ad (ad_183) achieved a significantly lower cost per outcome ($3.55 vs $5.83) compared to the control (ad_127).\",\"source_id\":\"ab-test_437\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_437\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\"],\"finding\":\"Arm B (ad_183) outperformed Arm A (ad_127) with a cost per outcome of $3.55 vs $5.83, though Arm B's secondary metric is pending.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_437\",\"detail\":\"A/B test comparing ad_127 and ad_183 in Northeast.\"},{\"source_id\":\"scope_237\",\"detail\":\"Scope 237 is the only eligible scope for the $160 budget.\"}]",
+    "rationale": "Ad 183 is the most efficient ad but its secondary guardrail is pending until 2026-05-13, which is after the decision deadline. Therefore, we must allocate the full $160 budget to the confirmed-passing ad 127 to ensure compliance with the secondary metric limit."
+  }
+}

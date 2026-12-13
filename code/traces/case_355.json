@@ -1,0 +1,50 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 13.277,
+  "prompt_char_len": 10508,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5519,
+    "completion_tokens": 627,
+    "total_tokens": 6146,
+    "estimated_cost_usd": 0.000803,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5519,
+        "completion_tokens": 627,
+        "total_tokens": 6146,
+        "estimated_cost_usd": 0.0008027
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_355",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":525}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":276}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_355\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening-line caption\"],\"held_fixed\":[\"media\",\"body copy\",\"offer\",\"CTA\"],\"finding\":\"The new opening line (ad_187) significantly improved performance in the second treatment delivery (cost_per_outcome 1.89) compared to the incumbent (ad_139, 6.55), confirming the effectiveness of the verification prompt.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_355\",\"detail\":\"Comparison of ad_139 and ad_187 showing improved efficiency with the verification-focused opening line.\"},{\"source_id\":\"outcome-report_1472\",\"detail\":\"Confirmed outcomes for ad_187.\"},{\"source_id\":\"secondary-report_806\",\"detail\":\"Secondary metric verification for ad_187.\"}]",
+    "rationale": "The experiment confirms that adding the verification prompt to the opening line improves performance, as evidenced by ad_187's superior cost_per_outcome of 3.55 compared to ad_139's 6.55. Given the success, the full budget is allocated to ad_187, which remains the most efficient option."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "objective": "cost_per_outcome",
+  "latency_sec": 72.586,
+  "prompt_char_len": 5372,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_95"
+      },
+      "result_preview": "{\"ad_id\": \"ad_95\", \"media_facts\": [{\"media_path\": \"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This New Balance advertising creative promotes a holiday sale offering up to 40% off select styles, featuring brand shopping bags on a light background.\", \"on_screen_text\": [\"Up to 40% off select styles\", \"new balance\", \"Offer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply. Can't be applied to previous purchas"
+    },
+    {
+      "turn": 2,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_1977"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_1977\", \"scope_id\": \"scope_1091\", \"delivery_date\": \"2026-09-16\", \"impressions\": 42723, \"clicks\": 972, \"interactions\": 1269, \"video_starts\": null, \"spend_usd\": 603.54, \"ad_id\": \"ad_95\", \"source_kind\": \"extra_delivery\"}], \"extra_scopes\": [{\"scope_id\": \"scope_1091\", \"case_id\": null, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": null, \"max_spend_usd\": null}], \"ou"
+    },
+    {
+      "turn": 3,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "spend_usd": 603.54,
+        "objective": "cost_per_outcome",
+        "outcome_status": "confirmed",
+        "incentive_cost_usd": 0,
+        "qualifying_outcomes": 72,
+        "outcome_value_usd": 0
+      },
+      "result_preview": "{\"spend_usd\": 603.54, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd...future creative tests.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd...future creative tests.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd...future creative tests.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 5,
+    "prompt_tokens": 22969,
+    "completion_tokens": 1804,
+    "total_tokens": 24773,
+    "estimated_cost_usd": 0.003018,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 5,
+        "prompt_tokens": 22969,
+        "completion_tokens": 1804,
+        "total_tokens": 24773,
+        "estimated_cost_usd": 0.0030185
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_68",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":816}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"Promotional Callout\",\"proposed_change\":\"Incorporate a clear promotional value or incentive callout to set an engagement target.\",\"reference\":\"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\",\"reason\":\"New Balance ad_95 achieved 1,269 engagement interactions with 72 verified in-store footwear sales at an $8.38 cost per outcome, demonstrating that prominent promotional framing effectively drives high consumer engagement.\",\"source_id\":\"ad_95\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Standard Product Imagery\",\"Arm B: Promotional Value Callout\"],\"varied\":[\"Promotional Callout\"],\"held_fixed\":[\"Target Audience\",\"Channel\",\"Platform\"],\"decision_rule\":\"Establish a benchmark engagement interaction rate or cost per interaction based on New Balance metrics (1,269 engagement interactions from 42,723 impressions) to guide future creative tests.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1977\",\"detail\":\"New Balance delivery_1977 achieved 1,269 engagement interactions and 72 verified sales with $603.54 spend.\"},{\"source_id\":\"scope_1092\",\"detail\":\"Scope 1092 is the eligible target scope in California with $125 forward max spend.\"},{\"source_id\":\"ad_92\",\"detail\":\"Ad 92 is the top-performing ad in scope_1092 with a cost per retained order of $4.54.\"},{\"source_id\":\"nike.md\",\"detail\":\"Brief specifying cost per retained Air Monarch IV order as the primary metric.\"}]",
+    "rationale": "New Balance delivery_1977 achieved 1,269 engagement interactions and 72 verified in-store sales, providing a benchmark engagement rate to set targets for future creative tests. For the Nike Air Monarch IV campaign, scope_1092 remains eligible with a $125 budget allocation directed entirely to the top-performing ad_92, which yields a superior cost per retained order of $4.54 while safely meeting the return rate guardrail."
+  }
+}

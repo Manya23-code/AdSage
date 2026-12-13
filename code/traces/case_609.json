@@ -1,0 +1,59 @@
+{
+  "case_id": "case_609",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.284,
+  "prompt_char_len": 6199,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_139,scope_646) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8429,
+    "completion_tokens": 1006,
+    "total_tokens": 9435,
+    "estimated_cost_usd": 0.001245,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8429,
+        "completion_tokens": 1006,
+        "total_tokens": 9435,
+        "estimated_cost_usd": 0.0012453
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_609",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":11,\"denominator\":112}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":10,\"denominator\":95}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"github.md\",\"detail\":\"Primary metric is cost per first verified completed workflow.\"},{\"source_id\":\"secondary-report_1368\",\"detail\":\"Ad 140 verification failure rate is 9.82% (meets 12% limit).\"},{\"source_id\":\"secondary-report_1367\",\"detail\":\"Ad 139 verification failure rate is 10.53% (meets 12% limit).\"}]",
+    "rationale": "Ad 140 is the only eligible ad with confirmed outcomes (12) and a passing secondary guardrail. Ad 139 remains unproven with zero confirmed outcomes, failing the requirement for at least 10 outcomes before funding, so we allocate the maximum $65 allowed by the ad limit for ad 140 and leave the remaining $65 unallocated."
+  }
+}

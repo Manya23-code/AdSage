@@ -1,0 +1,80 @@
+{
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "objective": "cost_per_outcome",
+  "latency_sec": 109.664,
+  "prompt_char_len": 7101,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_1988"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_1988\", \"scope_id\": \"scope_1099\", \"delivery_date\": \"2026-09-08\", \"impressions\": 31320, \"clicks\": 888, \"interactions\": 1224, \"video_starts\": 5196, \"spend_usd\": 352.28, \"ad_id\": \"ad_135\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {}, \"funnel_by_delivery\": {\"delivery_1988\": {\"outbound_click\": {\"report_id\": \"outcome-report_4178\", \"delivery_id\": \"delivery_1988\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 888, \"reported_on\": \"2026-09-09\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reportin"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "JSONDecodeError: Extra data: line 1 column 1721 (char 1720)"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13077,
+    "completion_tokens": 1052,
+    "total_tokens": 14129,
+    "estimated_cost_usd": 0.001584,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9223,
+        "completion_tokens": 575,
+        "total_tokens": 9798,
+        "estimated_cost_usd": 0.0011523
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 1,
+        "prompt_tokens": 3854,
+        "completion_tokens": 477,
+        "total_tokens": 4331,
+        "estimated_cost_usd": 0.00043215
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_73",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1100\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1100\"},\"spend_usd\":373.04,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":16,\"denominator\":160}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1100\"},\"spend_usd\":373.04,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":20,\"denominator\":204}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"cursor.md\",\"detail\":\"Brief specifying primary metric and qualifying outcome rules.\"},{\"source_id\":\"scope_1100\",\"detail\":\"Eligible scope with $125 forward max spend.\"},{\"source_id\":\"delivery_1988\",\"detail\":\"Reference extract for review.\"},{\"source_id\":\"ad_135\",\"detail\":\"Top performing ad on cost per outcome ($4.91) passing secondary guardrail.\"}]",
+    "rationale": "Scope_1099 is ineligible, so the $125 budget is allocated to scope_1100. Ad_135 is the most efficient passing ad with a cost per outcome of $4.91 and a test failure rate of 10.0% (≤12%)."
+  }
+}

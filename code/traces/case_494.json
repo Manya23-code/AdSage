@@ -1,0 +1,50 @@
+{
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 7.251,
+  "prompt_char_len": 5928,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4299,
+    "completion_tokens": 512,
+    "total_tokens": 4811,
+    "estimated_cost_usd": 0.000635,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4299,
+        "completion_tokens": 512,
+        "total_tokens": 4811,
+        "estimated_cost_usd": 0.0006347
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_494",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1318\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1318\"},\"spend_usd\":1195.36,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":320,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":16,\"denominator\":592}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1318\"},\"spend_usd\":1195.36,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":256,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":32,\"denominator\":800}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2287\",\"detail\":\"Reference delivery for performance analysis.\"},{\"source_id\":\"scope_1318\",\"detail\":\"Eligible scope for budget allocation.\"},{\"source_id\":\"outcome-report_4803\",\"detail\":\"Confirmed outcomes for ad_09.\"},{\"source_id\":\"secondary-report_2308\",\"detail\":\"Confirmed secondary metric for ad_09.\"}]",
+    "rationale": "Ad_09 is the most efficient performer for net fulfilled featured Apple units in scope_1318, delivering 320 outcomes compared to 256 for ad_11. The full $125 budget is allocated to ad_09 to maximize confirmed outcomes while maintaining a late gift fulfillment rate of 2.7%, well within the 6% limit."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "objective": "net_value",
+  "latency_sec": 11.167,
+  "prompt_char_len": 7842,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "Stripped stray keys from decision_metrics_json[1]: ['outcomes']"
+      ]
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4799,
+    "completion_tokens": 590,
+    "total_tokens": 5389,
+    "estimated_cost_usd": 0.000716,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4799,
+        "completion_tokens": 590,
+        "total_tokens": 5389,
+        "estimated_cost_usd": 0.0007159
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_245",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"net_value\",\"value\":877.5,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":472}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":621.5,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":345}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_743\",\"detail\":\"Signed contribution $10.50 per order for ad_33.\"},{\"source_id\":\"ad-limit_745\",\"detail\":\"Signed contribution $7.40 per order for ad_34.\"},{\"source_id\":\"outcome-report_2052\",\"detail\":\"90 historical outcomes for ad_33.\"},{\"source_id\":\"outcome-report_2051\",\"detail\":\"110 historical outcomes for ad_34.\"}]",
+    "rationale": "Ad_33 projects 20 qualifying outcomes (150 * 90 / 661.25 = 20.4) with a net value of $195 (20 * ($10.50 - $0.75) - $0), while ad_34 projects 24 qualifying outcomes (150 * 110 / 661.25 = 24.9) with a net value of $159.60 (24 * ($7.40 - $0.75) - $0). Ad_33 is selected as it provides higher net value."
+  }
+}

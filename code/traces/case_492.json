@@ -1,0 +1,59 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "objective": "net_value",
+  "latency_sec": 11.255,
+  "prompt_char_len": 6307,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\ndecision_metrics_json.0.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.primary.unit\n  Field required [type=missing, input_value={'name': 'net_value', 'va..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8778,
+    "completion_tokens": 920,
+    "total_tokens": 9698,
+    "estimated_cost_usd": 0.001246,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8778,
+        "completion_tokens": 920,
+        "total_tokens": 9698,
+        "estimated_cost_usd": 0.0012458
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_492",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_966\"},\"spend_usd\":943.32,\"qualifying_outcomes\":276,\"primary\":{\"name\":\"net_value\",\"value\":10648.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":504}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"spend_usd\":943.32,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"net_value\",\"value\":7624.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":276}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_387\",\"detail\":\"Scope 966 has an effective forward cap of 0.0 USD.\"},{\"source_id\":\"ad-limit_389\",\"detail\":\"Scope 967 has an effective forward cap of 77.0 USD.\"}]",
+    "rationale": "Scope 966 is ineligible for additional spend due to a 0.0 USD forward cap set by ad-limit_387. Scope 967 remains eligible for its full approved capacity of 77.0 USD, which is allocated to ad_124."
+  }
+}

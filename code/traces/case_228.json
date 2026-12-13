@@ -1,0 +1,50 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.272,
+  "prompt_char_len": 12825,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6351,
+    "completion_tokens": 757,
+    "total_tokens": 7108,
+    "estimated_cost_usd": 0.000938,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6351,
+        "completion_tokens": 757,
+        "total_tokens": 7108,
+        "estimated_cost_usd": 0.0009379
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_228",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":558}},{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":612}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_228\",\"arms\":[\"arm_01 (ad_198)\",\"arm_02 (ad_199)\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"ad_199 (arm_02) outperformed ad_198 (arm_01) with a lower cost per outcome of 15.13 USD vs 20.56 USD, both passing the secondary failure rate limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_199 (current)\",\"ad_199 (modified)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"cue\",\"audience\",\"placement\",\"offer\",\"destination\"],\"decision_rule\":\"If the new CTA variant achieves a lower cost per outcome while maintaining a <10% failure rate, adopt it as the new standard.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_228\",\"detail\":\"Comparison of ad_199 and ad_198 performance in scope_1174.\"},{\"source_id\":\"ad-limit_813\",\"detail\":\"Signed trafficking handoff requiring the populated weekly shift schedule (00:06–00:08) to be visible.\"}]",
+    "rationale": "Ad_199 is the most efficient performer with a cost per outcome of 15.13 USD, significantly better than ad_198's 20.56 USD. The readout supports the current creative, which shows the populated weekly shift schedule at 00:06–00:08, meeting the signed trafficking handoff requirements."
+  }
+}

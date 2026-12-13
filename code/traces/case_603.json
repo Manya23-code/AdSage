@@ -1,0 +1,59 @@
+{
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "objective": "cost_per_outcome",
+  "latency_sec": 25.452,
+  "prompt_char_len": 6503,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\ndecision_metrics_json.0.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9109,
+    "completion_tokens": 1122,
+    "total_tokens": 10231,
+    "estimated_cost_usd": 0.00136,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9109,
+        "completion_tokens": 1122,
+        "total_tokens": 10231,
+        "estimated_cost_usd": 0.0013597
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_603",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1050\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1050\"},\"spend_usd\":430.25,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":50,\"denominator\":935}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1050\"},\"spend_usd\":430.25,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":375}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1050\",\"detail\":\"Scope 1050 is the only eligible scope for the campaign.\"},{\"source_id\":\"outcome-report_4018\",\"detail\":\"Historical outcomes for ad_67 in scope_1050.\"},{\"source_id\":\"outcome-report_4020\",\"detail\":\"Historical outcomes for ad_68 in scope_1050.\"},{\"source_id\":\"secondary-report_1980\",\"detail\":\"Secondary metric for ad_67 in scope_1050.\"},{\"source_id\":\"secondary-report_1981\",\"detail\":\"Secondary metric for ad_68 in scope_1050.\"}]",
+    "rationale": "Ad_67 is the most efficient choice in the only eligible scope (scope_1050), with a cost per outcome of 5.06 USD compared to 9.56 USD for ad_68. Both ads pass the stock-related cancellation rate guardrail, so the entire 145 USD budget is allocated to ad_67 to maximize fulfilled featured multipack orders."
+  }
+}

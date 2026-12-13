@@ -1,0 +1,50 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.531,
+  "prompt_char_len": 12311,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6165,
+    "completion_tokens": 593,
+    "total_tokens": 6758,
+    "estimated_cost_usd": 0.000854,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6165,
+        "completion_tokens": 593,
+        "total_tokens": 6758,
+        "estimated_cost_usd": 0.0008537
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_391",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}},{\"ad_variant_id\":\"ad_221\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":82,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":376}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_391\",\"arms\":[\"ad_221\",\"ad_220\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"offer\",\"destination\"],\"finding\":\"ad_220 (cost_per_outcome 6.04) outperformed ad_221 (cost_per_outcome 8.1), both met secondary substitution_rate limits.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"amazon.md\",\"detail\":\"Primary metric is cost per fulfilled first grocery order.\"},{\"source_id\":\"ab-test_391\",\"detail\":\"Trial compared ad_220 and ad_221; ad_220 is the winner.\"},{\"source_id\":\"ad-limit_940\",\"detail\":\"Signed handoff confirms ad_220 is cleared for the meal-planning placement.\"}]",
+    "rationale": "The trial measured cost per fulfilled first grocery order, with ad_220 achieving a lower cost of $6.04 compared to $8.10 for ad_221. Both ads met the substitution rate guardrail, and ad_220 is approved for the Atlanta Instagram feed placement per the signed trafficking handoff."
+  }
+}

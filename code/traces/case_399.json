@@ -1,0 +1,50 @@
+{
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "objective": "net_value",
+  "latency_sec": 8.499,
+  "prompt_char_len": 7714,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4861,
+    "completion_tokens": 733,
+    "total_tokens": 5594,
+    "estimated_cost_usd": 0.000779,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4861,
+        "completion_tokens": 733,
+        "total_tokens": 5594,
+        "estimated_cost_usd": 0.0007793
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_399",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_233\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_233\"},\"spend_usd\":373.4,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"net_value\",\"value\":2356.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":242}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_233\"},\"spend_usd\":373.4,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":4246.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_123\",\"element\":\"copy\",\"proposed_change\":\"Add the opening line 'Check availability for the Coastal Collection open earbuds first.' to the existing ad copy.\",\"reference\":\"ad_182\",\"reason\":\"The treatment ad (ad_182) demonstrated higher net contribution and outcomes compared to the control (ad_123) in the A/B test, though its secondary guardrail is pending until 2026-06-24.\",\"source_id\":\"ab-test_399\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_399\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_182) achieved 4246.6 net value vs Arm A (ad_123) at 2356.6. Arm A passed the secondary limit (6.61% <= 8%), while Arm B's secondary metric is pending.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_399\",\"detail\":\"A/B test comparing ad_123 and ad_182 in New York.\"},{\"source_id\":\"bose.md\",\"detail\":\"Campaign objective is net contribution from retained Coastal Collection orders.\"}]",
+    "rationale": "Ad 182 outperformed ad 123 in net value, but its secondary guardrail is pending until 2026-06-24, which is past the decision deadline of 2026-06-23. Therefore, we must allocate the full budget to the confirmed-passing ad 123 to ensure compliance with the secondary metric limit."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.411,
+  "prompt_char_len": 6077,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_855"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_855\", \"scope_id\": \"scope_356\", \"delivery_date\": \"2026-04-09\", \"impressions\": 42176, \"clicks\": 816, \"interactions\": 994, \"video_starts\": null, \"spend_usd\": 643.86, \"ad_id\": \"ad_75\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {\"delivery_855\": {\"attended_eligible_kangoo_e_tech_test_drive\": {\"report_id\": \"outcome-report_1724\", \"delivery_id\": \"delivery_855\", \"event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-04-19\", \"settles_on\": \"2026-04-27\", \"measurement_definition"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9033,
+    "completion_tokens": 579,
+    "total_tokens": 9612,
+    "estimated_cost_usd": 0.001135,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9033,
+        "completion_tokens": 579,
+        "total_tokens": 9612,
+        "estimated_cost_usd": 0.0011349
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_83",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":764.64,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":452}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":643.86,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":19,\"denominator\":122}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_356\",\"detail\":\"Greater London scope and forward max spend.\"},{\"source_id\":\"ad-limit_76\",\"detail\":\"Effective forward cap of 77.0 USD for ad_76.\"},{\"source_id\":\"outcome-report_1724\",\"detail\":\"ad_75 outcome cohort is pending settlement until 2026-04-27.\"}]",
+    "rationale": "Ad_76 is funded up to its approved forward cap of $77 in scope_356 based on confirmed outcomes and passing secondary metrics. Ad_75 cannot receive additional budget because its outcome report is pending settlement (settles on 2026-04-27, past as_of 2026-04-22). Per account notes, a follow-up creative test for ad_75 should not be committed since its cohort count is pending rather than settled at zero. Remaining budget of $78 is left unallocated."
+  }
+}

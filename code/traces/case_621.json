@@ -1,0 +1,59 @@
+{
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 38.268,
+  "prompt_char_len": 6931,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. flipkart.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_621; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9192,
+    "completion_tokens": 1003,
+    "total_tokens": 10195,
+    "estimated_cost_usd": 0.00132,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9192,
+        "completion_tokens": 1003,
+        "total_tokens": 10195,
+        "estimated_cost_usd": 0.0013204
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_621",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":113}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":73}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"flipkart.md\",\"detail\":\"Primary metric is cost per completed first app order.\"},{\"source_id\":\"scope_648\",\"detail\":\"Scope 648 is eligible with a forward max spend of 120 USD.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 has a lower cost per outcome (4.46) compared to Ad 86 (7.54) and meets the secondary guardrail.\"}]",
+    "rationale": "Ad 85 is the most efficient option with a cost per outcome of 4.46 USD, significantly outperforming Ad 86 (7.54 USD). Both ads meet the secondary guardrail of <10% failure rate, and Ad 85 has already exceeded the 11-outcome threshold, justifying the full 120 USD allocation."
+  }
+}

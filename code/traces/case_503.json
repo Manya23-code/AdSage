@@ -1,0 +1,50 @@
+{
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.472,
+  "prompt_char_len": 9864,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5370,
+    "completion_tokens": 773,
+    "total_tokens": 6143,
+    "estimated_cost_usd": 0.000846,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5370,
+        "completion_tokens": 773,
+        "total_tokens": 6143,
+        "estimated_cost_usd": 0.0008462
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_503",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":44,\"denominator\":384}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":33,\"denominator\":309}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_186\",\"element\":\"copy and CTA\",\"proposed_change\":\"Add the instructional opening line 'Run the starter tests before submitting your first agent-change review.' and update CTA to 'Learn More'.\",\"reference\":\"ab-test_503\",\"reason\":\"The treatment (ad_186) significantly outperformed the control (ad_135) by reducing cost per first verified review from $6.76 to $3.12 while maintaining secondary guardrail compliance.\",\"source_id\":\"ab-test_503\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_503\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm B (ad_186) achieved 104 outcomes at $3.12 CPO (11.46% failure rate) vs Arm A (ad_135) with 48 outcomes at $6.76 CPO (10.68% failure rate). Both passed the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_503\",\"detail\":\"Comparison of ad_186 and ad_135 showing improved CPO with the new copy and CTA.\"},{\"source_id\":\"cursor.md\",\"detail\":\"Primary metric is cost per first verified agent-change review.\"}]",
+    "rationale": "The creative edit in ad_186, which added an instructional opening line and updated the CTA to 'Learn More', successfully reduced the cost per first verified review to $3.12 compared to $6.76 for the control. We allocate the full $125 budget to ad_186 in scope_246 as it is the most efficient passing ad."
+  }
+}

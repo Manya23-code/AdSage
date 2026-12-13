@@ -1,0 +1,59 @@
+{
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "objective": "cost_per_outcome",
+  "latency_sec": 16.55,
+  "prompt_char_len": 5250,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_92,scope_600) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8055,
+    "completion_tokens": 964,
+    "total_tokens": 9019,
+    "estimated_cost_usd": 0.001191,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8055,
+        "completion_tokens": 964,
+        "total_tokens": 9019,
+        "estimated_cost_usd": 0.0011911
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_522",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_600\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_600\"},\"spend_usd\":81.98,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":52}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_600\"},\"spend_usd\":81.98,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":76}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_600\",\"detail\":\"Scope is eligible for funding.\"},{\"source_id\":\"ad-limit_116\",\"detail\":\"Ad 93 has a forward cap of $62.00.\"},{\"source_id\":\"outcome-report_2569\",\"detail\":\"Ad 93 has 10 confirmed outcomes, meeting the threshold of 8.\"}]",
+    "rationale": "Ad 93 is the only eligible ad with confirmed outcomes meeting the threshold of 8, and it passes the secondary return rate guardrail. We have allocated the maximum allowed $62.00 to ad 93 per its forward cap, leaving $63.00 unallocated as ad 92 has no confirmed outcomes and is currently pending."
+  }
+}

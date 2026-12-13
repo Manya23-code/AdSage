@@ -1,0 +1,50 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 10.871,
+  "prompt_char_len": 6524,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4480,
+    "completion_tokens": 487,
+    "total_tokens": 4967,
+    "estimated_cost_usd": 0.000643,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4480,
+        "completion_tokens": 487,
+        "total_tokens": 4967,
+        "estimated_cost_usd": 0.0006428
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_462",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_938\"},\"spend_usd\":994.18,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":176,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":1.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":11,\"denominator\":561}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"spend_usd\":994.18,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":110,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":18,\"denominator\":711}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_938\",\"detail\":\"Scope 938 has an effective forward cap of 0.0 due to ad-limit_355.\"},{\"source_id\":\"scope_939\",\"detail\":\"Scope 939 has an effective forward cap of 62.0 per ad-limit_357.\"},{\"source_id\":\"target.md\",\"detail\":\"Objective is to maximize net fulfilled featured Apple units.\"}]",
+    "rationale": "Scope 938 is ineligible for further spend due to a zero-cap operational limit (ad-limit_355). Scope 939 has an approved forward capacity of 62.0 USD, which is fully allocated to ad_11, leaving 63.0 USD unallocated."
+  }
+}

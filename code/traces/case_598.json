@@ -1,0 +1,70 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 37.677,
+  "prompt_char_len": 7619,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. dailyobjects.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_598; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Proposed comparison missing required pricing key 'estimated_cost_usd'",
+        "Proposed comparison missing required pricing key 'available_for_test_usd'",
+        "Proposed comparison missing required pricing key 'fits_budget'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 14587,
+    "completion_tokens": 2174,
+    "total_tokens": 16761,
+    "estimated_cost_usd": 0.002328,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 14587,
+        "completion_tokens": 2174,
+        "total_tokens": 16761,
+        "estimated_cost_usd": 0.0023283
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_598",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"allocation_usd\":82}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":47}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"spend_usd\":100,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":44}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":12.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":7,\"denominator\":55}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control: Standard copy\",\"Test: Compatibility-first copy\"],\"varied\":[\"Copy framing\"],\"held_fixed\":[\"Media spend ($40)\",\"Setup fee ($16)\"],\"decision_rule\":\"If test arm achieves lower return rate while maintaining cost per outcome, switch to compatibility-first copy.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":65,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_303\",\"detail\":\"Mumbai scope eligible for rollout.\"},{\"source_id\":\"scope_304\",\"detail\":\"Delhi NCR scope eligible for rollout.\"},{\"source_id\":\"ad-limit_34\",\"detail\":\"Effective forward cap for ad_33 in scope_303 is $60.\"},{\"source_id\":\"delivery_775\",\"detail\":\"ad_34 in scope_304 has effective forward cap of $82.\"}]",
+    "rationale": "Allocated $60 to ad_33 in Mumbai and $82 to ad_34 in Delhi NCR based on efficiency and effective forward caps. Ad_34 in Mumbai was excluded due to failing the secondary return rate guardrail. The remaining $65 budget supports the proposed test with $40 media spend and $16 setup fee, fitting within the budget."
+  }
+}

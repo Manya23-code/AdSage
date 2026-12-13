@@ -1,0 +1,59 @@
+{
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 28.186,
+  "prompt_char_len": 8736,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. jbl.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_585; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10511,
+    "completion_tokens": 1354,
+    "total_tokens": 11865,
+    "estimated_cost_usd": 0.001593,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10511,
+        "completion_tokens": 1354,
+        "total_tokens": 11865,
+        "estimated_cost_usd": 0.0015927
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_585",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":22,\"denominator\":330}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":725}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"spend_usd\":890.5,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":755}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"jbl.md\",\"detail\":\"Primary metric is cost per retained Soundgear Clips order.\"},{\"source_id\":\"outcome-report_3969\",\"detail\":\"Performance deck credits ad_117 for 234 outcomes.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad_118 is more efficient than ad_117 in scope_1035 (3.58 vs 5.37 cost_per_outcome).\"}]",
+    "rationale": "Ad_118 is the most efficient creative across both eligible scopes, outperforming ad_117 in cost per retained order. We are allocating the full forward capacity of $75 to scope_1035 and $35 to scope_1036 for ad_118, leaving $40 unallocated."
+  }
+}

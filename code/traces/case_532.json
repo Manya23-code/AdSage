@@ -1,0 +1,73 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "objective": "net_value",
+  "latency_sec": 19.005,
+  "prompt_char_len": 5565,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_spend": 1261.56,
+        "signed_contribution_per_order": 18,
+        "hist_outcomes": 240,
+        "reservation_price": 125
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 240, \"hist_spend\": 1261.56, \"projected_outcomes\": 23, \"signed_contribution_per_order\": 18, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 18.0, \"projected_net_value\": 289.0, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_outcomes": 192,
+        "reservation_price": 125,
+        "hist_spend": 1261.56,
+        "signed_contribution_per_order": 25
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 192, \"hist_spend\": 1261.56, \"projected_outcomes\": 19, \"signed_contribution_per_order\": 25, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 25.0, \"projected_net_value\": 350.0, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8584,
+    "completion_tokens": 573,
+    "total_tokens": 9157,
+    "estimated_cost_usd": 0.001088,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8584,
+        "completion_tokens": 573,
+        "total_tokens": 9157,
+        "estimated_cost_usd": 0.0010876
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_532",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"value\":289,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":33,\"denominator\":913}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":350,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":24}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Campaign objective is to maximize net fulfilled units of featured Apple products.\"},{\"source_id\":\"outcome-report_5134\",\"detail\":\"Historical outcomes for ad_09.\"},{\"source_id\":\"outcome-report_5136\",\"detail\":\"Historical outcomes for ad_11.\"}]",
+    "rationale": "Ad_11 is selected to lead the $125 block because it yields a higher projected net value of $350 compared to $289 for ad_09, based on a signed contribution of $25 per unit versus $18. Both ads maintain a late gift fulfillment rate well below the 6% limit."
+  }
+}

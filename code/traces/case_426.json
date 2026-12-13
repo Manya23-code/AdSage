@@ -1,0 +1,59 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "objective": "cost_per_outcome",
+  "latency_sec": 27.385,
+  "prompt_char_len": 8442,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ndecision_metrics_json.0.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.2.primary.unit\n  Field required [type=missing, input_value={'name': 'cost_per_outcom..., 'status': 'confirmed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10247,
+    "completion_tokens": 1471,
+    "total_tokens": 11718,
+    "estimated_cost_usd": 0.001613,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10247,
+        "completion_tokens": 1471,
+        "total_tokens": 11718,
+        "estimated_cost_usd": 0.0016131
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_426",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 46,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":51}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"spend_usd\":112,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":48}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":6,\"denominator\":59}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm 1: Booth cut\",\"Arm 2: Poster instructions\"],\"varied\":[\"Creative edit\"],\"held_fixed\":[\"Audience\",\"Platform\"],\"decision_rule\":\"Compare cost per confirmed gift claim and secondary rejection rate.\",\"estimated_cost_usd\":46,\"available_for_test_usd\":46,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_25\",\"detail\":\"Provides test parameters: $23/arm, 19 needed/arm, 24 available/arm, 21 daily cap/arm, 2-day review, and start date 2026-12-09.\"},{\"source_id\":\"cadbury.md\",\"detail\":\"Defines primary and secondary metrics.\"}]",
+    "rationale": "The proposed test is feasible but fails the deadline; starting 2026-12-09 with 1 day of delivery and 2 days of review results in a completion date of 2026-12-12, which is too late for the 2026-12-13 review given the required processing time. Allocations follow the greedy baseline for eligible, passing ads in London (ad_21) and West Midlands (ad_23)."
+  }
+}

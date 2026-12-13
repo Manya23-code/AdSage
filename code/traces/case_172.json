@@ -1,0 +1,68 @@
+{
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.673,
+  "prompt_char_len": 6082,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_75"
+      },
+      "result_preview": "{\"ad_id\": \"ad_75\", \"media_facts\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a still image advertising creative showcasing the Renault Kangoo Van against a clean, minimalist gradient background with the Renault logo.\", \"on_screen_text\": [\"RENAULT KANGOO VAN\", \"KANGOO VAN\"], \"visual_framing\": \"Vertical composition featuring a white Renault Kangoo Van angled towards the left, positioned centrally in the upper half of the frame against a gray gradient background. The "
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd...llow-up creative test.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd...llow-up creative test.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd...llow-up creative test.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13203,
+    "completion_tokens": 1405,
+    "total_tokens": 14608,
+    "estimated_cost_usd": 0.001882,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 13203,
+        "completion_tokens": 1405,
+        "total_tokens": 14608,
+        "estimated_cost_usd": 0.0018823
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_172",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":533.04,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":452}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":448.88,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":38,\"denominator\":244}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"call-to-action & offer framing\",\"proposed_change\":\"Update CTA from 'Learn More' to 'Book Now' and add direct dealership test drive booking language similar to peer ad ad_78 and winning ad ad_76.\",\"reference\":\"ad_76\",\"reason\":\"Ad_75 generated zero confirmed outcomes due to passive awareness copy and a weak 'Learn More' CTA, whereas ad_76 explicitly drives direct test drive bookings.\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_75_control\",\"ad_75_revised\"],\"varied\":[\"copy and call-to-action\"],\"held_fixed\":[\"visual asset and audience scope\"],\"decision_rule\":\"Account note specifies recommending a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Since ad_75 has zero outcomes, propose a follow-up creative test.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"renault.md\",\"detail\":\"Primary metric is cost per attended eligible test drive.\"},{\"source_id\":\"scope_406\",\"detail\":\"Greater London scope eligible for allocation.\"},{\"source_id\":\"ad-limit_88\",\"detail\":\"Current approved ceiling for ad_76 is 77.0 USD.\"},{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 achieved zero outcomes.\"}]",
+    "rationale": "Ad_76 is allocated its maximum forward cap of $77 based on strong efficiency ($12.11 cost per outcome) and passing secondary guardrails. Ad_75 has a settled count of zero qualifying outcomes, satisfying the condition to recommend a follow-up creative test. The remaining $78 is left unallocated."
+  }
+}

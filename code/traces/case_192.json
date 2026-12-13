@@ -1,0 +1,50 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "objective": "cost_per_outcome",
+  "latency_sec": 10.025,
+  "prompt_char_len": 13812,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6703,
+    "completion_tokens": 1001,
+    "total_tokens": 7704,
+    "estimated_cost_usd": 0.001071,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6703,
+        "completion_tokens": 1001,
+        "total_tokens": 7704,
+        "estimated_cost_usd": 0.0010707
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":315}},{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":300}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"training-story slot video clip framing\",\"proposed_change\":\"Shift the opening 00:00-00:04 running segment to emphasize the side-profile fit of the blue open-ear clip while moving in an everyday outdoor setting, matching the latest inventory trafficking handoff notes.\",\"reference\":\"media/jbl/soundgear-sisters-training-1022795287549995.mp4\",\"reason\":\"Ad 201 outperformed Ad 200 ($9.94 vs $13.45 cost per retained order) while maintaining a 6.35% return rate, and inventory notes specify that the placement requires a clear moving side-on view of the clip.\",\"source_id\":\"ad-limit_826\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation and asset treatment between delivery_2073 (ad_201) and delivery_2072 (ad_200).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Arm 01 (ad_201) achieved 69 outcomes at $9.94 CPO with a 6.35% return rate, whereas Arm 02 (ad_200) achieved 51 outcomes at $13.45 CPO with a 6.67% return rate; both met the <=10% return rate guardrail.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"jbl.md\",\"detail\":\"Primary metric is cost per retained Soundgear Clips order.\"},{\"source_id\":\"scope_1161\",\"detail\":\"California open-ear Instagram feed placement.\"},{\"source_id\":\"ad_201\",\"detail\":\"Winning ad variant delivering $9.94 cost per retained order.\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"Signed trafficking handoff specifying the required side-on view for the training-story slot.\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed pilot comparison establishing arm performance.\"}]",
+    "rationale": "We can buy ad_201 in the California open-ear placement (scope_1161) because it won the completed trial with 69 retained orders at a $9.94 cost per outcome and a 6.35% return rate. The trial established that ad_201 significantly outperforms ad_200 ($13.45 CPO) while fully satisfying the <=10% return rate guardrail. We allocate the full $150 budget to ad_201, and our next creative test should refine the opening running segment to better showcase the side-profile fit of the blue open-ear clip during movement."
+  }
+}

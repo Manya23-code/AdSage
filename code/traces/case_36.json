@@ -1,0 +1,73 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "objective": "net_value",
+  "latency_sec": 14.18,
+  "prompt_char_len": 5308,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "signed_contribution_per_order": 22,
+        "hist_spend": 1340.64,
+        "hist_outcomes": 280,
+        "reservation_price": 125
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 280, \"hist_spend\": 1340.64, \"projected_outcomes\": 26, \"signed_contribution_per_order\": 22, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 22.0, \"projected_net_value\": 447.0, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 2,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "signed_contribution_per_order": 25,
+        "hist_outcomes": 224,
+        "reservation_price": 125,
+        "hist_spend": 1340.64
+      },
+      "result_preview": "{\"reservation_price\": 125, \"hist_outcomes\": 224, \"hist_spend\": 1340.64, \"projected_outcomes\": 20, \"signed_contribution_per_order\": 25, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 25.0, \"projected_net_value\": 375.0, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 12198,
+    "completion_tokens": 615,
+    "total_tokens": 12813,
+    "estimated_cost_usd": 0.001466,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 12198,
+        "completion_tokens": 615,
+        "total_tokens": 12813,
+        "estimated_cost_usd": 0.0014658
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_36",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":125,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"net_value\",\"value\":447,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":42,\"denominator\":1162}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"net_value\",\"value\":375,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":28,\"denominator\":728}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Brief requirements for Target Apple gifts campaign.\"},{\"source_id\":\"scope_1379\",\"detail\":\"Target scope 1379 forward max spend 125 USD.\"},{\"source_id\":\"delivery_2372\",\"detail\":\"Historical delivery and outcomes for ad_09 in scope_1379.\"},{\"source_id\":\"delivery_2373\",\"detail\":\"Historical delivery and outcomes for ad_11 in scope_1379.\"}]",
+    "rationale": "Ad 09 (Apple Watch Series 12) should lead the $125 block as it projects higher net value ($447) compared to Ad 11 ($375) based on historical outcome rates and signed contributions per unit ($22 vs $25). Both ads comfortably satisfy the late gift fulfillment rate guardrail of <=6%."
+  }
+}

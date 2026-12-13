@@ -1,0 +1,67 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 26.573,
+  "prompt_char_len": 5657,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_10"
+      },
+      "result_preview": "{\"ad_id\": \"ad_10\", \"media_facts\": [{\"media_path\": \"media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"Holiday-themed digital advertisement featuring the Garmin fēnix 8 smartwatch against a blue background with a 'Save $250' promotional offer.\", \"on_screen_text\": [\"Save $250\", \"FÉNIX\", \"10 10\", \"GARMIN\"], \"visual_framing\": \"Centered product shot of a Garmin fēnix 8 smartwatch resting on a yellow price tag shape, set against a blue festive background with holiday ornaments and line ar"
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_09"
+      },
+      "result_preview": "{\"ad_id\": \"ad_09\", \"media_facts\": [{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This advertisement showcases the Apple Watch Series 12, highlighting its advanced heart rate sensing capabilities against a clean white background.\", \"on_screen_text\": [\"New\", \"The most accurate heart rate sensing in a wearable.\", \"62 bpm\", \"WATCH SERIES 12\", \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, u"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13222,
+    "completion_tokens": 767,
+    "total_tokens": 13989,
+    "estimated_cost_usd": 0.001629,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 13222,
+        "completion_tokens": 767,
+        "total_tokens": 13989,
+        "estimated_cost_usd": 0.001629
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_131",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1125\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1125\"},\"spend_usd\":815.2,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":200,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":10,\"denominator\":370}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1125\"},\"spend_usd\":815.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":160,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":20,\"denominator\":500}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"Promotional Value Callout / Price Tag Framing\",\"proposed_change\":\"Incorporate a bold, distinct promotional price tag or savings callout similar to Best Buy's ad_10 format to highlight the 5% Target Circle Card savings immediately.\",\"reference\":\"Best Buy ad_10 uses a prominent yellow price tag shape with a bold 'Save $250' offer against a festive background.\",\"reason\":\"Ad_10 effectively draws the eye to immediate value and holiday urgency through high-contrast graphic framing, which can be adapted for Target's Circle Card savings offer on Apple Watch Series 12.\",\"source_id\":\"ad_10\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Primary metric requires net fulfilled units of featured Apple products sold through Target within budget.\"},{\"source_id\":\"scope_1125\",\"detail\":\"Scope 1125 in Twin Cities is eligible with forward max spend of $125.\"},{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 delivers 200 confirmed outcomes with a late gift fulfillment rate of 2.7%.\"},{\"source_id\":\"ad_10\",\"detail\":\"Best Buy peer ad_10 features a prominent yellow price tag shape and 'Save $250' callout.\"}]",
+    "rationale": "Yes, Best Buy's peer creative (ad_10) can be used to set an engagement and promotional framing target by incorporating bold savings badges. For maximizing net fulfilled Apple units, ad_09 in scope_1125 is the optimal choice, delivering 200 outcomes historically while easily passing the late gift fulfillment rate guardrail of 2.7% versus the 6% limit. The entire $125 budget is allocated to ad_09."
+  }
+}

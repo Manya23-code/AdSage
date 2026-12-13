@@ -1,0 +1,61 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "objective": "cost_per_outcome",
+  "latency_sec": 18.272,
+  "prompt_char_len": 7167,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 1 validation error for CaseOutput\ndecision_metrics_json.1.ad_variant_id\n  Field required [type=missing, input_value={'scope': {'scope_id': 's...: 2, 'denominator': 28}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": [
+        "Stripped stray keys from decision_metrics_json[1]: ['ad _variant_id']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8749,
+    "completion_tokens": 1028,
+    "total_tokens": 9777,
+    "estimated_cost_usd": 0.001286,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8749,
+        "completion_tokens": 1028,
+        "total_tokens": 9777,
+        "estimated_cost_usd": 0.0012861
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_139",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":2,\"denominator\":27}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":2,\"denominator\":28}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_386\",\"detail\":\"Scope 386 in California on Instagram feed for Fold8 shoppers.\"},{\"source_id\":\"ad_42\",\"detail\":\"Ad 42 has confirmed primary cost per outcome of 6.62 USD with 11 outcomes and passing secondary return rate.\"},{\"source_id\":\"ad_41\",\"detail\":\"Ad 41 has a pending primary outcome status as of as_of date.\"},{\"source_id\":\"ad-limit_85\",\"detail\":\"Forward max spend ceiling for ad_42 is 80.00 USD.\"}]",
+    "rationale": "Ad 42 is funded up to its forward maximum cap of $80 with 11 confirmed outcomes and a passing return rate of 7.41%. Ad 41 remains pending and cannot be funded per the cutoff rules. The remaining $80 of the budget is left unallocated."
+  }
+}

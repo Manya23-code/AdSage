@@ -1,0 +1,50 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.17,
+  "prompt_char_len": 6114,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4252,
+    "completion_tokens": 560,
+    "total_tokens": 4812,
+    "estimated_cost_usd": 0.000649,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4252,
+        "completion_tokens": 560,
+        "total_tokens": 4812,
+        "estimated_cost_usd": 0.0006492
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_74",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_352\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_352\"},\"spend_usd\":77.56,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":55}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_352\"},\"spend_usd\":77.56,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":74}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"hersheys.md\",\"detail\":\"Brief specifying primary metric and qualifying outcomes for Hershey's Creme Bars campaign.\"},{\"source_id\":\"delivery_848\",\"detail\":\"Delivery record and historical performance for ad_127 in scope_352.\"},{\"source_id\":\"delivery_849\",\"detail\":\"Delivery record and historical performance for ad_128 in scope_352.\"},{\"source_id\":\"ad-limit_74\",\"detail\":\"Ad spending limit and forward cap for ad_128.\"}]",
+    "rationale": "Yes, we can commit the remaining $160 today by funding ad_127 in scope_352, which achieved 22 confirmed outcomes (exceeding the required 11) at a cost per outcome of $3.53 and a substitution rate of 7.27% (well below the 10% limit). Ad_128 is capped at $80.00 and has a higher cost per outcome ($5.97), so the full remaining budget is allocated to ad_127."
+  }
+}

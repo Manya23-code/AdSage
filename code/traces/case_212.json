@@ -1,0 +1,59 @@
+{
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "objective": "net_value",
+  "latency_sec": 25.573,
+  "prompt_char_len": 6476,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. bose.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_212; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9166,
+    "completion_tokens": 1340,
+    "total_tokens": 10506,
+    "estimated_cost_usd": 0.001453,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9166,
+        "completion_tokens": 1340,
+        "total_tokens": 10506,
+        "estimated_cost_usd": 0.0014526
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_212",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 43,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6158.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":66,\"denominator\":1056}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":3386.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":756}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"spend_usd\":1310.87,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1923.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":33,\"denominator\":726}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Primary metric is net contribution from eligible orders after returns and ad spend.\"},{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 in scope 772 has the highest net value per dollar (4.99) and meets secondary guardrails.\"}]",
+    "rationale": "Ad 123 is the most efficient performer in scope 772 (New York) with a net value per dollar of 4.99, while ad 124 is the only eligible performer in scope 773 (Massachusetts). Both ads meet the return rate guardrail of <=8%, so we allocate the full forward capacity of 77 USD to ad 123 in scope 772 and 35 USD to ad 124 in scope 773."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.079,
+  "prompt_char_len": 5486,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. ramp.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_235; never 'pair_metrics' or 'brief_*')",
+        "decision_metrics_json (ad_54,scope_442) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8219,
+    "completion_tokens": 937,
+    "total_tokens": 9156,
+    "estimated_cost_usd": 0.001197,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8219,
+        "completion_tokens": 937,
+        "total_tokens": 9156,
+        "estimated_cost_usd": 0.0011967
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_235",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":493.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":52,\"denominator\":288}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":415.25,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":30,\"denominator\":170}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2026\",\"detail\":\"ad_54 has zero confirmed qualifying outcomes.\"},{\"source_id\":\"ad-limit_94\",\"detail\":\"ad_55 is capped at 65 USD for the current forward period.\"}]",
+    "rationale": "Ad_55 is the only eligible ad with confirmed outcomes and passing secondary metrics, so we allocate the full 65 USD cap to it. Ad_54 has zero confirmed qualifying demos, meeting the account note criteria for a follow-up creative test, but as no test proposal is required by the brief, we leave the remaining 65 USD unallocated."
+  }
+}

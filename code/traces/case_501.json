@@ -1,0 +1,50 @@
+{
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.808,
+  "prompt_char_len": 7496,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4789,
+    "completion_tokens": 703,
+    "total_tokens": 5492,
+    "estimated_cost_usd": 0.00076,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4789,
+        "completion_tokens": 703,
+        "total_tokens": 5492,
+        "estimated_cost_usd": 0.0007601
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_501",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_181\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_181\"},\"spend_usd\":516.84,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":12,\"denominator\":321}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_181\"},\"spend_usd\":516.84,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":12,\"denominator\":328}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_164\",\"element\":\"ad copy\",\"proposed_change\":\"Repeat the addition of the specific 'Battle Royale' format opening line to other fantasy football-focused ad variants.\",\"reference\":\"ad_164\",\"reason\":\"The addition of the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format' significantly improved performance, reducing cost per eligible first app open from $6.63 to $3.19.\",\"source_id\":\"ab-test_501\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_501\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_164) outperformed Arm A (ad_63) with a cost per outcome of $3.19 vs $6.63, both passing the secondary limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_501\",\"detail\":\"Comparison of ad_63 and ad_164 showing the impact of the creative edit.\"},{\"source_id\":\"draftkings.md\",\"detail\":\"Campaign objective and success event definition.\"}]",
+    "rationale": "Ad_164 is the most efficient performer with a cost per outcome of $3.19, significantly outperforming ad_63 ($6.63). We allocate the full $140 budget to ad_164 in scope_181, as it meets all secondary guardrails and is the top-ranked ad."
+  }
+}

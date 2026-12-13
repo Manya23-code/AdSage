@@ -1,0 +1,50 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "objective": "net_value",
+  "latency_sec": 15.038,
+  "prompt_char_len": 7163,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4681,
+    "completion_tokens": 550,
+    "total_tokens": 5231,
+    "estimated_cost_usd": 0.000688,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4681,
+        "completion_tokens": 550,
+        "total_tokens": 5231,
+        "estimated_cost_usd": 0.0006881
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_470",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"net_value\",\"value\":610.56,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":54,\"denominator\":873}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"net_value\",\"value\":642.6,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":595}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_740\",\"detail\":\"Contribution $5.85 per order.\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"Contribution $7.10 per order.\"},{\"source_id\":\"delivery_1173\",\"detail\":\"144 outcomes for $988.47 spend.\"},{\"source_id\":\"delivery_1172\",\"detail\":\"108 outcomes for $988.47 spend.\"}]",
+    "rationale": "For ad_101, projected outcomes are floor(135 * 144 / 988.47) = 19, net value = 19 * (5.85 - 0.60) - 135 = -35.25. For ad_102, projected outcomes are floor(135 * 108 / 988.47) = 14, net value = 14 * (7.10 - 0.60) - 135 = -44.00. Since both reservations result in negative net value, no budget is allocated."
+  }
+}

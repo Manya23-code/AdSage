@@ -1,0 +1,50 @@
+{
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.032,
+  "prompt_char_len": 5695,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4286,
+    "completion_tokens": 486,
+    "total_tokens": 4772,
+    "estimated_cost_usd": 0.000623,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4286,
+        "completion_tokens": 486,
+        "total_tokens": 4772,
+        "estimated_cost_usd": 0.000623
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_336",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":171,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":9,\"denominator\":351}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":9,\"denominator\":432}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2191\",\"detail\":\"Reference extract for campaign performance review.\"},{\"source_id\":\"outcome-report_4597\",\"detail\":\"Historical outcomes for ad_63 in scope_1246.\"},{\"source_id\":\"secondary-report_2224\",\"detail\":\"Historical secondary metric for ad_63 in scope_1246.\"}]",
+    "rationale": "Ad_63 is the most efficient performer in scope_1246 with a cost per eligible first app open of $4.34, compared to $5.49 for ad_64. Both ads meet the secondary guardrail of <5% rejection rate, so the full $140 budget is allocated to ad_63."
+  }
+}

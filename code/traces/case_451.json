@@ -1,0 +1,50 @@
+{
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "objective": "net_value",
+  "latency_sec": 14.078,
+  "prompt_char_len": 6630,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4492,
+    "completion_tokens": 473,
+    "total_tokens": 4965,
+    "estimated_cost_usd": 0.000638,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4492,
+        "completion_tokens": 473,
+        "total_tokens": 4965,
+        "estimated_cost_usd": 0.0006384
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_451",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"value\":1568.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":416}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"value\":1568.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":488}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"barnes-and-noble.md\",\"detail\":\"Primary metric is net contribution from fulfilled playset orders.\"},{\"source_id\":\"ad_50\",\"detail\":\"Ad 50 features Cozy Cottage unboxing and delivery check copy, meeting placement requirements.\"},{\"source_id\":\"secondary-report_2281\",\"detail\":\"Ad 50 late gift delivery rate is 5.77%, meeting the 8% limit.\"}]",
+    "rationale": "Ad 50 is the only eligible ad that meets the placement requirement for Cozy Cottage unboxing copy. It maintains a strong net value and satisfies the late gift delivery rate guardrail, making it the optimal choice for the $125 budget."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 4.192,
+  "prompt_char_len": 5546,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4161,
+    "completion_tokens": 525,
+    "total_tokens": 4686,
+    "estimated_cost_usd": 0.000626,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4161,
+        "completion_tokens": 525,
+        "total_tokens": 4686,
+        "estimated_cost_usd": 0.0006261
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_568",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_627\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_627\"},\"spend_usd\":95.06,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":21,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":4,\"denominator\":135}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_627\"},\"spend_usd\":95.06,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":12,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":4,\"denominator\":113}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_627\",\"detail\":\"Scope eligible for $125 forward spend.\"},{\"source_id\":\"outcome-report_2669\",\"detail\":\"ad_09 historical outcomes: 21.\"},{\"source_id\":\"outcome-report_2667\",\"detail\":\"ad_11 historical outcomes: 12.\"},{\"source_id\":\"secondary-report_1339\",\"detail\":\"ad_09 secondary metric 2.96% <= 6%.\"},{\"source_id\":\"secondary-report_1340\",\"detail\":\"ad_11 secondary metric 3.54% <= 6%.\"}]",
+    "rationale": "Both ads meet the secondary guardrail and the 10-outcome threshold. Ad_09 is the most efficient performer with 21 confirmed outcomes compared to 12 for ad_11, and it has a higher forward spend capacity, making it the optimal choice for the remaining $125 budget."
+  }
+}

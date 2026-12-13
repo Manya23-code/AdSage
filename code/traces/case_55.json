@@ -1,0 +1,86 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.938,
+  "prompt_char_len": 5340,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_46"
+      },
+      "result_preview": "{\"ad_id\": \"ad_46\", \"media_facts\": [{\"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"An advertisement featuring a woman interacting with server infrastructure, promoting the NVIDIA DGX guide for AI factory planning.\", \"on_screen_text\": [], \"visual_framing\": \"A side-profile medium shot of a Black woman with long braided hair, wearing a black top, interacting with large enterprise server racks featuring NVIDIA branding.\", \"product_brand_details\": \"NVIDIA DGX SuperPOD, NVIDIA DGX syst"
+    },
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_47"
+      },
+      "result_preview": "{\"ad_id\": \"ad_47\", \"media_facts\": [{\"media_path\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This advertisement showcases a modern, well-lit server room interior with rows of high-performance server racks, highlighting infrastructure designed for AI deployment and data management.\", \"on_screen_text\": [], \"visual_framing\": \"Perspective shot looking down a clean corridor inside a server facility, flanked by multiple rows of black server racks with gold-accented front panels and raised flooring"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd...e test is recommended.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd...e test is recommended.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd...e test is recommended.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 12366,
+    "completion_tokens": 1755,
+    "total_tokens": 14121,
+    "estimated_cost_usd": 0.00177,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8447,
+        "completion_tokens": 1053,
+        "total_tokens": 9500,
+        "estimated_cost_usd": 0.0012659
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 1,
+        "prompt_tokens": 3919,
+        "completion_tokens": 702,
+        "total_tokens": 4621,
+        "estimated_cost_usd": 0.00050453
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_55",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":316.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":565}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":266.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":725}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"CTA and Visual Framing\",\"proposed_change\":\"Update CTA from 'Learn more' to 'Download' and shift the visual framing from a single human-centric interaction to a high-performance infrastructure perspective similar to ad_47.\",\"reference\":\"ad_47\",\"reason\":\"ad_46 yielded zero confirmed downloads despite 1,558 clicks, whereas ad_47 achieved 60 confirmed downloads at $5.28 per outcome.\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[],\"varied\":[],\"held_fixed\":[],\"decision_rule\":\"Propose a follow-up creative test for ad_46 only if the current cohort has a settled count of zero outcomes. Since ad_46 achieved zero confirmed downloads, a follow-up creative test is recommended.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"nvidia.md\",\"detail\":\"Primary metric and qualifying outcome definitions for unique confirmed AI factory guide downloads.\"},{\"source_id\":\"scope_338\",\"detail\":\"Northeast US Facebook feed scope with $120 forward max spend.\"},{\"source_id\":\"ad-limit_72\",\"detail\":\"Approved forward max spend ceiling of $60.0 for ad_47 in scope_338.\"}]",
+    "rationale": "We commit $60.0 to ad_47 in scope_338 based on its efficient cost per outcome of $5.28 and a failed delivery rate of 5.31%, well below the 8% limit. No allocation to ad_46 due to zero outcomes and a higher cost per outcome. A follow-up creative test is proposed for ad_46."
+  }
+}

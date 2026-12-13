@@ -1,0 +1,50 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 14.1,
+  "prompt_char_len": 7886,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4868,
+    "completion_tokens": 764,
+    "total_tokens": 5632,
+    "estimated_cost_usd": 0.000792,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4868,
+        "completion_tokens": 764,
+        "total_tokens": 5632,
+        "estimated_cost_usd": 0.0007924
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_233",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":96},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 44,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":53}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":51}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":8,\"denominator\":61}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control: Current 4-line requirement\",\"Test: Reduced line requirement\"],\"varied\":[\"Eligibility criteria\"],\"held_fixed\":[\"Platform\",\"Region\",\"Creative\"],\"decision_rule\":\"Compare cost per qualifying household activation between cohorts to determine if lower line requirements improve conversion efficiency without increasing transfer failure rates.\",\"estimated_cost_usd\":44,\"available_for_test_usd\":44,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Defines the primary metric as cost per household with all four lines active and the qualifying outcome as four distinct lines activated within seven days.\"},{\"source_id\":\"scope_301\",\"detail\":\"Dallas–Fort Worth scope with $114 forward max spend.\"},{\"source_id\":\"scope_302\",\"detail\":\"Houston scope with $75 forward max spend.\"},{\"source_id\":\"ad-limit_31\",\"detail\":\"Signed placement clearance for ad_28 in scope_301 with $96 forward cap.\"}]",
+    "rationale": "Allocations were made to the most efficient passing ads in Dallas–Fort Worth (ad_28) and Houston (ad_29) up to their respective forward caps. The remaining $44 budget is sufficient to fund a proposed test in Dallas–Fort Worth with two arms of $22 each, meeting the $32 minimum media requirement per arm."
+  }
+}

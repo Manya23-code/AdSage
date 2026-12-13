@@ -1,0 +1,50 @@
+{
+  "case_id": "case_319",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "objective": "cost_per_outcome",
+  "latency_sec": 6.778,
+  "prompt_char_len": 6978,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4738,
+    "completion_tokens": 700,
+    "total_tokens": 5438,
+    "estimated_cost_usd": 0.000754,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4738,
+        "completion_tokens": 700,
+        "total_tokens": 5438,
+        "estimated_cost_usd": 0.0007538
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_319",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1405\"},\"allocation_usd\":92},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1406\"},\"allocation_usd\":63}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1405\"},\"spend_usd\":1084.09,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":448}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1406\"},\"spend_usd\":1084.09,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":63,\"denominator\":1127}},{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_1405\"},\"spend_usd\":1084.09,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":13.4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":91,\"denominator\":679}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1405\",\"detail\":\"Scope 1405 is eligible for $155 budget.\"},{\"source_id\":\"ad-limit_534\",\"detail\":\"Ad 37 has a forward cap of $92 in scope 1405.\"},{\"source_id\":\"ad-limit_535\",\"detail\":\"Ad 38 has a forward cap of $88 in scope 1406.\"},{\"source_id\":\"secondary-report_2420\",\"detail\":\"Ad 154 fails the secondary guardrail (13.4% > 8%).\"}]",
+    "rationale": "Ad 154 is excluded due to failing the secondary guardrail (13.4% invalid rate). Ad 37 is the only eligible, passing ad for scope 1405 and is funded to its $92 cap, while ad 38 is funded for the remaining $63 in scope 1406, which is within its $88 cap."
+  }
+}

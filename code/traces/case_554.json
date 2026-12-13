@@ -1,0 +1,50 @@
+{
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.297,
+  "prompt_char_len": 7165,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4627,
+    "completion_tokens": 494,
+    "total_tokens": 5121,
+    "estimated_cost_usd": 0.00066,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4627,
+        "completion_tokens": 494,
+        "total_tokens": 5121,
+        "estimated_cost_usd": 0.0006603
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_554",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":84,\"denominator\":1200}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":864}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"lovable.md\",\"detail\":\"Primary metric is cost per verified first published project.\"},{\"source_id\":\"outcome-report_2632\",\"detail\":\"144 verified outcomes for ad_114.\"},{\"source_id\":\"outcome-report_2633\",\"detail\":\"96 verified outcomes for ad_113.\"}]",
+    "rationale": "The discrepancy between starter projects created and final verified results suggests users are failing to complete the prescribed workflow before publishing. Ad_114 is the most efficient performer with a cost per outcome of $4.79 compared to $7.18 for ad_113, and it successfully meets the secondary guardrail; therefore, the entire $145 budget is allocated to ad_114."
+  }
+}

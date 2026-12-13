@@ -1,0 +1,50 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "objective": "cost_per_outcome",
+  "latency_sec": 5.785,
+  "prompt_char_len": 9778,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5241,
+    "completion_tokens": 771,
+    "total_tokens": 6012,
+    "estimated_cost_usd": 0.000833,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5241,
+        "completion_tokens": 771,
+        "total_tokens": 6012,
+        "estimated_cost_usd": 0.0008325
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_41",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":714}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":770}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"caption opening\",\"proposed_change\":\"Add 'Find a participating Secret Santa poster to start your gift claim.' to the opening of the caption.\",\"reference\":\"ad_147\",\"reason\":\"Adding the instruction to find a participating poster significantly improved confirmed free-gift claims and lowered cost per outcome from $8.64 to $3.80 while keeping the rejection rate below 8%.\",\"source_id\":\"ab-test_41\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_41\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_147) achieved 175 confirmed claims at a cost per outcome of $3.80 and a 6.86% rejection rate (meeting the <=8% limit), outperforming Arm A (ad_21) which achieved 77 confirmed claims at $8.64 per outcome and a 7.27% rejection rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"cadbury.md\",\"detail\":\"Brief outlining primary metric and qualifying outcomes.\"},{\"source_id\":\"ab-test_41\",\"detail\":\"A/B test comparing control ad_21 and treatment ad_147 in Greater London.\"},{\"source_id\":\"scope_140\",\"detail\":\"Eligible scope in Greater London with $135 forward budget.\"}]",
+    "rationale": "Adding an explicit instruction to find a participating Secret Santa poster in the caption (ad_147) successfully improved confirmed free-gift claims and lowered cost per outcome to $3.80 compared to the control ad_21 ($8.64). We can claim that this creative edit drove a substantial increase in efficient gift claims while satisfying the secondary guardrail. Entire remaining budget has been allocated to ad_147 in scope_140."
+  }
+}

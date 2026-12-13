@@ -1,0 +1,50 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "objective": "cost_per_outcome",
+  "latency_sec": 9.524,
+  "prompt_char_len": 5731,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4090,
+    "completion_tokens": 556,
+    "total_tokens": 4646,
+    "estimated_cost_usd": 0.000631,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4090,
+        "completion_tokens": 556,
+        "total_tokens": 4646,
+        "estimated_cost_usd": 0.0006314
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_148",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":22,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"nvidia.md\",\"detail\":\"NVIDIA briefing and primary/secondary definitions\"},{\"source_id\":\"scope_722\",\"detail\":\"Eligible West Coast scope with forward max spend of 95.0 USD\"},{\"source_id\":\"ad-limit_181\",\"detail\":\"Scope 721 ad 46 forward max spend updated to 0.0 USD due to capacity limits\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"Scope 722 ad 47 approved local backup capacity cap of 60.0 USD\"}]",
+    "rationale": "Scope 721 (ad_46) has an effective forward cap of 0.0 USD due to verified capacity limits (ad-limit_181). Scope 722 (ad_47) passes the secondary guardrail and receives its full approved cap of 60.0 USD. The remaining 60.0 USD of the 120.0 USD budget is left unallocated."
+  }
+}

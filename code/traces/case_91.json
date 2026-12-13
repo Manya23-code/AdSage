@@ -1,0 +1,70 @@
+{
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "objective": "cost_per_outcome",
+  "latency_sec": 58.674,
+  "prompt_char_len": 5463,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. fanout.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_91; never 'pair_metrics' or 'brief_*')",
+        "evidence_refs_json cites invalid source_id 'greedy_allocation_baseline' (must be exact ID from ledger, e.g. fanout.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_91; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 7578,
+    "completion_tokens": 1272,
+    "total_tokens": 8850,
+    "estimated_cost_usd": 0.001116,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 1,
+        "prompt_tokens": 3402,
+        "completion_tokens": 653,
+        "total_tokens": 4055,
+        "estimated_cost_usd": 0.00045105
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4176,
+        "completion_tokens": 619,
+        "total_tokens": 4795,
+        "estimated_cost_usd": 0.0006652
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_91",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"allocation_usd\":83},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"allocation_usd\":64}]",
+    "unallocated_budget_usd": 27,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":53}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"spend_usd\":109,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":50}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":9,\"denominator\":61}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_313\",\"detail\":\"US Eastern scope and forward max spend cap\"},{\"source_id\":\"scope_314\",\"detail\":\"US Pacific scope and forward max spend cap\"},{\"source_id\":\"ad-limit_49\",\"detail\":\"Effective forward cap for ad_58 in scope_313\"}]",
+    "rationale": "Allocations fund $83 to ad_58 in US Eastern and $64 to ad_61 in US Pacific, strictly adhering to the respective forward caps and budget limits. The remaining $27 is insufficient to fund a two-arm A/B test requiring at least $24 per arm."
+  }
+}

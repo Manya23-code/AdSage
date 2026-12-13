@@ -1,0 +1,50 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "objective": "net_value",
+  "latency_sec": 15.253,
+  "prompt_char_len": 7706,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4871,
+    "completion_tokens": 758,
+    "total_tokens": 5629,
+    "estimated_cost_usd": 0.00079,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4871,
+        "completion_tokens": 758,
+        "total_tokens": 5629,
+        "estimated_cost_usd": 0.0007903
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_474",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6749.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":744}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3725.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_182\",\"element\":\"copy\",\"proposed_change\":\"Retain the opening line 'Check availability for the Coastal Collection open earbuds first.'\",\"reference\":\"ab-test_474\",\"reason\":\"The treatment ad (ad_182) significantly outperformed the control (ad_123) in net contribution (6749.68 vs 3725.68) while maintaining a return rate below the 8% threshold.\",\"source_id\":\"ab-test_474\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_182) achieved higher net contribution (6749.68) compared to Arm A (ad_123, 3725.68), both passing the secondary return rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_474\",\"detail\":\"A/B test comparing ad_123 and ad_182 in New York showed ad_182 generated higher net contribution.\"},{\"source_id\":\"bose.md\",\"detail\":\"Primary objective is net contribution from eligible Coastal Collection orders.\"}]",
+    "rationale": "Ad_182 is the top-performing ad in New York, delivering a net contribution of 6749.68 with a return rate of 7.53%, which meets the 8% guardrail. The proposed creative edit is effective and should be applied to the next flight; therefore, the full 155 USD budget is allocated to ad_182."
+  }
+}

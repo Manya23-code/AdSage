@@ -1,0 +1,75 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "objective": "net_value",
+  "latency_sec": 17.952,
+  "prompt_char_len": 7944,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "reservation_price": 160,
+        "incentive_cost_usd": 0.65,
+        "signed_contribution_per_order": 5.2,
+        "hist_spend": 1059.52,
+        "hist_outcomes": 308
+      },
+      "result_preview": "{\"reservation_price\": 160, \"hist_outcomes\": 308, \"hist_spend\": 1059.52, \"projected_outcomes\": 46, \"signed_contribution_per_order\": 5.2, \"incentive_cost_usd\": 0.65, \"net_contribution_per_order\": 4.55, \"projected_net_value\": 49.3, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "reservation_price": 160,
+        "hist_spend": 1059.52,
+        "incentive_cost_usd": 0.65,
+        "signed_contribution_per_order": 7.55,
+        "hist_outcomes": 242
+      },
+      "result_preview": "{\"reservation_price\": 160, \"hist_outcomes\": 242, \"hist_spend\": 1059.52, \"projected_outcomes\": 36, \"signed_contribution_per_order\": 7.55, \"incentive_cost_usd\": 0.65, \"net_contribution_per_order\": 6.9, \"projected_net_value\": 88.4, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10179,
+    "completion_tokens": 609,
+    "total_tokens": 10788,
+    "estimated_cost_usd": 0.001262,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10179,
+        "completion_tokens": 609,
+        "total_tokens": 10788,
+        "estimated_cost_usd": 0.0012615
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_291",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"value\":49.3,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":75,\"denominator\":975}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"net_value\",\"value\":88.4,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":737}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_761\",\"detail\":\"Signed contribution for ad_127 is $5.20 per order.\"},{\"source_id\":\"ad-limit_763\",\"detail\":\"Signed contribution for ad_128 is $7.55 per order.\"},{\"source_id\":\"hersheys.md\",\"detail\":\"Objective is net_value with $0.65 incentive cost.\"}]",
+    "rationale": "Ad 128 is selected for the $160 reservation as it yields a higher projected net value of $88.40 compared to $49.30 for ad 127. Both ads meet the secondary guardrail for featured bar substitution rate."
+  }
+}

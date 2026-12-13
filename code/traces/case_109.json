@@ -1,0 +1,50 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "objective": "cost_per_outcome",
+  "latency_sec": 36.451,
+  "prompt_char_len": 4762,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3197,
+    "completion_tokens": 594,
+    "total_tokens": 3791,
+    "estimated_cost_usd": 0.000418,
+    "models_used": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 1,
+        "prompt_tokens": 3197,
+        "completion_tokens": 594,
+        "total_tokens": 3791,
+        "estimated_cost_usd": 0.00041797
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_109",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":322.44,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":356}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":271.52,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":39,\"denominator\":378}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"fanout.md\",\"detail\":\"brief source\"},{\"source_id\":\"outcome-report_1760\",\"detail\":\"ad_61 outcomes\"},{\"source_id\":\"secondary-report_941\",\"detail\":\"ad_61 secondary\"},{\"source_id\":\"outcome-report_1762\",\"detail\":\"ad_58 outcomes\"},{\"source_id\":\"secondary-report_940\",\"detail\":\"ad_58 secondary\"},{\"source_id\":\"ad-limit_79\",\"detail\":\"ad_61 forward cap\"}]",
+    "rationale": "Only ad_61 meets the cost_per_outcome objective and has a forward cap of 67, so we allocate that amount. Ad_58 has no confirmed outcomes and is unavailable for allocation. The remaining 68 USD stays unallocated."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "objective": "cost_per_outcome",
+  "latency_sec": 79.367,
+  "prompt_char_len": 8050,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 1 validation error for CaseOutput\ndecision_metrics_json.1.ad_variant_id\n  Field required [type=missing, input_value={'scope': {'scope_id': 's...80, 'denominator': 480}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": [
+        "Stripped stray keys from decision_metrics_json[1]: ['ad_id']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Question asks for a creative edit/copy change/opening test, so creative_recommendations_json cannot be empty"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13548,
+    "completion_tokens": 2280,
+    "total_tokens": 15828,
+    "estimated_cost_usd": 0.001895,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4832,
+        "completion_tokens": 737,
+        "total_tokens": 5569,
+        "estimated_cost_usd": 0.000778
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 2,
+        "prompt_tokens": 8716,
+        "completion_tokens": 1543,
+        "total_tokens": 10259,
+        "estimated_cost_usd": 0.0011166
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_184",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.36,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":105,\"denominator\":605}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":80,\"denominator\":480}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_169\",\"element\":\"copy opening line\",\"proposed_change\":\"Add the line \\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\" at the start of the caption and change the CTA button from \\\"Learn More\\\" to \\\"See Details\\\"\",\"reason\":\"The A/B test shows this edit doubled outcomes and halved cost per outcome while staying below the 18% no‑show guardrail\",\"source_id\":\"ab-test_184\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_184\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line added to caption (\\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\") and CTA changed from \\\"Learn More\\\" to \\\"See Details\\\".\"],\"held_fixed\":[\"Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, and total spend.\"],\"finding\":\"Arm B (ad_169) achieved 156 outcomes at $4.71 cost per outcome with a 17.36% no‑show rate, passing the secondary guardrail (<=18%), while Arm A (ad_75) achieved 72 outcomes at $10.20 cost per outcome with a 16.67% no‑show rate, also passing. Arm B outperformed Arm A significantly in cost efficiency.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"renault.md\",\"detail\":\"Renault get small fleets to a Kangoo test drive primary metric and qualifying outcome.\"},{\"source_id\":\"ab-test_184\",\"detail\":\"A/B test results comparing ad_75 (control) and ad_169 (treatment) in Greater London.\"},{\"source_id\":\"scope_196\",\"detail\":\"Greater London scope details and forward max spend.\"}]",
+    "rationale": "Adding an opening line and changing the CTA to \"See Details\" more than doubled test‑drive volume and cut cost per outcome from $10.20 to $4.71 while staying below the 18% no‑show rate guardrail. The entire $155 budget is allocated to ad_169 in scope_196, and the same creative edit can be replicated in other fleet‑targeted scopes that meet the eligibility and forward‑cap criteria."
+  }
+}

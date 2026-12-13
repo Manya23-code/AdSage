@@ -1,0 +1,50 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "objective": "cost_per_outcome",
+  "latency_sec": 14.107,
+  "prompt_char_len": 5110,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4110,
+    "completion_tokens": 469,
+    "total_tokens": 4579,
+    "estimated_cost_usd": 0.000599,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4110,
+        "completion_tokens": 469,
+        "total_tokens": 4579,
+        "estimated_cost_usd": 0.0005986
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_225",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"spend_usd\":67.94,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":113}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_431\"},\"spend_usd\":67.94,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":119}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_432\",\"detail\":\"Scope 432 in Nashik is eligible and passing secondary guardrails.\"},{\"source_id\":\"scope_431\",\"detail\":\"Scope 431 in Parbhani has pending outcomes, failing the requirement of at least 8 confirmed outcomes for funding.\"},{\"source_id\":\"ad-limit_91\",\"detail\":\"Ad 71 has a forward cap of $75.\"}]",
+    "rationale": "Ad 71 in scope 432 is the only eligible, passing ad with confirmed outcomes. Ad 72 in scope 431 is excluded from funding because it has zero confirmed outcomes, failing the requirement of at least 8 confirmed outcomes for unproven options."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 7.497,
+  "prompt_char_len": 5784,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3765,
+    "completion_tokens": 1992,
+    "total_tokens": 5757,
+    "estimated_cost_usd": 0.00176,
+    "models_used": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "calls": 1,
+        "prompt_tokens": 3765,
+        "completion_tokens": 1992,
+        "total_tokens": 5757,
+        "estimated_cost_usd": 0.00175995
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_37",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1112}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":561}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"spend_usd\":1110.34,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":22,\"denominator\":352}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2768\",\"detail\":\"154 fulfilled first app orders for ad_98 in Colorado\"},{\"source_id\":\"secondary-report_1383\",\"detail\":\"7.91% uninstall rate meets 10% limit for ad_98 in Colorado\"},{\"source_id\":\"outcome-report_2770\",\"detail\":\"88 fulfilled first app orders for ad_97 in Colorado\"},{\"source_id\":\"secondary-report_1384\",\"detail\":\"5.88% uninstall rate meets 10% limit for ad_97 in Colorado\"},{\"source_id\":\"outcome-report_2772\",\"detail\":\"55 fulfilled first app orders for ad_98 in Texas\"},{\"source_id\":\"secondary-report_1385\",\"detail\":\"6.25% uninstall rate meets 10% limit for ad_98 in Texas\"},{\"source_id\":\"delivery_1314\",\"detail\":\"Delivery data for ad_98 in Colorado\"},{\"source_id\":\"delivery_1315\",\"detail\":\"Delivery data for ad_97 in Colorado\"},{\"source_id\":\"delivery_1316\",\"detail\":\"Delivery data for ad_98 in Texas\"}]",
+    "rationale": "Ad 98 has the lowest cost per fulfilled first app order in both eligible markets and meets the ≤10% uninstall guardrail, so we allocate the full forward caps: $65 to Colorado (scope_655) and $35 to Texas (scope_656), leaving $30 unallocated."
+  }
+}

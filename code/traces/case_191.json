@@ -1,0 +1,69 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 367.172,
+  "prompt_char_len": 8287,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\nevidence_refs_json.0.detail\n  Field required [type=missing, input_value={'source_id': 'pair_metrics_756_117'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nevidence_refs_json.1.detail\n  Field required [type=missing, input_value={'source_id': 'pair_metrics_757_118'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics_756_117' (must be exact ID from ledger, e.g. jbl.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_191; never 'pair_metrics' or 'brief_*')",
+        "evidence_refs_json cites invalid source_id 'pair_metrics_757_118' (must be exact ID from ledger, e.g. jbl.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_191; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 12658,
+    "completion_tokens": 1720,
+    "total_tokens": 14378,
+    "estimated_cost_usd": 0.001465,
+    "models_used": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 3,
+        "prompt_tokens": 12658,
+        "completion_tokens": 1720,
+        "total_tokens": 14378,
+        "estimated_cost_usd": 0.00146534
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_191",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_757\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_756\"},\"spend_usd\":971.3,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":864}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_757\"},\"spend_usd\":971.3,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":441}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_756\",\"detail\":\"scope definition\"},{\"source_id\":\"ad_117\",\"detail\":\"ad definition\"},{\"source_id\":\"outcome-report_3097\",\"detail\":\"outcome report for ad_117\"},{\"source_id\":\"secondary-report_1541\",\"detail\":\"secondary report for ad_117\"},{\"source_id\":\"ad-limit_201\",\"detail\":\"ad limit for ad_117\"},{\"source_id\":\"jbl.md\",\"detail\":\"brief source\"},{\"source_id\":\"case_191\",\"detail\":\"case ledger\"},{\"source_id\":\"scope_757\",\"detail\":\"scope definition\"},{\"source_id\":\"ad_118\",\"detail\":\"ad definition\"},{\"source_id\":\"outcome-report_3099\",\"detail\":\"outcome report for ad_118\"},{\"source_id\":\"secondary-report_1542\",\"detail\":\"secondary report for ad_118\"},{\"source_id\":\"ad-limit_203\",\"detail\":\"ad limit for ad_118\"}]",
+    "rationale": "Only scope 757 has an active forward cap of 75 USD; scope 756’s ad limit is 0, so no spend is possible there. The greedy baseline allocates 75 USD to ad 118, leaving 75 USD unallocated. The decision metrics reflect the confirmed cost‑per‑outcome and return‑rate for both pairs."
+  }
+}

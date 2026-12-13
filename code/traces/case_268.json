@@ -1,0 +1,50 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.25,
+  "prompt_char_len": 11507,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5955,
+    "completion_tokens": 775,
+    "total_tokens": 6730,
+    "estimated_cost_usd": 0.000905,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5955,
+        "completion_tokens": 775,
+        "total_tokens": 6730,
+        "estimated_cost_usd": 0.0009055
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_268",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_268\",\"arms\":[\"arm_01 (ad_203)\",\"arm_02 (ad_202)\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"ad_203 (arm_01) achieved a lower cost per outcome of 6.55 USD compared to 8.92 USD for ad_202 (arm_02), both passing the secondary guardrail.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_203 (current)\",\"ad_203 (edit)\"],\"varied\":[\"creative edit\"],\"held_fixed\":[\"cue\",\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"Compare cost per outcome between the current ad and the edit that explicitly includes both the setup dialog and the final generated output.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_832\",\"detail\":\"Signed trafficking handoff requires both the automation setup dialog and the generated draft.\"},{\"source_id\":\"ab-test_268\",\"detail\":\"ad_203 outperformed ad_202 with a cost per outcome of 6.55 USD.\"}]",
+    "rationale": "Ad_203 is the most efficient performer (6.55 USD cost per outcome) and meets all guardrails. Per the signed trafficking handoff (ad-limit_832), the creative must show both the setup dialog and the final generated draft; therefore, the full budget is allocated to ad_203 while proposing an A/B test to refine the creative to include both required elements."
+  }
+}

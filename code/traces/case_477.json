@@ -1,0 +1,71 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 32.765,
+  "prompt_char_len": 8526,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_spend": 1183.49,
+        "reservation_price": 57,
+        "hist_outcomes": 253
+      },
+      "result_preview": "{\"reservation_price\": 57, \"hist_outcomes\": 253, \"hist_spend\": 1183.49, \"projected_outcomes\": 12, \"signed_contribution_per_order\": null, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": null, \"projected_net_value\": null, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_spend": 1183.49,
+        "reservation_price": 116,
+        "hist_outcomes": 187
+      },
+      "result_preview": "{\"reservation_price\": 116, \"hist_outcomes\": 187, \"hist_spend\": 1183.49, \"projected_outcomes\": 18, \"signed_contribution_per_order\": null, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": null, \"projected_net_value\": null, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10282,
+    "completion_tokens": 563,
+    "total_tokens": 10845,
+    "estimated_cost_usd": 0.001253,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10282,
+        "completion_tokens": 563,
+        "total_tokens": 10845,
+        "estimated_cost_usd": 0.0012534
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_477",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_568\"},\"allocation_usd\":116}]",
+    "unallocated_budget_usd": 14,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":1183.49,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":253,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":99,\"denominator\":1254}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":1183.49,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":187,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":770}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_719\",\"detail\":\"Signed indivisible booking for ad_12 at $116.\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 at $57.\"}]",
+    "rationale": "Ad_12 is projected to support 18 outcomes (116/1183.49 * 187 = 18.3) compared to 12 outcomes for ad_13 (57/1183.49 * 253 = 12.1). Booking the ad_12 block maximizes confirmed outcomes within the $130 budget and uninstall guardrail."
+  }
+}

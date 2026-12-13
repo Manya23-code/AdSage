@@ -1,0 +1,50 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 35.421,
+  "prompt_char_len": 9134,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5248,
+    "completion_tokens": 1157,
+    "total_tokens": 6405,
+    "estimated_cost_usd": 0.001481,
+    "models_used": [
+      "gemini:gemini-3.7-flash"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.7-flash",
+        "calls": 1,
+        "prompt_tokens": 5248,
+        "completion_tokens": 1157,
+        "total_tokens": 6405,
+        "estimated_cost_usd": 0.0014814
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_317",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":504}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":280}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_151\",\"element\":\"caption_opening_hook\",\"proposed_change\":\"Maintain the opening qualification hook 'Check all four devices before you start switching your household.' and adapt this explicit pre-check copy across other campaign assets and markets.\",\"reference\":\"media/att/bring-your-phone-still-1448495016928983.jpg\",\"reason\":\"Adding the upfront device-checking line doubled qualifying household activations from 52 to 108 and reduced cost per outcome from $9.15 to $4.40 while maintaining secondary transfer failure rate at 8.73% (within <=10%).\",\"source_id\":\"ab-test_317\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_317\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to existing ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_151) significantly outperformed Arm A (ad_28), delivering 108 qualifying household switches at $4.40 per outcome versus 52 switches at $9.15 per outcome, with both arms passing the secondary transfer failure rate threshold (8.73% and 8.57% <= 10.0%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Brief defines primary metric as spend per household activating four distinct lines and completing transfers within seven days, with number transfer failure rate <= 10%.\"},{\"source_id\":\"ab-test_317\",\"detail\":\"Randomized A/B test in scope_148 showing ad_151 delivered 108 outcomes at $4.40 cost per outcome vs ad_28 with 52 outcomes at $9.15.\"},{\"source_id\":\"delivery_555\",\"detail\":\"Historical delivery for ad_28 in scope_148 spending $475.56.\"},{\"source_id\":\"delivery_556\",\"detail\":\"Historical delivery for ad_151 in scope_148 spending $475.56.\"},{\"source_id\":\"outcome-report_1166\",\"detail\":\"Reported 52 confirmed qualifying household switches for ad_28.\"},{\"source_id\":\"outcome-report_1168\",\"detail\":\"Reported 108 confirmed qualifying household switches for ad_151.\"},{\"source_id\":\"secondary-report_645\",\"detail\":\"Secondary transfer failure rate of 8.57% (24/280) for ad_28, meeting <= 10%.\"},{\"source_id\":\"secondary-report_646\",\"detail\":\"Secondary transfer failure rate of 8.73% (44/504) for ad_151, meeting <= 10%.\"},{\"source_id\":\"scope_148\",\"detail\":\"Eligible Dallas-Fort Worth iOS Instagram placement with $145.0 forward cap.\"}]",
+    "rationale": "Adding the opening hook 'Check all four devices before you start switching your household.' in ad_151 reduced cost per qualifying four-line household switch from $9.15 to $4.40 (108 vs 52 outcomes on equal $475.56 spend) while keeping transfer failure rate at 8.73% (meeting the <=10% limit). The full $145 forward budget is allocated to the top-performing ad_151 in eligible scope_148, and the proven qualification hook should be extended to other device-switch creatives."
+  }
+}

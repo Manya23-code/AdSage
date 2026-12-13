@@ -1,0 +1,50 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.527,
+  "prompt_char_len": 7723,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4644,
+    "completion_tokens": 695,
+    "total_tokens": 5339,
+    "estimated_cost_usd": 0.000742,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4644,
+        "completion_tokens": 695,
+        "total_tokens": 5339,
+        "estimated_cost_usd": 0.0007424
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_165",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"allocation_usd\":53}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"spend_usd\":438.06,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":46,\"denominator\":506}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"spend_usd\":438.06,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":27,\"denominator\":258}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative visual framing of test results\"],\"held_fixed\":[\"targeting and offer\"],\"decision_rule\":\"Test variant performance against baseline upon approval.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"cursor.md\",\"detail\":\"Primary metric and qualifying outcome definitions.\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"Current signed spend clearance of $72 for ad_135 in scope_1388.\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"Current signed spend clearance of $53 for ad_136 in scope_1389.\"},{\"source_id\":\"scope_1388\",\"detail\":\"Northeast scope eligible with forward max spend $125.\"},{\"source_id\":\"scope_1389\",\"detail\":\"West Coast scope eligible with forward max spend $125.\"}]",
+    "rationale": "With a total budget of $125, we allocate $72 to ad_135 in scope_1388 and $53 to ad_136 in scope_1389, perfectly exhausting the available budget according to their effective forward caps and passing secondary guardrails. Both ads satisfy the test failure rate limit of <=12%. A proposed test variant evaluating whether to show a passing test result before the demo preview is noted for future rollout upon approval."
+  }
+}

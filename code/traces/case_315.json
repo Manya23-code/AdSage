@@ -1,0 +1,50 @@
+{
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 68.838,
+  "prompt_char_len": 7560,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4777,
+    "completion_tokens": 744,
+    "total_tokens": 5521,
+    "estimated_cost_usd": 0.001163,
+    "models_used": [
+      "gemini:gemini-3.8-flash"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "calls": 1,
+        "prompt_tokens": 4777,
+        "completion_tokens": 744,
+        "total_tokens": 5521,
+        "estimated_cost_usd": 0.00116295
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_315",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":2,\"denominator\":28}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"jbl.md\",\"detail\":\"Brief establishing cost per retained Soundgear Clips order as the primary metric\"},{\"source_id\":\"scope_487\",\"detail\":\"Target scope with forward max spend capacity of $150.0\"},{\"source_id\":\"delivery_1056\",\"detail\":\"Historical delivery for ad_117 with $85.12 spend\"},{\"source_id\":\"outcome-report_2189\",\"detail\":\"Confirmed 20 retained Soundgear Clips orders for ad_117, exceeding the 9-outcome threshold\"},{\"source_id\":\"secondary-report_1125\",\"detail\":\"Confirmed 7.14% return rate (2/28) for ad_117, passing the 10% limit\"},{\"source_id\":\"delivery_1057\",\"detail\":\"Historical delivery for ad_118 with $85.12 spend\"},{\"source_id\":\"outcome-report_2187\",\"detail\":\"Confirmed 11 retained Soundgear Clips orders for ad_118\"},{\"source_id\":\"secondary-report_1126\",\"detail\":\"Confirmed 8.00% return rate (4/50) for ad_118, passing the 10% limit\"},{\"source_id\":\"ad-limit_103\",\"detail\":\"Approved spend ceiling of $75.0 for ad_118\"}]",
+    "rationale": "Both ads meet the minimum threshold of 9 confirmed outcomes and satisfy the <=10% return rate guardrail, but ad_117 is significantly more cost-efficient at $4.26 per retained order compared to $7.74 for ad_118. With scope_487 supporting up to $150.0 in forward spend, the full $150 budget is allocated to ad_117."
+  }
+}

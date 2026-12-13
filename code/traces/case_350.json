@@ -1,0 +1,50 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.26,
+  "prompt_char_len": 7431,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4719,
+    "completion_tokens": 506,
+    "total_tokens": 5225,
+    "estimated_cost_usd": 0.000674,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4719,
+        "completion_tokens": 506,
+        "total_tokens": 5225,
+        "estimated_cost_usd": 0.0006743
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_350",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":65,\"denominator\":819}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"amazon.md\",\"detail\":\"Primary metric is cost per fulfilled first grocery order.\"},{\"source_id\":\"scope_1249\",\"detail\":\"Scope 1249 is the only eligible scope for the current campaign.\"},{\"source_id\":\"delivery_2192\",\"detail\":\"Historical performance for ad_81 in scope_1249.\"},{\"source_id\":\"delivery_2193\",\"detail\":\"Historical performance for ad_82 in scope_1249.\"}]",
+    "rationale": "Ad_81 is the most efficient performer in the only eligible scope (scope_1249) with a cost per outcome of $3.52 compared to $4.35 for ad_82. Both ads meet the substitution rate guardrail of <=10%, so the full $160 budget is allocated to ad_81."
+  }
+}

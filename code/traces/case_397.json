@@ -1,0 +1,50 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "objective": "cost_per_outcome",
+  "latency_sec": 7.559,
+  "prompt_char_len": 11839,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6220,
+    "completion_tokens": 741,
+    "total_tokens": 6961,
+    "estimated_cost_usd": 0.000918,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6220,
+        "completion_tokens": 741,
+        "total_tokens": 6961,
+        "estimated_cost_usd": 0.0009184
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_397",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":368}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_397\",\"arms\":[\"arm_01 (ad_208)\",\"arm_02 (ad_209)\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"ad_208 achieved a lower cost per outcome ($7.84 vs $10.55) while maintaining a lower substitution rate (6.52% vs 7.41%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_208 (current)\",\"ad_208 (modified)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"creative\"],\"decision_rule\":\"Compare current 'Shop Now' against a flavor-specific CTA.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_873\",\"detail\":\"Requires legible Salted Caramel Creme wrapper in the opening second.\"},{\"source_id\":\"delivery_2232\",\"detail\":\"Opening second (00:00-00:01) shows blonde woman holding bar on subway.\"},{\"source_id\":\"ab-test_397\",\"detail\":\"ad_208 outperformed ad_209 in cost per outcome and substitution rate.\"}]",
+    "rationale": "Ad 208 is the winning creative, delivering a lower cost per outcome of $7.84 compared to $10.55 for ad 209, while both met the substitution rate guardrail. We are allocating the full $160 budget to ad 208 for the Northeast YouTube placement, as it aligns with the signed trafficking requirement for a clear commuter-story introduction."
+  }
+}

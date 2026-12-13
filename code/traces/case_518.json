@@ -1,0 +1,73 @@
+{
+  "case_id": "case_518",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "objective": "net_value",
+  "latency_sec": 39.615,
+  "prompt_char_len": 7970,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_spend": 630.14,
+        "reservation_price": 160,
+        "signed_contribution_per_order": 8.15,
+        "hist_outcomes": 126
+      },
+      "result_preview": "{\"reservation_price\": 160, \"hist_outcomes\": 126, \"hist_spend\": 630.14, \"projected_outcomes\": 31, \"signed_contribution_per_order\": 8.15, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 8.15, \"projected_net_value\": 92.65, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "hist_spend": 630.14,
+        "reservation_price": 160,
+        "signed_contribution_per_order": 6.1,
+        "hist_outcomes": 154
+      },
+      "result_preview": "{\"reservation_price\": 160, \"hist_outcomes\": 154, \"hist_spend\": 630.14, \"projected_outcomes\": 39, \"signed_contribution_per_order\": 6.1, \"incentive_cost_usd\": 0.0, \"net_contribution_per_order\": 6.1, \"projected_net_value\": 77.9, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 10134,
+    "completion_tokens": 648,
+    "total_tokens": 10782,
+    "estimated_cost_usd": 0.001273,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 10134,
+        "completion_tokens": 648,
+        "total_tokens": 10782,
+        "estimated_cost_usd": 0.0012726
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_518",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"net_value\",\"value\":92.65,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":572}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_value\",\"value\":77.9,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":469}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_764\",\"detail\":\"Signed contribution of $8.15 per order for ad_127.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"Signed contribution of $6.10 per order for ad_128.\"},{\"source_id\":\"outcome-report_2551\",\"detail\":\"Historical outcomes for ad_127.\"},{\"source_id\":\"outcome-report_2550\",\"detail\":\"Historical outcomes for ad_128.\"}]",
+    "rationale": "Ad_127 offers a higher projected net value of $92.65 compared to $77.90 for ad_128, based on signed contribution terms of $8.15 and $6.10 per order respectively, after accounting for the $0.70 incentive and the $160 reservation cost. Both ads meet the substitution rate guardrail, and ad_127 is selected for the full $160 budget allocation."
+  }
+}

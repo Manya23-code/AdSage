@@ -1,0 +1,50 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "objective": "cost_per_outcome",
+  "latency_sec": 12.876,
+  "prompt_char_len": 5085,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4108,
+    "completion_tokens": 470,
+    "total_tokens": 4578,
+    "estimated_cost_usd": 0.000599,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4108,
+        "completion_tokens": 470,
+        "total_tokens": 4578,
+        "estimated_cost_usd": 0.0005988
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_242",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1188\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1188\"},\"spend_usd\":567.63,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":378}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1188\"},\"spend_usd\":567.63,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":342}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"puma.md\",\"detail\":\"Primary metric is cost per fulfilled first app order.\"},{\"source_id\":\"outcome-report_4433\",\"detail\":\"Historical outcomes for ad_97.\"},{\"source_id\":\"secondary-report_2158\",\"detail\":\"Historical secondary metric for ad_97.\"}]",
+    "rationale": "Ad 97 is selected for the full $130 budget allocation in scope 1188 as it matches the efficiency of ad 98 while meeting all secondary guardrails. Both ads currently meet the 10% uninstall rate limit, and ad 97's creative aligns with the required early-access drop messaging."
+  }
+}

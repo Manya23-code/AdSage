@@ -1,0 +1,50 @@
+{
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "objective": "cost_per_outcome",
+  "latency_sec": 16.674,
+  "prompt_char_len": 6124,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4269,
+    "completion_tokens": 492,
+    "total_tokens": 4761,
+    "estimated_cost_usd": 0.000624,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4269,
+        "completion_tokens": 492,
+        "total_tokens": 4761,
+        "estimated_cost_usd": 0.0006237
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_349",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":77.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":false,\"numerator\":93,\"denominator\":120}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":80,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":true,\"numerator\":104,\"denominator\":130}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"postman.md\",\"detail\":\"Primary metric is cost per unique confirmed guide download; secondary metric is intended audience share of delivered guides with a minimum threshold of 80%.\"},{\"source_id\":\"secondary-report_2501\",\"detail\":\"Ad 24 failed the audience audit with 77.5%.\"},{\"source_id\":\"secondary-report_2502\",\"detail\":\"Ad 25 passed the audience audit with 80.0%.\"}]",
+    "rationale": "Ad 24 was excluded because it failed the audience audit (77.5% < 80%). Ad 25 is the only eligible ad that meets the secondary guardrail, so the entire $140 budget is allocated to it."
+  }
+}

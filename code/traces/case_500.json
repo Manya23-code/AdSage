@@ -1,0 +1,50 @@
+{
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.111,
+  "prompt_char_len": 7520,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4747,
+    "completion_tokens": 528,
+    "total_tokens": 5275,
+    "estimated_cost_usd": 0.000686,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4747,
+        "completion_tokens": 528,
+        "total_tokens": 5275,
+        "estimated_cost_usd": 0.0006859
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_500",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1435\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1436\"},\"allocation_usd\":55}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1435\"},\"spend_usd\":875.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":70,\"denominator\":765}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1436\"},\"spend_usd\":875.84,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":392}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"github.md\",\"detail\":\"Primary metric is cost per first verified completed workflow.\"},{\"source_id\":\"ad-limit_594\",\"detail\":\"Current signed spend clearance for ad_139 is $75.0.\"},{\"source_id\":\"ad-limit_595\",\"detail\":\"Current signed spend clearance for ad_140 is $55.0.\"}]",
+    "rationale": "The total budget of $130 is fully allocated to the two eligible ads based on their effective forward caps: $75 to ad_139 in scope_1435 and $55 to ad_140 in scope_1436. Both ads meet the secondary guardrail for workflow verification failure rate, and no budget remains for next week."
+  }
+}

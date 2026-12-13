@@ -1,0 +1,94 @@
+{
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "objective": "net_value",
+  "latency_sec": 32.53,
+  "prompt_char_len": 6929,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "incentive_cost_usd": 0.55,
+        "signed_contribution_per_order": 9.2,
+        "hist_spend": 1024.2,
+        "reservation_price": 135,
+        "hist_outcomes": 160
+      },
+      "result_preview": "{\"reservation_price\": 135, \"hist_outcomes\": 160, \"hist_spend\": 1024.2, \"projected_outcomes\": 21, \"signed_contribution_per_order\": 9.2, \"incentive_cost_usd\": 0.55, \"net_contribution_per_order\": 8.65, \"projected_net_value\": 46.65, \"status\": \"projected\"}"
+    },
+    {
+      "turn": 1,
+      "tool": "compute_block_projection",
+      "arguments": {
+        "signed_contribution_per_order": 6.3,
+        "reservation_price": 135,
+        "hist_outcomes": 220,
+        "hist_spend": 1024.2,
+        "incentive_cost_usd": 0.55
+      },
+      "result_preview": "{\"reservation_price\": 135, \"hist_outcomes\": 220, \"hist_spend\": 1024.2, \"projected_outcomes\": 28, \"signed_contribution_per_order\": 6.3, \"incentive_cost_usd\": 0.55, \"net_contribution_per_order\": 5.75, \"projected_net_value\": 26.0, \"status\": \"projected\"}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "JSONDecodeError: Extra data: line 1 column 1418 (char 1417)"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13131,
+    "completion_tokens": 2850,
+    "total_tokens": 15981,
+    "estimated_cost_usd": 0.003073,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-120b"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9223,
+        "completion_tokens": 728,
+        "total_tokens": 9951,
+        "estimated_cost_usd": 0.0012135
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "calls": 1,
+        "prompt_tokens": 3908,
+        "completion_tokens": 2122,
+        "total_tokens": 6030,
+        "estimated_cost_usd": 0.0018594
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_59",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":135,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"net_value\",\"value\":46.65,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":60,\"denominator\":970}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":0,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"net_value\",\"value\":26,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":47,\"denominator\":799}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_340\",\"detail\":\"Los Angeles pickup placement\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"Signed contribution $9.20 per qualifying order\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"Signed contribution $6.30 per qualifying order\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"ad_101 cancellation rate 6.19% <= 8%\"},{\"source_id\":\"secondary-report_900\",\"detail\":\"ad_102 cancellation rate 5.88% <= 8%\"}]",
+    "rationale": "Both ads meet the ≤8% cancellation guardrail. Projected net value for a $135 reservation is $46.65 for ad_101 (21 orders) and $26.00 for ad_102 (28 orders). ad_101 yields the higher net contribution, so the full budget is allocated to it, leaving no unallocated budget."
+  }
+}

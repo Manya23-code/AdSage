@@ -1,0 +1,60 @@
+{
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 22.978,
+  "prompt_char_len": 7560,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. jbl.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_390; never 'pair_metrics' or 'brief_*')",
+        "decision_metrics_json (ad_117,scope_529) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9450,
+    "completion_tokens": 996,
+    "total_tokens": 10446,
+    "estimated_cost_usd": 0.001343,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9450,
+        "completion_tokens": 996,
+        "total_tokens": 10446,
+        "estimated_cost_usd": 0.0013434
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_390",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":42}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_529\",\"detail\":\"Scope 529 is eligible with a forward max spend of $150.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"Ad 118 has an effective forward cap of $75.\"},{\"source_id\":\"outcome-report_2332\",\"detail\":\"Ad 118 has 11 confirmed outcomes.\"},{\"source_id\":\"outcome-report_2333\",\"detail\":\"Ad 117 has no confirmed outcomes.\"}]",
+    "rationale": "Ad 118 is the only ad with confirmed outcomes and a passing secondary guardrail, making it the only eligible candidate for funding. We have allocated the maximum allowed $75 to Ad 118 per its ad-limit, leaving $75 unallocated as Ad 117 remains unproven with zero confirmed outcomes."
+  }
+}

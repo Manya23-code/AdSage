@@ -1,0 +1,50 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.068,
+  "prompt_char_len": 10559,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5753,
+    "completion_tokens": 674,
+    "total_tokens": 6427,
+    "estimated_cost_usd": 0.000845,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5753,
+        "completion_tokens": 674,
+        "total_tokens": 6427,
+        "estimated_cost_usd": 0.0008449
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_618",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":504}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":1050}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":420,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":168,\"denominator\":1120}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"samsung.md\",\"detail\":\"Primary metric is cost per retained Fold8 switcher order.\"},{\"source_id\":\"ad-limit_614\",\"detail\":\"Effective forward cap for ad_41 in scope_1447 is 95.0 USD.\"},{\"source_id\":\"ad-limit_615\",\"detail\":\"Effective forward cap for ad_42 in scope_1448 is 90.0 USD.\"}]",
+    "rationale": "Ad_45 is excluded due to failing the secondary return rate guardrail (15% > 10%). Ad_41 and ad_42 are the only eligible passing ads; we allocate $95 to ad_41 (its full effective forward cap) and the remaining $65 to ad_42, which is within its $90 cap."
+  }
+}

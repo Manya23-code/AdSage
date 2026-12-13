@@ -1,0 +1,50 @@
+{
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.906,
+  "prompt_char_len": 5625,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4275,
+    "completion_tokens": 509,
+    "total_tokens": 4784,
+    "estimated_cost_usd": 0.000631,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4275,
+        "completion_tokens": 509,
+        "total_tokens": 4784,
+        "estimated_cost_usd": 0.0006311
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_452",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1296\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1296\"},\"spend_usd\":488.52,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":312}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1297\"},\"spend_usd\":488.52,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1296\",\"detail\":\"Eligible scope for Nashik.\"},{\"source_id\":\"scope_1297\",\"detail\":\"Eligible scope for Parbhani.\"},{\"source_id\":\"ad_71\",\"detail\":\"Ad 71 targets Nashik with compliant parlour wording.\"},{\"source_id\":\"ad_72\",\"detail\":\"Ad 72 targets Parbhani with compliant parlour wording.\"}]",
+    "rationale": "Both ad_71 and ad_72 are equally efficient at $5.09 per outcome and meet the secondary guardrail. Following the greedy allocation baseline, ad_71 is funded for the Nashik scope, while ad_72 remains unfunded due to the $150 budget constraint. Showing the correct parlour name first is recommended to reduce location errors, as placement approval requires specific storefront and location-based wording."
+  }
+}

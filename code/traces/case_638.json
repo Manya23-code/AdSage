@@ -1,0 +1,50 @@
+{
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.501,
+  "prompt_char_len": 9032,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5369,
+    "completion_tokens": 597,
+    "total_tokens": 5966,
+    "estimated_cost_usd": 0.000776,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5369,
+        "completion_tokens": 597,
+        "total_tokens": 5966,
+        "estimated_cost_usd": 0.0007757
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_638",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":107}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":109}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_638\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language (English vs. Marathi)\"],\"held_fixed\":[\"Audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\"],\"finding\":\"Arm A (English) achieved a cost per outcome of 7.23, while Arm B (Marathi) achieved a combined cost per outcome of 4.28, both passing the secondary guardrail.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"amul.md\",\"detail\":\"Primary metric is cost per verified in-store purchase.\"},{\"source_id\":\"ab-test_638\",\"detail\":\"Arm B (ad_188) outperformed Arm A (ad_71) in cost efficiency.\"}]",
+    "rationale": "Ad 188 is the most efficient performer in scope_1453 and is authorized for the full $150 rollout. The creative team is approved to ship a signed placement crop (top 76% of the image) for ad_188 to ensure compliance with location display rules while maintaining the successful Marathi copy."
+  }
+}

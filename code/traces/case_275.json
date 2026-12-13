@@ -1,0 +1,50 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.156,
+  "prompt_char_len": 6158,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4384,
+    "completion_tokens": 516,
+    "total_tokens": 4900,
+    "estimated_cost_usd": 0.000645,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4384,
+        "completion_tokens": 516,
+        "total_tokens": 4900,
+        "estimated_cost_usd": 0.0006448
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_275",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":13.64,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":3,\"denominator\":22}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":33.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":6,\"denominator\":18}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"renault.md\",\"detail\":\"Primary metric is cost per attended eligible test drive.\"},{\"source_id\":\"scope_257\",\"detail\":\"Greater London scope is eligible with 130 USD forward cap.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 is the top performer in scope 257 with 6.32 cost per outcome.\"}]",
+    "rationale": "Ad 76 is the only eligible, passing ad in Greater London, so the full 130 USD forward cap is allocated to it. For the new creative, borrow the 'work-in-action' context from Ford Pro UK's E-Transit ad (ad 78) by showing the Kangoo E-Tech being loaded in a real-world urban delivery scenario to help small-fleet owners visualize the van's utility, paired with copy emphasizing the ease of booking a test drive to fit their specific workday."
+  }
+}

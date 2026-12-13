@@ -1,0 +1,50 @@
+{
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "objective": "net_value",
+  "latency_sec": 179.72,
+  "prompt_char_len": 7025,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4827,
+    "completion_tokens": 902,
+    "total_tokens": 5729,
+    "estimated_cost_usd": 0.001265,
+    "models_used": [
+      "gemini:gemini-3-flash-preview"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "calls": 1,
+        "prompt_tokens": 4827,
+        "completion_tokens": 902,
+        "total_tokens": 5729,
+        "estimated_cost_usd": 0.00126525
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_547",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1011\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1011\"},\"spend_usd\":673.28,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":8062.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":320}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1011\"},\"spend_usd\":673.28,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3694.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":695}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1010\"},\"spend_usd\":673.28,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6718.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":51,\"denominator\":884}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1010\"},\"spend_usd\":673.28,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4030.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":544}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Campaign brief for Coastal Collection net contribution objective.\"},{\"source_id\":\"scope_1011\",\"detail\":\"Facebook Feed on Web is the only eligible scope with forward capacity.\"},{\"source_id\":\"ad_124\",\"detail\":\"QuietComfort Headphones ad variant with highest net value efficiency.\"},{\"source_id\":\"delivery_1855\",\"detail\":\"Historical delivery for ad_124 in scope_1011.\"},{\"source_id\":\"outcome-report_3899\",\"detail\":\"Confirmed outcomes for ad_124 in scope_1011.\"},{\"source_id\":\"secondary-report_1924\",\"detail\":\"Confirmed return rate for ad_124 in scope_1011.\"}]",
+    "rationale": "The next spend is allocated to ad_124 in scope_1011 (Facebook Feed on Web), which is the most efficient qualified pair for net contribution, yielding $11.98 per dollar spent while maintaining a 5.0% return rate (below the 8% limit). The OS breakdown is the critical differentiator, as scope_1011 is the only eligible scope with remaining forward capacity ($155), while scope_1010 (iOS) is capped at $0. The full budget is deployed to this top-performing variant to maximize net value from retained Coastal Collection orders."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "objective": "cost_per_outcome",
+  "latency_sec": 5.669,
+  "prompt_char_len": 6830,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4502,
+    "completion_tokens": 477,
+    "total_tokens": 4979,
+    "estimated_cost_usd": 0.000641,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4502,
+        "completion_tokens": 477,
+        "total_tokens": 4979,
+        "estimated_cost_usd": 0.000641
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_299",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":54,\"denominator\":450}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":49,\"denominator\":490}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"cursor.md\",\"detail\":\"Primary metric is cost per first verified agent-change review.\"},{\"source_id\":\"outcome-report_2155\",\"detail\":\"Historical outcomes for ad_135.\"},{\"source_id\":\"secondary-report_1111\",\"detail\":\"Historical secondary metric for ad_135.\"}]",
+    "rationale": "Ad_135 is the most efficient creative with a cost per outcome of $4.47, compared to $5.78 for ad_136. Both ads meet the secondary guardrail of a <=12% failure rate, so the full $125 budget is allocated to ad_135."
+  }
+}

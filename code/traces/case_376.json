@@ -1,0 +1,50 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "objective": "cost_per_outcome",
+  "latency_sec": 3.436,
+  "prompt_char_len": 13591,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6467,
+    "completion_tokens": 637,
+    "total_tokens": 7104,
+    "estimated_cost_usd": 0.000901,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6467,
+        "completion_tokens": 637,
+        "total_tokens": 7104,
+        "estimated_cost_usd": 0.0009015
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_376",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1263\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1263\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":220}},{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1263\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":275}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_376\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"offer\",\"destination\"],\"finding\":\"Arm_02 (ad_205) achieved a lower cost per outcome of 7.87 USD compared to 10.65 USD for Arm_01 (ad_204), with both passing the secondary misrouting limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_376\",\"detail\":\"A/B test results comparing ad_205 and ad_204.\"},{\"source_id\":\"delivery_2212\",\"detail\":\"Playback window for ad_205 showing payment method interface at 00:21–00:23.\"},{\"source_id\":\"ad-limit_843\",\"detail\":\"Signed trafficking handoff confirming ad_205 as the approved package.\"}]",
+    "rationale": "Ad_205 is the clear winner with a cost per outcome of 7.87 USD versus 10.65 USD for ad_204. The approved package (ad_205) is confirmed for rollout in scope_1263, as it successfully displays the required payment-method list at 00:21–00:23 and meets all secondary guardrails."
+  }
+}

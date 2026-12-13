@@ -1,0 +1,75 @@
+{
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "objective": "max_confirmed_outcomes",
+  "latency_sec": 16.37,
+  "prompt_char_len": 5865,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_09"
+      },
+      "result_preview": "{\"ad_id\": \"ad_09\", \"media_facts\": [{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This advertisement showcases the Apple Watch Series 12, highlighting its advanced heart rate sensing capabilities against a clean white background.\", \"on_screen_text\": [\"New\", \"The most accurate heart rate sensing in a wearable.\", \"62 bpm\", \"WATCH SERIES 12\", \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, u"
+    },
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_11"
+      },
+      "result_preview": "{\"ad_id\": \"ad_11\", \"media_facts\": [{\"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a product advertisement showcasing Apple AirPods Max 2 headphones in various color options arranged in a nested, concentric composition against a clean white background.\", \"on_screen_text\": [\"AirPods Max 2\"], \"visual_framing\": \"Centered, minimalist product shot featuring multiple pairs of AirPods Max 2 headphones nested symmetrically inside one another to display different color vari"
+    },
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_145"
+      },
+      "result_preview": "{\"ad_id\": \"ad_145\", \"media_facts\": [{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This advertisement showcases the Apple Watch Series 12, highlighting its advanced heart rate sensing capabilities against a clean white background.\", \"on_screen_text\": [\"New\", \"The most accurate heart rate sensing in a wearable.\", \"62 bpm\", \"WATCH SERIES 12\", \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, "
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9295,
+    "completion_tokens": 692,
+    "total_tokens": 9987,
+    "estimated_cost_usd": 0.001206,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9295,
+        "completion_tokens": 692,
+        "total_tokens": 9987,
+        "estimated_cost_usd": 0.0012063
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_132",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1127\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1127\"},\"spend_usd\":790.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":20,\"denominator\":480}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1127\"},\"spend_usd\":790.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":9,\"denominator\":306}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"Copy and Opening Hook\",\"proposed_change\":\"Lead the ad copy and opening framing with holiday pickup availability ('Check holiday pickup availability for this Apple Watch before you order').\",\"reference\":\"ad_145\",\"reason\":\"Integrating holiday pickup availability as requested by the brief aligns the creative with customer intent for December delivery while retaining the mandatory Apple Watch close-up visual.\",\"source_id\":\"ad_145\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"target.md\",\"detail\":\"Target campaign brief focusing on net fulfilled units of featured Apple products.\"},{\"source_id\":\"scope_1127\",\"detail\":\"Eligible scope in Twin Cities with forward max spend of $125.\"},{\"source_id\":\"ad_09\",\"detail\":\"Top-performing passing ad for scope_1127 featuring the Apple Watch close-up.\"},{\"source_id\":\"ad_145\",\"detail\":\"Reference peer ad demonstrating holiday pickup availability messaging for Apple Watch.\"}]",
+    "rationale": "Ad ad_09 is funded for scope_1127 up to the $125 budget as the top-performing passing ad delivering 170 confirmed outcomes with a passing late gift fulfillment rate of 4.17%. Holiday pickup availability should lead the ad copy to guide customers on December delivery while maintaining the required Apple Watch close-up visual."
+  }
+}

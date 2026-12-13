@@ -1,0 +1,50 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "objective": "cost_per_outcome",
+  "latency_sec": 4.425,
+  "prompt_char_len": 5264,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4098,
+    "completion_tokens": 490,
+    "total_tokens": 4588,
+    "estimated_cost_usd": 0.000606,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4098,
+        "completion_tokens": 490,
+        "total_tokens": 4588,
+        "estimated_cost_usd": 0.0006058
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_572",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1337\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1337\"},\"spend_usd\":457.8,\"qualifying_outcomes\":54,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":306}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1337\"},\"spend_usd\":457.8,\"qualifying_outcomes\":54,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":378}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1337\",\"detail\":\"Scope 1337 is the only eligible scope for the Texas region.\"},{\"source_id\":\"secondary-report_2333\",\"detail\":\"Ad 132 has a lower failure rate (6.35%) than Ad 131 (7.84%), making it more efficient under the secondary guardrail.\"}]",
+    "rationale": "Ad 132 is selected for the full $120 allocation because it shares the same cost-per-outcome as Ad 131 but demonstrates superior performance on the secondary guardrail (6.35% vs 7.84% failure rate). The campaign should prioritize the sandbox publish walkthrough copy as required by the placement approval guidelines."
+  }
+}

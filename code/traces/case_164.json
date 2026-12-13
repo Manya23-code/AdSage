@@ -1,0 +1,62 @@
+{
+  "case_id": "case_164",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "objective": "cost_per_outcome",
+  "latency_sec": 17.289,
+  "prompt_char_len": 5600,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_923",
+          "delivery_924"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_923\", \"scope_id\": \"scope_400\", \"delivery_date\": \"2026-01-18\", \"impressions\": 11022, \"clicks\": 363, \"interactions\": 422, \"video_starts\": null, \"spend_usd\": 111.83, \"ad_id\": \"ad_01\", \"source_kind\": \"case_scope\"}, {\"delivery_id\": \"delivery_924\", \"scope_id\": \"scope_400\", \"delivery_date\": \"2026-01-18\", \"impressions\": 7798, \"clicks\": 333, \"interactions\": 360, \"video_starts\": null, \"spend_usd\": 111.83, \"ad_id\": \"ad_05\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {\"delivery_923\": {\"confirmed_eligible_kit_request\": {\"report_id\": "
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8935,
+    "completion_tokens": 581,
+    "total_tokens": 9516,
+    "estimated_cost_usd": 0.001126,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8935,
+        "completion_tokens": 581,
+        "total_tokens": 9516,
+        "estimated_cost_usd": 0.0011259
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_164",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_400\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_400\"},\"spend_usd\":111.83,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":12,\"denominator\":129}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_400\"},\"spend_usd\":111.83,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":10,\"denominator\":104}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ikea.md\",\"detail\":\"Brief establishing primary metric as cost per unique, eligible, confirmed kit request.\"},{\"source_id\":\"scope_400\",\"detail\":\"New York City scope with 120 USD forward budget.\"},{\"source_id\":\"delivery_923\",\"detail\":\"Delivery 923 for ad_01 with 27 confirmed qualifying outcomes and 9.3% rejection rate.\"},{\"source_id\":\"delivery_924\",\"detail\":\"Delivery 924 for ad_05 with 17 confirmed qualifying outcomes and 9.62% rejection rate.\"}]",
+    "rationale": "Ad 01 achieves a superior cost per qualifying outcome of $4.14 compared to ad 05's $6.58 in New York City (scope_400). Both ads satisfy the secondary rejection rate guardrail of <= 12%. Therefore, the remaining $120 budget is fully allocated to ad 01."
+  }
+}

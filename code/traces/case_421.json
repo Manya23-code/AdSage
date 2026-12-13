@@ -1,0 +1,50 @@
+{
+  "case_id": "case_421",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "objective": "cost_per_outcome",
+  "latency_sec": 11.069,
+  "prompt_char_len": 5634,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4144,
+    "completion_tokens": 513,
+    "total_tokens": 4657,
+    "estimated_cost_usd": 0.00062,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4144,
+        "completion_tokens": 513,
+        "total_tokens": 4657,
+        "estimated_cost_usd": 0.0006196
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_421",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_546\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_546\"},\"spend_usd\":107.67,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":7,\"denominator\":120}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_546\"},\"spend_usd\":107.67,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":103}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"postman.md\",\"detail\":\"Primary metric is cost per unique confirmed guide download.\"},{\"source_id\":\"outcome-report_2388\",\"detail\":\"Confirmed outcomes for ad_24.\"},{\"source_id\":\"secondary-report_1213\",\"detail\":\"Secondary metric for ad_24.\"},{\"source_id\":\"outcome-report_2386\",\"detail\":\"Confirmed outcomes for ad_25.\"},{\"source_id\":\"secondary-report_1214\",\"detail\":\"Secondary metric for ad_25.\"}]",
+    "rationale": "Ad_24 is the most efficient option with a cost per outcome of $5.38 compared to $9.79 for ad_25, and both ads meet the secondary guardrail of <8% failed delivery rate. Given the $140 budget and the requirement to prioritize efficiency, the full budget is allocated to ad_24."
+  }
+}

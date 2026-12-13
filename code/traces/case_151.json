@@ -1,0 +1,62 @@
+{
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "objective": "net_value",
+  "latency_sec": 14.43,
+  "prompt_char_len": 5176,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 4 validation errors for CaseOutput\nallocations_json.0.scope\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_124...'allocation_usd': 155.0}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nallocations_json.0.scope_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scope_394', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden\ndecision_metrics_json.0.scope\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_124...18, 'denominator': 300}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndecision_metrics_json.1.scope\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_123...36, 'denominator': 400}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": [
+        "Stripped stray keys from decision_metrics_json[0]: ['scope_id']",
+        "Stripped stray keys from decision_metrics_json[1]: ['scope_id']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8052,
+    "completion_tokens": 1095,
+    "total_tokens": 9147,
+    "estimated_cost_usd": 0.001243,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8052,
+        "completion_tokens": 1095,
+        "total_tokens": 9147,
+        "estimated_cost_usd": 0.0012432
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_151",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_394\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_394\"},\"spend_usd\":541.24,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":2692.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":300}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_394\"},\"spend_usd\":541.24,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4162.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":36,\"denominator\":400}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"bose.md\",\"detail\":\"Brief specifying net contribution primary metric and qualifying outcomes for Coastal Collection.\"},{\"source_id\":\"scope_394\",\"detail\":\"Eligible scope 394 in New York with 155 forward max spend.\"},{\"source_id\":\"secondary-report_984\",\"detail\":\"Secondary report for ad 124 showing 6.0% return rate passing the 8% guardrail.\"},{\"source_id\":\"secondary-report_983\",\"detail\":\"Secondary report for ad 123 showing 9.0% return rate failing the 8% guardrail.\"}]",
+    "rationale": "Ad 124 earns the next $155 because it is the only passing ad in scope_394 satisfying the coastal collection return rate guardrail of <=8% (returning 6.0%). Ad 123 exceeds the return rate limit at 9.0% and fails guardrail compliance."
+  }
+}

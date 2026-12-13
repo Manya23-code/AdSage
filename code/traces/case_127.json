@@ -1,0 +1,68 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 25.126,
+  "prompt_char_len": 12090,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.1.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd... per line offer fixed.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.1.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd... per line offer fixed.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.1.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd... per line offer fixed.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 1732 (char 1731)"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 2,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 18753,
+    "completion_tokens": 2636,
+    "total_tokens": 21389,
+    "estimated_cost_usd": 0.00293,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 18753,
+        "completion_tokens": 2636,
+        "total_tokens": 21389,
+        "estimated_cost_usd": 0.0029297
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_127",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":31.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":340}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":372}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_127\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA and presentation payload between ad_196 (Learn More) and ad_197 (Shop Now)\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 (ad_196) delivered 19 outcomes at $31.57 CPO with a 7.35% transfer failure rate; arm_02 (ad_197) delivered 26 outcomes at $23.07 CPO with a 6.45% transfer failure rate. Both met the secondary limit <= 10%, and arm_02 ranked #1.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening hook or creative call-to-action framing variant\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"decision_rule\":\"Test changing the call-to-action button or opening hook on ad_197 while keeping the core 'Same phones' proposition and $25/mo per line offer fixed.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Primary metric cost per household with all four lines active and secondary transfer failure rate guardrail.\"},{\"source_id\":\"scope_1122\",\"detail\":\"Dallas-Fort Worth Instagram feed scope with forward max spend $145.\"},{\"source_id\":\"ad_197\",\"detail\":\"Winning ad variant with Shop Now CTA and lower cost per outcome ($23.07).\"},{\"source_id\":\"ad_196\",\"detail\":\"Comparison ad variant with Learn More CTA and higher cost per outcome ($31.57).\"},{\"source_id\":\"ab-test_127\",\"detail\":\"A/B test comparison showing arm_02 superior performance over arm_01.\"}]",
+    "rationale": "Ad_197 outperformed ad_196 in Dallas–Fort Worth, achieving 26 qualifying outcomes at a lower cost per outcome ($23.07 vs $31.57) while comfortably meeting the secondary transfer failure rate limit. The entire $145 budget is allocated to ad_197 in scope_1122."
+  }
+}

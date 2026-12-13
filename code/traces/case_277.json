@@ -1,0 +1,50 @@
+{
+  "case_id": "case_277",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 13.831,
+  "prompt_char_len": 6967,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4572,
+    "completion_tokens": 495,
+    "total_tokens": 5067,
+    "estimated_cost_usd": 0.000655,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4572,
+        "completion_tokens": 495,
+        "total_tokens": 5067,
+        "estimated_cost_usd": 0.0006552
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_277",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1207\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1207\"},\"spend_usd\":432.9,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":228}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1207\"},\"spend_usd\":432.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"github.md\",\"detail\":\"Primary metric is cost per first verified completed workflow.\"},{\"source_id\":\"delivery_2139\",\"detail\":\"Reference extract for workflow verification review.\"},{\"source_id\":\"secondary-report_2182\",\"detail\":\"Secondary metric for ad_139 in scope_1207.\"},{\"source_id\":\"secondary-report_2183\",\"detail\":\"Secondary metric for ad_140 in scope_1207.\"}]",
+    "rationale": "Delivery 2139 provides a valid benchmark for workflow verification. Ad 139 is the most efficient performer in scope 1207 with a cost per outcome of $4.51 and meets the secondary guardrail, justifying the full allocation of $130."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 208.556,
+  "prompt_char_len": 7188,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. att.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_366; never 'pair_metrics' or 'brief_*')",
+        "decision_metrics_json (ad_28,scope_517) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9150,
+    "completion_tokens": 1231,
+    "total_tokens": 10381,
+    "estimated_cost_usd": 0.001788,
+    "models_used": [
+      "gemini:gemini-3-flash-preview",
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4639,
+        "completion_tokens": 458,
+        "total_tokens": 5097,
+        "estimated_cost_usd": 0.0006471
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "calls": 1,
+        "prompt_tokens": 4511,
+        "completion_tokens": 773,
+        "total_tokens": 5284,
+        "estimated_cost_usd": 0.00114045
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_366",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":615.8,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":530}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":518.6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":635}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"copy\",\"proposed_change\":\"Revise the copy to use the 'Moving four lines' framing from the successful ad_29.\",\"reference\":\"ad_29\",\"reason\":\"ad_29 is currently the most efficient variant ($10.26 CPO), while ad_28 has zero settled outcomes; adopting ad_29's clearer framing may improve performance.\",\"source_id\":\"ad_29\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_28\",\"ad_28_revised\"],\"varied\":[\"creative copy\"],\"held_fixed\":[\"audience\",\"platform\",\"budget\"],\"decision_rule\":\"If the revised creative achieves a confirmed cost_per_outcome lower than the campaign average and meets the secondary limit, transition budget to the new variant.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Primary metric is cost per household with all four lines active.\"},{\"source_id\":\"ad-limit_106\",\"detail\":\"Forward spend for ad_29 is capped at $72.\"},{\"source_id\":\"outcome-report_2295\",\"detail\":\"Funnel data shows zero settled outcomes for ad_28.\"},{\"source_id\":\"ad_29\",\"detail\":\"ad_29 is the most efficient variant with a $10.26 CPO.\"},{\"source_id\":\"secondary-report_1171\",\"detail\":\"ad_29 meets the secondary limit with a 7.55% failure rate.\"}]",
+    "rationale": "Ad_29 is the only ad with confirmed outcomes ($10.26 CPO) and a passing secondary guardrail (7.55%), so we allocate the full $72 forward cap to it. Ad_28 has zero settled outcomes in the dashboard (outcome-report_2295), meeting the account note's condition to recommend a follow-up creative test. We propose a test for a revised ad_28 copy using the successful framing from ad_29, leaving the remaining $73 unallocated."
+  }
+}

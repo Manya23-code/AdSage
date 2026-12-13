@@ -1,0 +1,69 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "objective": "cost_per_outcome",
+  "latency_sec": 39.522,
+  "prompt_char_len": 5695,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. nvidia.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_485; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8373,
+    "completion_tokens": 1091,
+    "total_tokens": 9464,
+    "estimated_cost_usd": 0.001604,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite",
+      "gemini:gemini-3.7-flash"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4260,
+        "completion_tokens": 469,
+        "total_tokens": 4729,
+        "estimated_cost_usd": 0.0006136
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.7-flash",
+        "calls": 1,
+        "prompt_tokens": 4113,
+        "completion_tokens": 622,
+        "total_tokens": 4735,
+        "estimated_cost_usd": 0.00099015
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_485",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1315\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1315\"},\"spend_usd\":383.76,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":147}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1315\"},\"spend_usd\":383.76,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":196}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2286\",\"detail\":\"Past campaign delivery extract tracking outbound clicks rather than confirmed guide downloads.\"},{\"source_id\":\"scope_1315\",\"detail\":\"Sole eligible scope with forward_max_spend_usd of $120.\"},{\"source_id\":\"delivery_2283\",\"detail\":\"Delivery reporting $383.76 spend for ad_46 in scope_1315.\"},{\"source_id\":\"outcome-report_4795\",\"detail\":\"Confirms 80 qualifying guide downloads for ad_46 at $4.80 cost per outcome.\"},{\"source_id\":\"secondary-report_2305\",\"detail\":\"Confirms 4.08% failed delivery rate for ad_46, satisfying the 8% guardrail.\"}]",
+    "rationale": "Delivery 2286 tracked outbound clicks rather than confirmed AI factory guide downloads and ran in ineligible scope_1314, meaning it does not provide a usable benchmark for this conversion objective. In the sole eligible scope_1315, ad_46 achieves the best confirmed cost per outcome at $4.80 (80 downloads from $383.76 spend) and meets the secondary limit with a 4.08% failure rate (<=8%), winning the entire $120 budget."
+  }
+}

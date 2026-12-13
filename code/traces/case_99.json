@@ -1,0 +1,61 @@
+{
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.804,
+  "prompt_char_len": 6035,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2004"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2004\", \"scope_id\": \"scope_1110\", \"delivery_date\": \"2026-11-18\", \"impressions\": 112336, \"clicks\": 2338, \"interactions\": 4620, \"video_starts\": 32228, \"spend_usd\": 1328.46, \"ad_id\": \"ad_67\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {}, \"funnel_by_delivery\": {\"delivery_2004\": {\"landing_engaged_session\": {\"report_id\": \"outcome-report_4210\", \"delivery_id\": \"delivery_2004\", \"event\": \"landing_engaged_session\", \"stage\": \"funnel\", \"count\": 322, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"Engaged s"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8840,
+    "completion_tokens": 582,
+    "total_tokens": 9422,
+    "estimated_cost_usd": 0.001117,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8840,
+        "completion_tokens": 582,
+        "total_tokens": 9422,
+        "estimated_cost_usd": 0.0011168
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_99",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1111\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1111\"},\"spend_usd\":1406.72,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":630}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1111\"},\"spend_usd\":1406.72,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":658}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1110\",\"detail\":\"Reference extract scope_1110 (delivery_2004) is ineligible for current spend (eligible=0).\"},{\"source_id\":\"scope_1111\",\"detail\":\"Eligible scope with passing ads and active budget allocation.\"},{\"source_id\":\"red-bull.md\",\"detail\":\"Primary metric and qualifying outcome definition.\"},{\"source_id\":\"delivery_2004\",\"detail\":\"Reference delivery extract for review.\"}]",
+    "rationale": "Delivery 2004 (scope 1110) provides a historical reference extract, but that scope is currently ineligible (eligible=0). Within eligible scope_1111, ad_67 is the more efficient choice with a cost per confirmed outcome of $5.88 and a stock-related cancellation rate of 4.44% (meeting the 8% guardrail). The entire $145 budget is allocated to ad_67 in scope_1111."
+  }
+}

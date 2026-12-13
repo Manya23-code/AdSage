@@ -1,0 +1,50 @@
+{
+  "case_id": "case_65",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "objective": "cost_per_outcome",
+  "latency_sec": 5.304,
+  "prompt_char_len": 4307,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 3684,
+    "completion_tokens": 510,
+    "total_tokens": 4194,
+    "estimated_cost_usd": 0.000572,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 3684,
+        "completion_tokens": 510,
+        "total_tokens": 4194,
+        "estimated_cost_usd": 0.0005724
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_65",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":27,\"denominator\":288}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":258}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"fanout.md\",\"detail\":\"Brief describing primary metric and qualifying outcomes.\"},{\"source_id\":\"delivery_840\",\"detail\":\"Delivery record for ad_58 in scope_347 showing scheduled announcements versus final confirmed outcomes.\"},{\"source_id\":\"delivery_841\",\"detail\":\"Delivery record for ad_61 in scope_347 showing scheduled announcements versus final confirmed outcomes.\"}]",
+    "rationale": "Announcements scheduled differ from final confirmed outcomes because qualifying outcomes require publication on both assigned channels rather than initial scheduling alone. Ad 58 demonstrates superior cost efficiency ($4.36 per outcome versus $5.90 for ad 61) while meeting the publication failure rate guardrail. Therefore, the entire $135 budget is allocated to ad 58 in scope 347."
+  }
+}

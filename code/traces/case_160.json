@@ -1,0 +1,107 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "objective": "cost_per_outcome",
+  "latency_sec": 59.304,
+  "prompt_char_len": 7079,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2050"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2050\", \"scope_id\": \"scope_1143\", \"delivery_date\": \"2026-12-02\", \"impressions\": 58023, \"clicks\": 1539, \"interactions\": 2025, \"video_starts\": null, \"spend_usd\": 735.84, \"ad_id\": \"ad_20\", \"source_kind\": \"extra_delivery\"}], \"extra_scopes\": [{\"scope_id\": \"scope_1143\", \"case_id\": null, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Christmas gift shoppers checking how to claim a bar\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": null, \"max_spend_usd\": null}"
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_20"
+      },
+      "result_preview": "{\"ad_id\": \"ad_20\", \"media_facts\": [{\"media_path\": \"media/lindt/christmas-gifts-delivered-1155160400293009.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"A festive still image advertisement featuring a decorated Christmas tree with wrapped chocolate gifts at its base, promoting Lindt chocolate gifts delivered to your door.\", \"on_screen_text\": [\"Lindt\", \"Chocolate Gifts Delivered to your Door\"], \"visual_framing\": \"Vertical composition featuring a Christmas tree adorned with ornaments, a star, and a ribbon wrapped around it. The background is "
+    },
+    {
+      "turn": 3,
+      "tool": "compute_ad_metrics",
+      "arguments": {
+        "qualifying_outcomes": 72,
+        "spend_usd": 735.84,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"spend_usd\": 735.84, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.22, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"secondary_metric\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 0.0, \"meets_limit\": null}}"
+    },
+    {
+      "turn": 4,
+      "tool": "compute_test_feasibility",
+      "arguments": {
+        "needed_per_arm": 72,
+        "num_arms": 1,
+        "arm_cost": 735.84,
+        "available_per_arm": 0,
+        "daily_cap_per_arm": 0,
+        "review_days": 2,
+        "start_date": "2026-12-13",
+        "deadline_date": "2026-12-15",
+        "available_budget": 135,
+        "setup_fee": 0
+      },
+      "result_preview": "{\"estimated_cost_usd\": 735.84, \"available_for_test_usd\": 135, \"fits_budget\": false, \"has_capacity\": false, \"delivery_days\": null, \"review_days\": 2, \"result_date\": null, \"fits_deadline\": null}"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 2 validation errors for CaseOutput\ndecision_metrics_json.0.primary\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_21'...19, 'denominator': 475}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncreative_recommendations_json.0.proposed_change\n  Field required [type=missing, input_value={'ad_variant_id': 'ad_21'...ce_id': 'delivery_2050'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": [
+        "Stripped stray keys from decision_metrics_json[0]: ['primary ']"
+      ]
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 6,
+    "prompt_tokens": 30338,
+    "completion_tokens": 1861,
+    "total_tokens": 32199,
+    "estimated_cost_usd": 0.003778,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 6,
+        "prompt_tokens": 30338,
+        "completion_tokens": 1861,
+        "total_tokens": 32199,
+        "estimated_cost_usd": 0.0037782
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_160",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":19,\"denominator\":475}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":520}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"visual framing and messaging\",\"proposed_change\":\"Adopt a product-first visual framing showcasing wrapped gifts under a Christmas tree with a clear, direct headline inspired by Lindt's approach.\",\"reference\":\"delivery_2050\",\"reason\":\"Peer ad ad_20 (Lindt) uses a clear, high-contrast headline ('Chocolate Gifts Delivered to your Door') with a festive product-first visual showing wrapped gifts at the base of a Christmas tree. Ad_21 can adopt this direct product framing to boost initial engagement.\",\"source_id\":\"delivery_2050\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Lindt benchmark target vs Cadbury baseline\"],\"varied\":[\"engagement target setting and product framing\"],\"held_fixed\":[\"campaign budget and reporting window\"],\"decision_rule\":\"Propose an A/B test comparing Cadbury's postal service messaging against Lindt-inspired direct product-and-delivery messaging once sufficient test budget is available.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2050\",\"detail\":\"Reference extract delivery_2050 shows Lindt ad_20 achieved 72 orders with $735.84 spend ($10.22 CPA).\"},{\"source_id\":\"scope_1144\",\"detail\":\"Greater London scope forward budget is 135 USD, fully allocated to passing ad_21.\"},{\"source_id\":\"cadbury.md\",\"detail\":\"Qualifying outcome is a confirmed eligible free-gift claim.\"}]",
+    "rationale": "Lindt (delivery_2050) achieved 72 orders at a cost per outcome of $10.22, providing a robust benchmark to set an engagement target for future creative tests. For confirmed free-gift claims, client spend should continue in Greater London (scope_1144) on ad_21, which yields the lowest cost per confirmed outcome ($8.11) while meeting the secondary guardrail. Peer ad ad_20 inspires adopting clear, direct headline copy highlighting direct-to-door delivery."
+  }
+}

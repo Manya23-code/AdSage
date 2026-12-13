@@ -1,0 +1,86 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 42.443,
+  "prompt_char_len": 5219,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_64"
+      },
+      "result_preview": "{\"ad_id\": \"ad_64\", \"media_facts\": [{\"media_path\": \"media/draftkings/football-season-app-1321092556798997.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This DraftKings promotional ad highlights a player winning $50,000 from a $3 lineup, encouraging users to play NFL fantasy sports for big weekly prizes.\", \"on_screen_text\": [\"DRAFT KINGS\", \"Official Daily Fantasy Partner of the NFL\", \"NFL\", \"THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\", \"Could your lineup be next?\", \"Play for BIG weekly prizes.\", \"Winning lineup for NFL Play-Action contest\", "
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_63"
+      },
+      "result_preview": "{\"ad_id\": \"ad_63\", \"media_facts\": [{\"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a still advertisement promoting DraftKings' new 'Battle Royale' fantasy game mode. It features dark branding with scale-like textures and orange accents.\", \"on_screen_text\": [\"INTRODUCING\", \"BATTLE ROYALE\", \"GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).\", \"18+ in most e"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "ValidationError: 3 validation errors for CaseOutput\ncomparisons_json.0.arms\n  Field required [type=missing, input_value={'status': 'proposed', 'd...ligibility rejections.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.varied\n  Field required [type=missing, input_value={'status': 'proposed', 'd...ligibility rejections.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ncomparisons_json.0.held_fixed\n  Field required [type=missing, input_value={'status': 'proposed', 'd...ligibility rejections.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 4,
+    "prompt_tokens": 17826,
+    "completion_tokens": 1507,
+    "total_tokens": 19333,
+    "estimated_cost_usd": 0.002219,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 14048,
+        "completion_tokens": 792,
+        "total_tokens": 14840,
+        "estimated_cost_usd": 0.0017216
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 1,
+        "prompt_tokens": 3778,
+        "completion_tokens": 715,
+        "total_tokens": 4493,
+        "estimated_cost_usd": 0.00049785
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_61",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":6,\"denominator\":360}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":6,\"denominator\":264}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_64\",\"element\":\"copy\",\"proposed_change\":\"Incorporate the required 'football-season first-app-session explainer' copy directly into ad_64 so it clearly explains the first app session.\",\"reference\":\"draftkings.md\",\"reason\":\"Placement approval requires the shipped creative to use football-season first-app-session explainer copy, and explaining the first session plainly improves verified opens and compliance.\",\"source_id\":\"draftkings.md\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[],\"varied\":[],\"held_fixed\":[],\"decision_rule\":\"Test whether adding a football-season first-app-session explainer to creative copy improves verified opens and reduces install eligibility rejections.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"draftkings.md\",\"detail\":\"Brief requirements specifying cost per eligible first app open and placement approval rules.\"},{\"source_id\":\"scope_1087\",\"detail\":\"Scope 1087 eligible for budget allocation up to 140 USD.\"},{\"source_id\":\"delivery_1968\",\"detail\":\"Historical delivery and performance for ad_63 in scope 1087.\"},{\"source_id\":\"delivery_1969\",\"detail\":\"Historical delivery and performance for ad_64 in scope 1087.\"},{\"source_id\":\"ad_63\",\"detail\":\"Existing ad ad_63 funded under placement review.\"},{\"source_id\":\"ad_64\",\"detail\":\"Ad ad_64 evaluated for creative optimization and explainer requirements.\"}]",
+    "rationale": "Ad 63 is funded with the full 140 USD budget under scope 1087 as it meets all secondary guardrails with an efficient cost per outcome of 8.14 USD. Ad 64 features relevant seasonal copy but requires incorporating the football-season first-app-session explainer to fully satisfy placement approval rules. Explaining the first session more plainly helps users understand install eligibility and improves verified opens."
+  }
+}

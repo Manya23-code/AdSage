@@ -1,0 +1,67 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "objective": "cost_per_outcome",
+  "latency_sec": 72.966,
+  "prompt_char_len": 9484,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_219"
+      },
+      "result_preview": "{\"ad_id\": \"ad_219\", \"media_facts\": [{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a product advertisement featuring a single Nike Air Monarch IV trainer in a white and dark blue colorway against a clean white background.\", \"on_screen_text\": [], \"visual_framing\": \"Studio product shot of a single white and dark blue Nike sneaker viewed from the side, isolated on a plain white background with a soft drop shadow underneath.\", \"product_brand_details\": \"Nike Air Mon"
+    },
+    {
+      "turn": 2,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_218"
+      },
+      "result_preview": "{\"ad_id\": \"ad_218\", \"media_facts\": [{\"media_path\": \"media/nike/air-monarch-work-3422506447952881.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"An advertisement showcasing the all-black Nike Air Monarch IV training shoe against a plain white background.\", \"on_screen_text\": [], \"visual_framing\": \"Studio product shot, single item composition showing the lateral profile of a black Nike sneaker on a white background with a subtle drop shadow.\", \"product_brand_details\": \"Brand: Nike. Product: Air Monarch IV in all-black colorway.\", \"locale_or_di"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 16346,
+    "completion_tokens": 1037,
+    "total_tokens": 17383,
+    "estimated_cost_usd": 0.002049,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 16346,
+        "completion_tokens": 1037,
+        "total_tokens": 17383,
+        "estimated_cost_usd": 0.0020494
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_78",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":399}},{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":23,\"denominator\":322}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_78\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_id\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Arm 01 (ad_218, all-black SKU) achieved 69 outcomes at $7.51 CPO with a 7.14% return rate (meets_secondary_limit: true). Arm 02 (ad_219, white/dark blue SKU) achieved 93 outcomes at $5.57 CPO with a 7.02% return rate (meets_secondary_limit: true). Arm 02 ranked #1.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Rollout-ready creative variant ad_219\",\"Proposed optimized variation\"],\"varied\":[\"Call-to-action text / secondary badge framing\"],\"held_fixed\":[\"Approved white SKU visual presentation (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg)\",\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"Run a follow-up A/B test comparing the approved rollout-ready creative ad_219 against a refined copy variation while keeping the approved white SKU image fixed.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_78\",\"detail\":\"California Air Monarch IV retailer inventory reservation and budget plan.\"},{\"source_id\":\"scope_1104\",\"detail\":\"Eligible scope for California with 125 USD forward max spend.\"},{\"source_id\":\"ad-limit_927\",\"detail\":\"Signed trafficking handoff specifying the white SKU display as the only approved presentation.\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed A/B test results comparing ad_218 and ad_219.\"},{\"source_id\":\"ad_219\",\"detail\":\"Winning ad featuring the white and dark blue Air Monarch IV trainer.\"}]",
+    "rationale": "California scope 1104 has $125 available and two tested ads. Completed test ab-test_78 established that ad_219 (white/dark blue SKU, media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) outperformed ad_218 with a lower cost per retained order ($5.57 vs $7.51) while meeting the return rate guardrail (7.02% <= 10%). Signed handoff ad-limit_927 confirms the white SKU display is the only approved presentation, matching the actual shoe still. Therefore, the entire $125 budget is allocated to ad_219 in scope_1104."
+  }
+}

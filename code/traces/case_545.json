@@ -1,0 +1,59 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "objective": "cost_per_outcome",
+  "latency_sec": 17.74,
+  "prompt_char_len": 4575,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_97,scope_608) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 7728,
+    "completion_tokens": 1030,
+    "total_tokens": 8758,
+    "estimated_cost_usd": 0.001185,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 7728,
+        "completion_tokens": 1030,
+        "total_tokens": 8758,
+        "estimated_cost_usd": 0.0011848
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_545",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":88}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":5,\"denominator\":69}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_608\",\"detail\":\"Scope 608 is eligible with a forward max spend of 130 USD.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"Ad 98 has a forward max spend cap of 65 USD.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"Ad 98 has 11 confirmed outcomes, meeting the threshold of 9.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"Ad 97 has 0 confirmed outcomes, status pending.\"}]",
+    "rationale": "Ad 98 is the only eligible ad with confirmed outcomes (11) exceeding the required threshold of 9, while ad 97 has no confirmed outcomes and remains pending. We allocate the maximum allowed 65 USD to ad 98 per its ad-limit, leaving 65 USD unallocated as no other passing options exist."
+  }
+}

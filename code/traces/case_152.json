@@ -1,0 +1,70 @@
+{
+  "case_id": "case_152",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "objective": "cost_per_outcome",
+  "latency_sec": 24.554,
+  "prompt_char_len": 6744,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2043"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2043\", \"scope_id\": \"scope_1138\", \"delivery_date\": \"2026-04-15\", \"impressions\": 74380, \"clicks\": 2165, \"interactions\": 2885, \"video_starts\": null, \"spend_usd\": 310.3, \"ad_id\": \"ad_33\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {}, \"funnel_by_delivery\": {\"delivery_2043\": {\"outbound_click\": {\"report_id\": \"outcome-report_4293\", \"delivery_id\": \"delivery_2043\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 2165, \"reported_on\": \"2026-04-16\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reportin"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": false,
+      "valid": false,
+      "errors": [
+        "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 1364 (char 1363)"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 3,
+    "prompt_tokens": 13520,
+    "completion_tokens": 1133,
+    "total_tokens": 14653,
+    "estimated_cost_usd": 0.001805,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 3,
+        "prompt_tokens": 13520,
+        "completion_tokens": 1133,
+        "total_tokens": 14653,
+        "estimated_cost_usd": 0.0018052
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_152",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1139\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1139\"},\"spend_usd\":328.55,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":165}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1139\"},\"spend_usd\":328.55,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":15,\"denominator\":220}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"dailyobjects.md\",\"detail\":\"Brief governing the campaign and primary metric definition.\"},{\"source_id\":\"scope_1139\",\"detail\":\"Eligible scope for Mumbai with forward max spend of 150 USD.\"},{\"source_id\":\"delivery_2043\",\"detail\":\"Reference extract for review.\"},{\"source_id\":\"secondary-report_2098\",\"detail\":\"Secondary return rate report for ad_33 in scope_1139 meeting the <=10% guardrail.\"}]",
+    "rationale": "Delivery 2043 confirms past campaign data in scope 1138, but only scope 1139 is currently eligible with an active forward cap. Ad 33 outperforms ad 34 with a lower cost per retained eligible case order ($3.29 vs $4.11) while comfortably passing the secondary return rate guardrail (6.06% <= 10%). The entire $150 budget is allocated to ad_33 in scope 1139."
+  }
+}

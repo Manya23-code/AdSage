@@ -1,0 +1,50 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "objective": "cost_per_outcome",
+  "latency_sec": 3.662,
+  "prompt_char_len": 12169,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6111,
+    "completion_tokens": 640,
+    "total_tokens": 6751,
+    "estimated_cost_usd": 0.000867,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6111,
+        "completion_tokens": 640,
+        "total_tokens": 6751,
+        "estimated_cost_usd": 0.0008671
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_379",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":402}},{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":414}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_379\",\"arms\":[\"ad_206\",\"ad_207\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"ad_207 outperformed ad_206 with a lower cost per outcome (11.27 vs 15.26) while both passed the secondary failure rate guardrail.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_379\",\"detail\":\"Comparison of ad_206 and ad_207 performance in scope_1268.\"},{\"source_id\":\"ad-limit_862\",\"detail\":\"Signed trafficking handoff requiring the opening shot with the presenter at an open laptop.\"},{\"source_id\":\"delivery_2220\",\"detail\":\"Delivery of ad_207 showing the presenter at a desk with a laptop.\"}]",
+    "rationale": "Ad_207 is the most efficient variant with a cost per outcome of 11.27 USD, significantly lower than ad_206's 15.26 USD. Both ads passed the secondary failure rate guardrail of 12%, and ad_207 is fully compliant with the signed trafficking handoff requiring the presenter to be shown at an open laptop (delivery_2220, 00:00-00:01)."
+  }
+}

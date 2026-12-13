@@ -1,0 +1,50 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.793,
+  "prompt_char_len": 8734,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 5020,
+    "completion_tokens": 745,
+    "total_tokens": 5765,
+    "estimated_cost_usd": 0.0008,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 5020,
+        "completion_tokens": 745,
+        "total_tokens": 5765,
+        "estimated_cost_usd": 0.0008
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_161",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}},{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":113,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":10.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":57,\"denominator\":545}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_161\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Check available Air Monarch IV sizes before ordering.\"],\"held_fixed\":[\"offer and CTA\",\"same media and original body copy\",\"same market\",\"channel and delivery dates\"],\"finding\":\"Arm_01 (ad_92, control) achieved CPO $9.83 with 9.35% return rate, passing the <=10% secondary limit. Arm_02 (ad_173, treatment) achieved CPO $5.65 overall across deliveries but failed the secondary return rate guardrail (10.46% in delivery_649, exceeding the 10% limit).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_161\",\"detail\":\"Case request and constraints for California Nike Air Monarch IV campaign.\"},{\"source_id\":\"nike.md\",\"detail\":\"Primary metric is cost per retained Air Monarch IV order.\"},{\"source_id\":\"scope_208\",\"detail\":\"California scope eligible with $125 forward max spend.\"},{\"source_id\":\"ab-test_161\",\"detail\":\"A/B test results showing ad_173 failed the 10% return rate guardrail while ad_92 passed.\"}]",
+    "rationale": "Ad_92 is funded for the full $125 budget in California (scope_208) because ad_173 violated the 10% return rate guardrail. The test supports the effectiveness of adding size availability messaging for acquisition efficiency, but it cannot ship due to the elevated return risk. Reducing return risk in a follow-up test can be achieved by highlighting precise size fit guides or sizing charts directly in the creative copy."
+  }
+}

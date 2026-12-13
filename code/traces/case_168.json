@@ -1,0 +1,59 @@
+{
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "objective": "cost_per_outcome",
+  "latency_sec": 17.506,
+  "prompt_char_len": 6926,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_28"
+      },
+      "result_preview": "{\"ad_id\": \"ad_28\", \"media_facts\": [{\"media_path\": \"media/att/bring-your-phone-still-1448495016928983.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"An AT&T digital ad promoting an unlimited plan starting at $25/mo per line for 4 lines when bringing your own phone.\", \"on_screen_text\": [\"AT&T\", \"Learn how to get\", \"AT&T unlimited starting at\", \"$25 mo per line\", \"for 4 lines\", \"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & rest's apply.\"], \"visual_framing\": \"Vertical composition on a bright blue bac"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9181,
+    "completion_tokens": 671,
+    "total_tokens": 9852,
+    "estimated_cost_usd": 0.001187,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9181,
+        "completion_tokens": 671,
+        "total_tokens": 9852,
+        "estimated_cost_usd": 0.0011865
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_168",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_404\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_404\"},\"spend_usd\":558.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":318}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_404\"},\"spend_usd\":470.7,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":254}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"visual framing and opening hook\",\"proposed_change\":\"Incorporate dynamic hands-on smartphone displays or video sequences similar to ad_29\",\"reference\":\"ad_29\",\"reason\":\"Ad_28 produced zero qualifying outcomes during the launch cohort, whereas video ad_29 achieved 60 confirmed outcomes with a strong 9.32 USD cost per outcome.\",\"source_id\":\"ad_29\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"att.md\",\"detail\":\"Brief definition of qualifying outcomes and primary metric for AT&T household switch campaigns.\"},{\"source_id\":\"scope_404\",\"detail\":\"Eligible scope Dallas–Fort Worth Instagram feed for four-line households.\"},{\"source_id\":\"ad_29\",\"detail\":\"Winning ad ad_29 with confirmed 60 outcomes and 9.32 USD cost per outcome.\"},{\"source_id\":\"ad_28\",\"detail\":\"Disappointing launch ad ad_28 with settled count of zero outcomes.\"}]",
+    "rationale": "Ad_29 is funded up to its forward cap of 72 USD in scope_404, achieving a confirmed cost per outcome of 9.32 USD with a passing secondary transfer failure rate of 7.55%. Ad_28 yielded a settled count of zero qualifying outcomes, triggering the account recommendation to propose a creative revision inspired by ad_29. The remaining 73 USD of the 145 USD budget is left unallocated."
+  }
+}

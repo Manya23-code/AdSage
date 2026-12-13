@@ -1,0 +1,59 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "objective": "cost_per_outcome",
+  "latency_sec": 127.084,
+  "prompt_char_len": 9670,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Question asks for a creative edit/copy change/opening test, so creative_recommendations_json cannot be empty"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8975,
+    "completion_tokens": 1653,
+    "total_tokens": 10628,
+    "estimated_cost_usd": 0.001169,
+    "models_used": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 2,
+        "prompt_tokens": 8975,
+        "completion_tokens": 1653,
+        "total_tokens": 10628,
+        "estimated_cost_usd": 0.00116902
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_196",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":528}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":678}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_170\",\"element\":\"copy\",\"proposed_change\":\"Add opening line: \\\"Check grocery delivery for your ZIP code before building a basket.\\\"\",\"reference\":\"ab-test_196\",\"reason\":\"Arm B (ad_170) outperformed Arm A (ad_81) with lower cost per outcome while staying within substitution limit; the added opening line is the change that drove the improvement.\",\"source_id\":\"ab-test_196\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_196\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"changed_element\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_81) cost per outcome 8.63, substitution 8.85% (meets limit). Arm B (ad_170) cost per outcome 5.1, substitution 9.09% (meets limit).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1320\",\"detail\":\"132 outcomes for ad_170\"},{\"source_id\":\"outcome-report_1318\",\"detail\":\"78 outcomes for ad_81\"},{\"source_id\":\"secondary-report_725\",\"detail\":\"substitution 9.09% for ad_170\"},{\"source_id\":\"secondary-report_724\",\"detail\":\"substitution 8.85% for ad_81\"},{\"source_id\":\"ab-test_196\",\"detail\":\"A/B test results\"}]",
+    "rationale": "The Atlanta scope has a $160 budget and the greedy baseline allocates it to ad_170, which has the lowest cost per outcome (5.1 USD) and meets the 10% substitution limit. The A/B test shows the added opening line in ad_170 drives better performance, so the creative edit should be applied before the next flight."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "objective": "cost_per_outcome",
+  "latency_sec": 129.455,
+  "prompt_char_len": 8785,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "evidence_refs_json cites invalid source_id 'pair_metrics' (must be exact ID from ledger, e.g. hersheys.md, scope_*, ad-limit_*, delivery_*, outcome-report_*, secondary-report_*, ab-test_*, video-segment_*, ad_*, or case_195; never 'pair_metrics' or 'brief_*')"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8951,
+    "completion_tokens": 3758,
+    "total_tokens": 12709,
+    "estimated_cost_usd": 0.001799,
+    "models_used": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "by_model": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "calls": 2,
+        "prompt_tokens": 8951,
+        "completion_tokens": 3758,
+        "total_tokens": 12709,
+        "estimated_cost_usd": 0.00179872
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_195",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1390\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1391\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1390\"},\"spend_usd\":1593.44,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1391\"},\"spend_usd\":1593.44,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_1390\"},\"spend_usd\":1593.44,\"qualifying_outcomes\":448,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":15.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_127\",\"ad_129\"],\"varied\":[\"featured_bar_substitution_rate\"],\"held_fixed\":[],\"decision_rule\":\"Test ad_127 vs ad_129 to evaluate isolated first‑flavor shot impact\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_195\",\"detail\":\"Case request and budget\"},{\"source_id\":\"scope_1390\",\"detail\":\"Scope eligibility and forward cap\"},{\"source_id\":\"scope_1391\",\"detail\":\"Scope eligibility and forward cap\"},{\"source_id\":\"ad_127\",\"detail\":\"Ad primary and secondary metrics\"},{\"source_id\":\"ad_128\",\"detail\":\"Ad primary and secondary metrics\"},{\"source_id\":\"ad_129\",\"detail\":\"Ad primary and secondary metrics\"},{\"source_id\":\"delivery_2387\",\"detail\":\"Historical spend and outcomes for ad_127\"},{\"source_id\":\"delivery_2388\",\"detail\":\"Historical spend and outcomes for ad_128\"},{\"source_id\":\"delivery_2389\",\"detail\":\"Historical spend and outcomes for ad_129\"}]",
+    "rationale": "Allocate $60 to ad_127 in scope_1390 and $90 to ad_128 in scope_1391, leaving $10 unallocated. Both ads meet the secondary guardrail. A new A/B test between ad_127 and ad_129 is proposed to address the creative question."
+  }
+}

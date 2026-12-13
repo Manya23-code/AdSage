@@ -1,0 +1,50 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "objective": "cost_per_outcome",
+  "latency_sec": 8.775,
+  "prompt_char_len": 13592,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 6468,
+    "completion_tokens": 650,
+    "total_tokens": 7118,
+    "estimated_cost_usd": 0.000907,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 6468,
+        "completion_tokens": 650,
+        "total_tokens": 7118,
+        "estimated_cost_usd": 0.0009068
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_536",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":220}},{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":275}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_536\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"ad_205 (arm_02) achieved a lower cost per outcome of 7.87 USD compared to 10.65 USD for ad_204 (arm_01), with both passing the secondary misrouting limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_536\",\"detail\":\"Comparison of ad_205 and ad_204 performance in scope_1333.\"},{\"source_id\":\"delivery_2309\",\"detail\":\"ad_205 performance data showing 46 outcomes at 00:21-00:26.\"},{\"source_id\":\"ad-limit_849\",\"detail\":\"Signed trafficking handoff confirming ad_205 as the approved package.\"}]",
+    "rationale": "Ad_205 outperformed ad_204 with a cost per outcome of 7.87 USD versus 10.65 USD. Ad_205 is approved for the US Eastern placement per the signed trafficking handoff (ad-limit_849), which specifies the use of the delivered ad's asset, caption, and CTA."
+  }
+}

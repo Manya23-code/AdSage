@@ -1,0 +1,61 @@
+{
+  "case_id": "case_306",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "objective": "cost_per_outcome",
+  "latency_sec": 104.362,
+  "prompt_char_len": 5646,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "fetch_extra_deliveries",
+      "arguments": {
+        "delivery_ids": [
+          "delivery_2172"
+        ]
+      },
+      "result_preview": "{\"deliveries\": [{\"delivery_id\": \"delivery_2172\", \"scope_id\": \"scope_1231\", \"delivery_date\": \"2026-08-18\", \"impressions\": 89306, \"clicks\": 4900, \"interactions\": 6146, \"video_starts\": null, \"spend_usd\": 1220.52, \"ad_id\": \"ad_63\", \"source_kind\": \"case_scope\"}], \"extra_scopes\": [], \"outcomes_by_delivery\": {}, \"funnel_by_delivery\": {\"delivery_2172\": {\"outbound_click\": {\"report_id\": \"outcome-report_4562\", \"delivery_id\": \"delivery_2172\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 4900, \"reported_on\": \"2026-08-19\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Report"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8976,
+    "completion_tokens": 944,
+    "total_tokens": 9920,
+    "estimated_cost_usd": 0.001913,
+    "models_used": [
+      "gemini:gemini-3.8-flash"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "calls": 2,
+        "prompt_tokens": 8976,
+        "completion_tokens": 944,
+        "total_tokens": 9920,
+        "estimated_cost_usd": 0.0019128
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_306",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1232\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1232\"},\"spend_usd\":1292.2,\"qualifying_outcomes\":266,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":14,\"denominator\":546}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1232\"},\"spend_usd\":1292.2,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":14,\"denominator\":672}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"draftkings.md\",\"detail\":\"Brief defines primary metric as cost per eligible first app open following an attributed new install\"},{\"source_id\":\"delivery_2172\",\"detail\":\"Past delivery in ineligible scope_1231 with $1,220.52 spend and 4,900 outbound clicks\"},{\"source_id\":\"outcome-report_4562\",\"detail\":\"Reports 4,900 outbound clicks for delivery_2172 but lacks qualifying first app open data\"},{\"source_id\":\"scope_1231\",\"detail\":\"Past scope marked ineligible (eligible=0) with no forward cap\"},{\"source_id\":\"scope_1232\",\"detail\":\"Eligible forward scope with forward cap of $140.00\"},{\"source_id\":\"delivery_2169\",\"detail\":\"ad_63 delivery in scope_1232 with $1,292.20 spend and 546 eligible app installs\"},{\"source_id\":\"outcome-report_4556\",\"detail\":\"ad_63 generated 266 confirmed eligible attributed first app opens\"},{\"source_id\":\"secondary-report_2209\",\"detail\":\"ad_63 recorded 14 rejections over 546 installs (2.56% rejection rate, meets <=5% limit)\"},{\"source_id\":\"delivery_2170\",\"detail\":\"ad_64 delivery in scope_1232 with $1,292.20 spend and 672 eligible app installs\"},{\"source_id\":\"outcome-report_4558\",\"detail\":\"ad_64 generated 210 confirmed eligible attributed first app opens\"},{\"source_id\":\"secondary-report_2210\",\"detail\":\"ad_64 recorded 14 rejections over 672 installs (2.08% rejection rate, meets <=5% limit)\"}]",
+    "rationale": "Delivery_2172 cannot serve as a usable benchmark because it ran in ineligible scope_1231, tracked only outbound clicks (4,900 clicks via outcome-report_4562) rather than qualifying first app opens, and lacked secondary guardrail tracking. In eligible scope_1232, ad_63 is the most efficient passing creative, achieving a confirmed cost per outcome of $4.86 (266 outcomes on $1,292.20 spend) and an install eligibility rejection rate of 2.56% (within the <=5% threshold). Therefore, the entire $140 forward budget is allocated to ad_63 in scope_1232 with $0 unallocated."
+  }
+}

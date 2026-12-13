@@ -1,0 +1,67 @@
+{
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "objective": "cost_per_outcome",
+  "latency_sec": 60.839,
+  "prompt_char_len": 6464,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_54"
+      },
+      "result_preview": "{\"ad_id\": \"ad_54\", \"media_facts\": [{\"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This is a still advertising creative for Ramp Token Spend Management, highlighting how finance teams can trace and own AI costs across teams and projects.\", \"on_screen_text\": [\"ramp\", \"AI costs. Clearer ownership.\", \"See spend by team, project or key where available.\", \"$884K spent this week\", \"Claude Opus 4.6\", \"$598,400\", \"Opus 4.6\", \"Highest spend\", \"984M\", \"Total tokens consumed\"], \"visual_frami"
+    },
+    {
+      "turn": 1,
+      "tool": "inspect_creative_media",
+      "arguments": {
+        "ad_id": "ad_55"
+      },
+      "result_preview": "{\"ad_id\": \"ad_55\", \"media_facts\": [{\"media_path\": \"media/ramp/ai-spend-visibility-29895819873336825.jpg\", \"media_type\": \"image\", \"vlm_provider\": \"gemini\", \"model\": \"gemini-3.5-flash-lite\", \"summary\": \"This digital ad for Ramp highlights its Token Spend Management feature, showcasing an interface that tracks AI spend and token usage across different providers and models.\", \"on_screen_text\": [\"ramp\", \"AI spend changed. Know why.\", \"Trace changes by provider and model.\", \"Cursor $1,090\", \"Insights\", \"AI token spend\", \"Overview\", \"Briefing\", \"API keys\", \"People\", \"2.46B Output tokens\", \"Total spen"
+    }
+  ],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9388,
+    "completion_tokens": 588,
+    "total_tokens": 9976,
+    "estimated_cost_usd": 0.001174,
+    "models_used": [
+      "gemini:gemini-3.5-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9388,
+        "completion_tokens": 588,
+        "total_tokens": 9976,
+        "estimated_cost_usd": 0.001174
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_75",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":22,\"denominator\":124}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":27,\"denominator\":159}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1102\",\"detail\":\"Northeast US LinkedIn feed scope eligible for budget allocation.\"},{\"source_id\":\"ad-limit_638\",\"detail\":\"Ad-limit for ad_54 specifying cost ownership awareness placement and Learn More action.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad 54 creative matching the cost ownership artwork and Learn More button requirements.\"}]",
+    "rationale": "Ad 54 matches the signed placement note and ad limits requiring a cost ownership awareness placement with a low-commitment Learn More action and artwork showing team/project ownership. Both ad_54 and ad_55 share an identical cost per outcome of $12.58 and pass the secondary no-show guardrail, but ad_54 correctly aligns with the cost ownership placement and Learn More button specs. Therefore, the entire $130 budget is allocated to ad_54 in scope_1102."
+  }
+}

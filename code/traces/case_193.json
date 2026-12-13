@@ -1,0 +1,50 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "objective": "cost_per_outcome",
+  "latency_sec": 13.381,
+  "prompt_char_len": 6456,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 0,
+  "token_usage": {
+    "calls": 1,
+    "prompt_tokens": 4562,
+    "completion_tokens": 523,
+    "total_tokens": 5085,
+    "estimated_cost_usd": 0.000665,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 4562,
+        "completion_tokens": 523,
+        "total_tokens": 5085,
+        "estimated_cost_usd": 0.0006654
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_193",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":13,\"denominator\":299}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":432}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1164\",\"detail\":\"Scope 1164 is the only eligible scope for the campaign.\"},{\"source_id\":\"delivery_2078\",\"detail\":\"Delivery 2078 shows high engagement (1408 clicks) for ad_102, supporting its efficiency.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam's Mint Series ad uses a seasonal, festive theme to drive interest.\"}]",
+    "rationale": "Ad 102 is the most efficient performer in the only eligible scope (scope_1164) with a cost per outcome of $3.92, well within the secondary guardrail limit. We allocated the full $135 budget to ad 102 to maximize fulfilled featured-drink orders. Gong cha Vietnam's peer creative suggests incorporating seasonal or festive visual elements to enhance engagement for future creative tests."
+  }
+}

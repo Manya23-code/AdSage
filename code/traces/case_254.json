@@ -1,0 +1,59 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "objective": "cost_per_outcome",
+  "latency_sec": 26.509,
+  "prompt_char_len": 6379,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "decision_metrics_json (ad_127,scope_454) primary.status='unavailable' != expected 'pending'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 8778,
+    "completion_tokens": 964,
+    "total_tokens": 9742,
+    "estimated_cost_usd": 0.001263,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 8778,
+        "completion_tokens": 964,
+        "total_tokens": 9742,
+        "estimated_cost_usd": 0.0012634
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_254",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":74}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":55}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"hersheys.md\",\"detail\":\"Primary metric is cost per retained order containing a Creme Bar.\"},{\"source_id\":\"ad-limit_97\",\"detail\":\"Forward spend cap for ad_128 is $80.00.\"},{\"source_id\":\"secondary-report_1075\",\"detail\":\"Ad 128 meets secondary guardrail with 8.11% substitution rate.\"}]",
+    "rationale": "Ad 128 is the only eligible ad with confirmed outcomes (13) exceeding the 11-outcome threshold and passing the secondary guardrail. We have allocated the maximum allowed $80 to ad 128 per its forward spend cap, leaving $80 unallocated as ad 127 remains unproven with no confirmed outcomes."
+  }
+}

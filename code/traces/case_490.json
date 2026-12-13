@@ -1,0 +1,61 @@
+{
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "objective": "cost_per_outcome",
+  "latency_sec": 14.118,
+  "prompt_char_len": 7064,
+  "tool_calls": [],
+  "verifier_checks": [
+    {
+      "attempt": 0,
+      "schema_ok": true,
+      "valid": false,
+      "errors": [
+        "Proposed comparison missing required pricing key 'estimated_cost_usd'",
+        "Proposed comparison missing required pricing key 'available_for_test_usd'",
+        "Proposed comparison missing required pricing key 'fits_budget'"
+      ],
+      "warnings": []
+    },
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "retries": 1,
+  "token_usage": {
+    "calls": 2,
+    "prompt_tokens": 9461,
+    "completion_tokens": 1515,
+    "total_tokens": 10976,
+    "estimated_cost_usd": 0.001552,
+    "models_used": [
+      "gemini:gemini-3.1-flash-lite"
+    ],
+    "by_model": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "calls": 2,
+        "prompt_tokens": 9461,
+        "completion_tokens": 1515,
+        "total_tokens": 10976,
+        "estimated_cost_usd": 0.0015521
+      }
+    ]
+  },
+  "final_output": {
+    "case_id": "case_490",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": 41,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":8,\"denominator\":50}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"spend_usd\":104,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":7,\"denominator\":46}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":12,\"denominator\":58}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_168\",\"ad_169\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Copy\"],\"decision_rule\":\"Switch to the variant with the lower cost per attended test drive, provided the dealer no-show rate remains <= 18%.\",\"estimated_cost_usd\":41,\"available_for_test_usd\":41,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"renault.md\",\"detail\":\"Primary and secondary metrics for Kangoo E-Tech test drive campaign.\"},{\"source_id\":\"scope_317\",\"detail\":\"Greater London scope details and forward spend cap.\"},{\"source_id\":\"scope_318\",\"detail\":\"West Midlands scope details and forward spend cap.\"},{\"source_id\":\"ad-limit_55\",\"detail\":\"Signed placement clearance for ad_75 in scope_317.\"}]",
+    "rationale": "Allocations follow the greedy baseline, funding ad_75 in Greater London ($85) and ad_76 in West Midlands ($78) based on efficiency and guardrail compliance. The remaining $41 budget supports a proposed A/B test in Greater London (ad_168 vs ad_169), which is feasible as it meets the $28 per arm requirement and fits within the total budget."
+  }
+}
